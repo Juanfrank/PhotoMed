@@ -535,5 +535,12 @@
   "Guardado en %1$s": "Saved in %1$s",
   "Informe PDF (clínico)": "PDF report (clinical)",
   "Informe PDF para el paciente": "PDF report for the patient",
-  "Medidas (CSV)": "Measurements (CSV)"
+  "Medidas (CSV)": "Measurements (CSV)",
+  "Fecha corregida": "Date corrected",
+  "original: %1$s": "original: %1$s",
+  "Huella SHA-256": "SHA-256 fingerprint",
+  "Integridad": "Integrity",
+  "sin huella registrada (foto anterior al registro o importada)": "no recorded fingerprint (photo older than the log, or imported)",
+  "sin cambios desde que se guardó": "unchanged since it was saved",
+  "el archivo cambió fuera de PhotoMed desde que se guardó": "the file changed outside PhotoMed since it was saved"
 }

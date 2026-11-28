@@ -708,6 +708,23 @@ fun PhotoViewerScreen(expId: String, zone: Zone, initialName: String, onBack: ()
                     c.forEach { (k, v) -> InfoRow(labels[k]?.let { tr(it) } ?: k, v) }
                 }
                 InfoRow(tr("Archivo"), "Pictures/PhotoMed/$expId/${photo.displayName}")
+                // integridad (recomendación 27): huella SHA-256 del archivo frente a la registrada al guardarlo, y fecha corregida
+                val audit by androidx.compose.runtime.produceState<Triple<String?, String?, Long?>?>(null, photo.uri) {
+                    value = withContext(Dispatchers.IO) { runCatching {
+                        val es = repo.getExpediente(expId)?.let { com.photomed.app.data.AuditLog.entries(it.metaDir) }.orEmpty()
+                        val now = context.contentResolver.openInputStream(photo.uri)?.use { com.photomed.app.data.AuditLog.sha256(it) }
+                        Triple(now, com.photomed.app.data.AuditLog.recordedHash(es, photo.displayName), com.photomed.app.data.AuditLog.originalDate(es, photo.displayName))
+                    }.getOrNull() ?: Triple(null, null, null) }
+                }
+                audit?.let { (now, recorded, original) ->
+                    original?.let { InfoRow(tr("Fecha corregida"), tr("original: %1\$s", formatDateTime(it))) }
+                    now?.let { InfoRow(tr("Huella SHA-256"), it.chunked(16).joinToString(" ")) }
+                    InfoRow(tr("Integridad"), when {
+                        recorded == null -> tr("sin huella registrada (foto anterior al registro o importada)")
+                        recorded == now -> tr("sin cambios desde que se guardó")
+                        else -> tr("el archivo cambió fuera de PhotoMed desde que se guardó")
+                    })
+                }
                 Text(
                     tr("Estos datos están incrustados en la imagen (EXIF y XMP)."),
                     style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,

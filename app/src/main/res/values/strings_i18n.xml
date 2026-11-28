@@ -385,6 +385,7 @@
     <string name="t_3f7285d9f1ae" formatted="false">oreja</string>
     <string name="t_3f85d3e65acf" formatted="false">Quinto 5 (canto externo → borde) (ideal 20 %), %</string>
     <string name="t_3fd200808030" formatted="false">Referencia: %1$d puntos, %2$d contornos y surcos</string>
+    <string name="t_3fd26dcc8483" formatted="false">original: %1$s</string>
     <string name="t_400373925bb5" formatted="false">No se pudo leer el archivo.</string>
     <string name="t_40231b23fe1b" formatted="false">Tristeza (comisuras abajo)</string>
     <string name="t_40c672b58eec" formatted="false">Pelo seco y sin productos de peinado</string>
@@ -448,6 +449,7 @@
     <string name="t_4afe25027944" formatted="false">Información de la fotografía</string>
     <string name="t_4b813c257383" formatted="false">Tomas desde fotos</string>
     <string name="t_4bc68be6b728" formatted="false">Frente (cejas → implantación): %1$s ×IPD (%2$+.0f %%%3$s)</string>
+    <string name="t_4bceae048843" formatted="false">el archivo cambió fuera de PhotoMed desde que se guardó</string>
     <string name="t_4bdd711c5b7c" formatted="false">Enviar así</string>
     <string name="t_4be2d4a6d850" formatted="false">Mano a la %1$s de la imagen: entera dentro del cuadro</string>
     <string name="t_4c15aade2391" formatted="false">No se pudo cambiar la fecha</string>
@@ -606,10 +608,12 @@
     <string name="t_6730b4a55d0f" formatted="false">Cambiar la referencia</string>
     <string name="t_67328f50e2e3" formatted="false">Desplegar los controles</string>
     <string name="t_67a6a8875837" formatted="false">Relieve: no se encontró la cara</string>
+    <string name="t_67e5f6907cd8" formatted="false">Fecha corregida</string>
     <string name="t_67e619c9a05e" formatted="false">Analizando…</string>
     <string name="t_67e91749d9da" formatted="false">Punto de piel</string>
     <string name="t_67f8b4c9252e" formatted="false">Papada</string>
     <string name="t_6800b52e5357" formatted="false">Compartir sin datos del paciente (la cara sigue visible)</string>
+    <string name="t_68137c22ee3e" formatted="false">sin cambios desde que se guardó</string>
     <string name="t_6814442ee40e" formatted="false">Álbum en la galería: %1$s</string>
     <string name="t_6871ba7dbcc8" formatted="false">Abajo a la izquierda</string>
     <string name="t_6893cf009de6" formatted="false">Preparando la referencia…</string>
@@ -1138,6 +1142,7 @@
     <string name="t_c38a50292304" formatted="false">Al disparar toma tres y guarda la de mayor coincidencia (evita repetir por un parpadeo).</string>
     <string name="t_c38f74bd14b5" formatted="false">Cuello</string>
     <string name="t_c3d96b63ac7a" formatted="false">Las fotos aparecen en la galería, en un álbum por paciente, con sus datos incrustados como metadatos.</string>
+    <string name="t_c41cf096b41b" formatted="false">sin huella registrada (foto anterior al registro o importada)</string>
     <string name="t_c49d60f2db0a" formatted="false">Lado del texto</string>
     <string name="t_c4c511efd137" formatted="false">Trazando y midiendo el surco…</string>
     <string name="t_c4d7cc98b8ee" formatted="false">Elija el ángulo de %1$d fotos.</string>
@@ -1214,6 +1219,7 @@
     <string name="t_cefd84dbdb1b" formatted="false">No se pudo guardar la línea</string>
     <string name="t_cf3a2d1b5fbe" formatted="false">Alineación automática</string>
     <string name="t_cf3dc15b515d" formatted="false">Secuencia %1$d/%2$d · %3$s</string>
+    <string name="t_cf499becface" formatted="false">Huella SHA-256</string>
     <string name="t_cf49afcc61eb" formatted="false">proporciones de la foto (sin mm)</string>
     <string name="t_cf5d12c09cec" formatted="false">Alejarse</string>
     <string name="t_cf622aafba92" formatted="false">Vista</string>
@@ -1316,6 +1322,7 @@
     <string name="t_dfbde4614273" formatted="false">Expresión: fruncir más el ceño (bajar las cejas)</string>
     <string name="t_dfc5d9d3e25c" formatted="false">Zoom asistido</string>
     <string name="t_dfe5a9d95670" formatted="false">Orientación original</string>
+    <string name="t_dff34bc9a3b0" formatted="false">Integridad</string>
     <string name="t_dffbf368189d" formatted="false">Tono azulado −Δb* frente a la piel vecina</string>
     <string name="t_e0b52191b7f9" formatted="false">Ancho (comisuras), mm</string>
     <string name="t_e0c143aeb928" formatted="false">Cuero cabelludo visible</string>

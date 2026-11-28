@@ -70,11 +70,23 @@ class PhotoRepository(
         val name = pseudonymousId(recordNumber, takenIds())
         val dir = File(metaRoot, name).apply { mkdirs() }
         writeMeta(dir, patientName.trim(), recordNumber.trim(), notes.trim(), consent, System.currentTimeMillis())
+        audit(dir, AuditLog.RECORD_CREATED, name)
         return readExpediente(dir)!!
     }
 
     fun updateExpediente(exp: Expediente, patientName: String, recordNumber: String, notes: String, consent: Boolean) {
         writeMeta(exp.metaDir, patientName.trim(), recordNumber.trim(), notes.trim(), consent, exp.createdAt)
+        audit(exp.metaDir, AuditLog.RECORD_EDITED, exp.id, buildMap {
+            if (patientName.trim() != exp.patientName) put("nombre", "cambiado")
+            if (recordNumber.trim() != exp.recordNumber) put("numero", "cambiado")
+            if (notes.trim() != exp.notes) put("notas", "cambiadas")
+            if (consent != exp.consent) put("consentimiento", if (consent) "sí" else "no")
+        })
+    }
+
+    /** Anota en el registro de auditoría del expediente; un fallo al anotar nunca impide la operación. */
+    private fun audit(dir: File, action: String, target: String, details: Map<String, String> = emptyMap()) {
+        runCatching { AuditLog.append(dir, action, target, details) }
     }
 
     /** Consentimiento registrado del expediente (null si solo se marcó el sí / no de versiones anteriores). */
@@ -87,6 +99,8 @@ class PhotoRepository(
     fun saveConsent(exp: Expediente, r: ConsentRecord, signaturePng: ByteArray? = null) {
         signaturePng?.let { com.photomed.app.align.AtomicFile.writeBytes(File(exp.metaDir, Consent.SIGNATURE), it) }
         Consent.write(exp.metaDir, r.copy(hasSignature = r.hasSignature || signaturePng != null))
+        audit(exp.metaDir, AuditLog.CONSENT, exp.id, mapOf("estado" to if (r.revokedAt != null) "revocado" else "registrado",
+            "finalidades" to r.purposes.joinToString(",") { it.code }, "forma" to r.method.code, "version" to r.textVersion))
         writeMeta(exp.metaDir, exp.patientName, exp.recordNumber, exp.notes, r.active, exp.createdAt)
     }
 
@@ -120,6 +134,8 @@ class PhotoRepository(
             moved.forEach { (u, f) -> store.move(u, if (f.endsWith("/$EXPORT_DIR")) "${exp.id}/$EXPORT_DIR" else exp.id) }
             return null
         }
+        // sin el nombre anterior (llevaba el del paciente)
+        audit(newDir, AuditLog.PSEUDONYMIZED, newId)
         return readExpediente(newDir)
     }
 
@@ -242,7 +258,9 @@ class PhotoRepository(
                 cameraPitch, roll, focalNorm, PhotoMetadata.exposureOf(capture) + Consent.conditions(consentOf(exp)) + conditions),
         )
         val name = "${zone.id}_${variant?.let { "${it}_" } ?: ""}${stampFormat.format(Date(takenAt))}.jpg"
+        val hash = runCatching { AuditLog.sha256(capture) }.getOrNull()
         val uri = store.save(exp.id, name, capture, takenAt)
+        audit(exp.metaDir, AuditLog.PHOTO_SAVED, name, listOfNotNull(hash?.let { "sha256" to it }, "zona" to zone.id).toMap())
         return Photo(uri, name, zone, takenAt)
     }
 
@@ -251,14 +269,25 @@ class PhotoRepository(
      * visible en la galería, pero fuera de las fotos clínicas del expediente.
      */
     fun saveExport(exp: Expediente, file: File, displayName: String, takenAt: Long = System.currentTimeMillis()): Uri =
-        store.save("${exp.id}/$EXPORT_DIR", displayName, file, takenAt)
+        store.save("${exp.id}/$EXPORT_DIR", displayName, file, takenAt).also {
+            audit(exp.metaDir, AuditLog.EXPORTED, displayName, listOfNotNull(runCatching { AuditLog.sha256(file) }.getOrNull()?.let { "sha256" to it }).toMap())
+        }
 
     /**
      * Borra las fotos; sus datos privados solo cuando el borrado está hecho. Si pide confirmación al usuario,
      * se vuelve a llamar tras aceptarla (en Android 10 eso completa el borrado; en 11+ ya está hecho y solo limpia).
      */
-    fun deletePhotos(photos: List<Photo>): DeleteResult = store.delete(photos.map { it.uri }).also { r ->
-        if (r is DeleteResult.Done) photos.forEach { runCatching { forgetPhoto(it.uri) } }
+    fun deletePhotos(photos: List<Photo>): DeleteResult {
+        // el expediente de cada foto, antes de borrarla (después ya no está en la galería)
+        val dirs = runCatching { store.listAll() }.getOrDefault(emptyMap()).let { all ->
+            photos.associateWith { p -> all.entries.firstOrNull { (_, v) -> v.any { it.uri == p.uri } }?.key?.let { File(metaRoot, it) }?.takeIf { it.isDirectory } }
+        }
+        return store.delete(photos.map { it.uri }).also { r ->
+            if (r is DeleteResult.Done) photos.forEach { p ->
+                runCatching { forgetPhoto(p.uri) }
+                dirs[p]?.let { audit(it, AuditLog.PHOTO_DELETED, p.displayName) }
+            }
+        }
     }
 
     /**
@@ -273,6 +302,9 @@ class PhotoRepository(
         var name = "$prefix${stampFormat.format(Date(t))}.jpg"
         while (name in used) { t++; name = "$prefix${stampFormat.format(Date(t))}.jpg" }
         val uri = store.rename(photo.uri, name, t)
+        // «fecha corregida»: la anterior, el nombre anterior y la huella del archivo con los metadatos ya cambiados
+        audit(exp.metaDir, AuditLog.DATE_CORRECTED, name, listOfNotNull("fechaAnterior" to photo.takenAt.toString(), "fechaNueva" to t.toString(),
+            "nombreAnterior" to photo.displayName, runCatching { openStream(uri)?.use { AuditLog.sha256(it) } }.getOrNull()?.let { "sha256" to it }).toMap())
         return Photo(uri, name, photo.zone, t)
     }
 

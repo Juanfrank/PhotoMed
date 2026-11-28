@@ -385,6 +385,7 @@
     <string name="t_3f7285d9f1ae" formatted="false">ear</string>
     <string name="t_3f85d3e65acf" formatted="false">Fifth 5 (lateral canthus → edge) (ideal 20 %), %</string>
     <string name="t_3fd200808030" formatted="false">Reference: %1$d points, %2$d contours and folds</string>
+    <string name="t_3fd26dcc8483" formatted="false">original: %1$s</string>
     <string name="t_400373925bb5" formatted="false">Couldn\'t read the file.</string>
     <string name="t_40231b23fe1b" formatted="false">Sadness (mouth corners down)</string>
     <string name="t_40c672b58eec" formatted="false">Dry hair without styling products</string>
@@ -448,6 +449,7 @@
     <string name="t_4afe25027944" formatted="false">Photo information</string>
     <string name="t_4b813c257383" formatted="false">Shots from photos</string>
     <string name="t_4bc68be6b728" formatted="false">Forehead (eyebrows → hairline): %1$s ×IPD (%2$+.0f %%%3$s)</string>
+    <string name="t_4bceae048843" formatted="false">the file changed outside PhotoMed since it was saved</string>
     <string name="t_4bdd711c5b7c" formatted="false">Send as is</string>
     <string name="t_4be2d4a6d850" formatted="false">Hand on the %1$s of the image: fully inside the frame</string>
     <string name="t_4c15aade2391" formatted="false">Could not change the date</string>
@@ -606,10 +608,12 @@
     <string name="t_6730b4a55d0f" formatted="false">Change the reference</string>
     <string name="t_67328f50e2e3" formatted="false">Expand controls</string>
     <string name="t_67a6a8875837" formatted="false">Relief: face not found</string>
+    <string name="t_67e5f6907cd8" formatted="false">Date corrected</string>
     <string name="t_67e619c9a05e" formatted="false">Analyzing…</string>
     <string name="t_67e91749d9da" formatted="false">Skin point</string>
     <string name="t_67f8b4c9252e" formatted="false">Double chin</string>
     <string name="t_6800b52e5357" formatted="false">Share without patient data (the face is still visible)</string>
+    <string name="t_68137c22ee3e" formatted="false">unchanged since it was saved</string>
     <string name="t_6814442ee40e" formatted="false">Gallery album: %1$s</string>
     <string name="t_6871ba7dbcc8" formatted="false">Bottom left</string>
     <string name="t_6893cf009de6" formatted="false">Preparing the reference…</string>
@@ -1138,6 +1142,7 @@
     <string name="t_c38a50292304" formatted="false">Takes three when shooting and keeps the best match (avoids retakes due to a blink).</string>
     <string name="t_c38f74bd14b5" formatted="false">Neck</string>
     <string name="t_c3d96b63ac7a" formatted="false">Photos appear in the gallery, in one album per patient, with their data embedded as metadata.</string>
+    <string name="t_c41cf096b41b" formatted="false">no recorded fingerprint (photo older than the log, or imported)</string>
     <string name="t_c49d60f2db0a" formatted="false">Text side</string>
     <string name="t_c4c511efd137" formatted="false">Tracing and measuring the fold…</string>
     <string name="t_c4d7cc98b8ee" formatted="false">Choose the view for %1$d photos.</string>
@@ -1214,6 +1219,7 @@
     <string name="t_cefd84dbdb1b" formatted="false">Could not save the line</string>
     <string name="t_cf3a2d1b5fbe" formatted="false">Automatic alignment</string>
     <string name="t_cf3dc15b515d" formatted="false">Sequence %1$d/%2$d · %3$s</string>
+    <string name="t_cf499becface" formatted="false">SHA-256 fingerprint</string>
     <string name="t_cf49afcc61eb" formatted="false">photo proportions (no mm)</string>
     <string name="t_cf5d12c09cec" formatted="false">Move back</string>
     <string name="t_cf622aafba92" formatted="false">View</string>
@@ -1316,6 +1322,7 @@
     <string name="t_dfbde4614273" formatted="false">Expression: frown harder (lower the eyebrows)</string>
     <string name="t_dfc5d9d3e25c" formatted="false">Assisted zoom</string>
     <string name="t_dfe5a9d95670" formatted="false">Original orientation</string>
+    <string name="t_dff34bc9a3b0" formatted="false">Integrity</string>
     <string name="t_dffbf368189d" formatted="false">Bluish tone −Δb* vs neighbouring skin</string>
     <string name="t_e0b52191b7f9" formatted="false">Width (corners), mm</string>
     <string name="t_e0c143aeb928" formatted="false">Visible scalp</string>
