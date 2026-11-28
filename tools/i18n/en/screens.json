@@ -495,5 +495,19 @@
   "Versión del consentimiento": "Consent version",
   "Forma del consentimiento": "Consent method",
   "Balance de blancos: %1$s": "White balance: %1$s",
-  "Fijo en todas las tomas: el color no cambia entre visitas si la luz del consultorio es la misma.": "Fixed for all shots: color stays the same between visits if the clinic's lighting is the same."
+  "Fijo en todas las tomas: el color no cambia entre visitas si la luz del consultorio es la misma.": "Fixed for all shots: color stays the same between visits if the clinic's lighting is the same.",
+  "Sesión terminada · %1$s": "Session finished · %1$s",
+  "Sesión terminada": "Session finished",
+  "Volver al expediente": "Back to the record",
+  "1 saltada": "1 skipped",
+  "%1$d saltadas": "%1$d skipped",
+  "1 bajo el umbral": "1 below threshold",
+  "%1$d bajo el umbral": "%1$d below threshold",
+  "%1$d de %2$d": "%1$d of %2$d",
+  "%1$d (fuera de lo previsto)": "%1$d (not planned)",
+  "%1$d bajo el umbral (se alinean en Comparar)": "%1$d below threshold (aligned in Compare)",
+  "saltada": "skipped",
+  "Tomar": "Take",
+  "Supera el umbral: se guarda sola": "Above threshold: saving automatically",
+  "Revisar": "Review"
 }

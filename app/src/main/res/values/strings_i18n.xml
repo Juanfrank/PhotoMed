@@ -50,6 +50,7 @@
     <string name="t_09b1747ecb81" formatted="false">No se encontraron arrugas ni surcos medibles.</string>
     <string name="t_09cbeb561d9f" formatted="false">El protocolo no tiene tomas.</string>
     <string name="t_09d0f2d1bcf2" formatted="false">blanco</string>
+    <string name="t_09d75e609d19" formatted="false">Volver al expediente</string>
     <string name="t_09d78d508a5e" formatted="false">Sin datos del paciente</string>
     <string name="t_0a2e4188186c" formatted="false">Rasgo · medida</string>
     <string name="t_0a3f30b0eafe" formatted="false">Medidas de líneas y surcos</string>
@@ -76,6 +77,7 @@
     <string name="t_0ce5df425650" formatted="false">Encuadre la pierna entera: cadera, rodilla y tobillo</string>
     <string name="t_0d03edf094d3" formatted="false">Descartar la línea</string>
     <string name="t_0d14bbd7d06c" formatted="false">caderas</string>
+    <string name="t_0d28d1e7709c" formatted="false">Supera el umbral: se guarda sola</string>
     <string name="t_0d30c89f2b38" formatted="false">Gire la cámara ↻</string>
     <string name="t_0d384b0e671f" formatted="false">Entendido</string>
     <string name="t_0d550d593192" formatted="false">Eliminar %1$s (falso positivo)</string>
@@ -95,6 +97,7 @@
     <string name="t_1013f0d542fe" formatted="false">Pie a la %1$s de la imagen: se ven las uñas; muestre la planta</string>
     <string name="t_10301d22d36a" formatted="false">Tipo probable</string>
     <string name="t_107dd702208f" formatted="false">Compartir el registro de errores</string>
+    <string name="t_10da9669bcff" formatted="false">%1$d bajo el umbral</string>
     <string name="t_10fb09e807dd" formatted="false">Logo para exportar</string>
     <string name="t_10fc6506de38" formatted="false">contornos</string>
     <string name="t_112c4deba876" formatted="false">Finalidades autorizadas</string>
@@ -155,6 +158,7 @@
     <string name="t_18d3918aeb42" formatted="false">alta: %1$s</string>
     <string name="t_18ec8fd63278" formatted="false">Cabeza: enderezar %1$s° (inclinada a la derecha)</string>
     <string name="t_190ec9d008a6" formatted="false">1 zona más</string>
+    <string name="t_191091602a68" formatted="false">%1$d saltadas</string>
     <string name="t_19242be76ba9" formatted="false">Número de expediente</string>
     <string name="t_1948b63a9da9" formatted="false">el cuello y el escote</string>
     <string name="t_195bcd630dc2" formatted="false">Coincidencia por rasgo: %1$s</string>
@@ -219,6 +223,7 @@
     <string name="t_247eb52cfe22" formatted="false">Error al capturar</string>
     <string name="t_24ab142de9ab" formatted="false">Inclinación que iguala las proporciones de anchos (superior, medio, inferior) de ambos contornos.</string>
     <string name="t_24b274ac2e7a" formatted="false">Separe un poco los pies</string>
+    <string name="t_24ee01de3328" formatted="false">1 saltada</string>
     <string name="t_250e10a51535" formatted="false">Frontal</string>
     <string name="t_251335561371" formatted="false">más a la derecha</string>
     <string name="t_25de1b008229" formatted="false">Alto hendidura, mm</string>
@@ -706,6 +711,7 @@
     <string name="t_7e30dbc7dfca" formatted="false">Contorno interno</string>
     <string name="t_7e4f2c8b169c" formatted="false">Cree una lista de tomas (zonas, gestos, cantidad, coincidencia, luz y referencia) o importe una que le compartieron.</string>
     <string name="t_7e534a11685d" formatted="false">puntos de piel</string>
+    <string name="t_7e80e0a784e5" formatted="false">Revisar</string>
     <string name="t_7eb209f8c778" formatted="false">Miniaturas discretas</string>
     <string name="t_7ee1b19b9bed" formatted="false">Mover hacia abajo</string>
     <string name="t_7f1d0f13fb17" formatted="false">Archivo</string>
@@ -834,6 +840,7 @@
     <string name="t_918e6c2cd00d" formatted="false">Perspectiva vertical</string>
     <string name="t_91aa28956e31" formatted="false">Espejo de la referencia</string>
     <string name="t_91ad59f14f99" formatted="false">Mantenga pulsada una zona para elegir varias: inicie una secuencia de fotos o guárdela como protocolo.</string>
+    <string name="t_91b24f43c972" formatted="false">1 bajo el umbral</string>
     <string name="t_9272bf0b27dd" formatted="false">caderas, pliegues glúteos y muslos</string>
     <string name="t_92b6ccb678fa" formatted="false">Frente central / interpupilar</string>
     <string name="t_9324907d3d1a" formatted="false">mesoprosopo (medio)</string>
@@ -893,6 +900,7 @@
     <string name="t_9dcc5693fc83" formatted="false">Disparo automático activado</string>
     <string name="t_9e33a91b0e7e" formatted="false">No se encontró piel para igualar</string>
     <string name="t_9e975e601be9" formatted="false">Encuadre el cuero cabelludo, no la cara</string>
+    <string name="t_9ea0ba1197c5" formatted="false">%1$d de %2$d</string>
     <string name="t_9ee1b812c554" formatted="false">Algunas fotografías no se pudieron compartir</string>
     <string name="t_9f0a54155487" formatted="false">Corona (coronilla)</string>
     <string name="t_9f494a0c7bc4" formatted="false">Desplegar</string>
@@ -959,6 +967,7 @@
     <string name="t_a933ca0fbf05" formatted="false">Triángulo</string>
     <string name="t_a94a1f03f86a" formatted="false">Fijo en todas las tomas: el color no cambia entre visitas si la luz del consultorio es la misma.</string>
     <string name="t_a9a4ba0d6b05" formatted="false">Información</string>
+    <string name="t_a9ab9e3e0337" formatted="false">saltada</string>
     <string name="t_a9c0140505bf" formatted="false">igual a la referencia</string>
     <string name="t_a9f2783372f5" formatted="false">Ancho mandibular (bigonial aprox.), mm</string>
     <string name="t_aa1fcb4c281c" formatted="false">Transición: %1$.1f s</string>
@@ -1077,6 +1086,7 @@
     <string name="t_be7dbbf70598" formatted="false">Pies completos: los dedos y los bordes dentro del cuadro</string>
     <string name="t_be94adf8a363" formatted="false">Alineadas %1$d fotos a la referencia (%2$s)</string>
     <string name="t_beaa8a4d3c28" formatted="false">Última toma</string>
+    <string name="t_bee3a3387b64" formatted="false">Tomar</string>
     <string name="t_bf3c8c0f321a" formatted="false">Cabeza inclinada %1$s°: contorno, ojos, cejas y línea del pelo; las alturas de la frente están corregidas a las de una toma frontal a nivel.</string>
     <string name="t_bf50dba7b949" formatted="false">Se eliminarán el expediente de %1$s y sus %2$d fotografías de la galería. Esta acción no se puede deshacer.</string>
     <string name="t_bf5c872b2749" formatted="false">cámara %1$s / %2$s</string>
@@ -1091,6 +1101,7 @@
     <string name="t_c105f7a0e771" formatted="false">Contornos: %1$s</string>
     <string name="t_c114994c49e6" formatted="false">mejillas</string>
     <string name="t_c132a1589c3a" formatted="false">Pide la huella, el rostro o el PIN del dispositivo al abrirla y al volver tras 30 s.</string>
+    <string name="t_c14045d4103a" formatted="false">Sesión terminada · %1$s</string>
     <string name="t_c1505510411d" formatted="false">Bienvenido a PhotoMed</string>
     <string name="t_c1546eff2391" formatted="false">Expresión: entrecerrar los ojos como en la referencia</string>
     <string name="t_c1af288ae315" formatted="false">Añadir toma</string>
@@ -1223,6 +1234,7 @@
     <string name="t_d56d19670a72" formatted="false">Zoom</string>
     <string name="t_d57eb960ad9c" formatted="false">Si la app se cierra por un error, queda registrado aquí (sin fotos ni datos del paciente).</string>
     <string name="t_d598fe776cd3" formatted="false">Diferencia de altura de los pezones, % del tronco</string>
+    <string name="t_d5c3f269482e" formatted="false">%1$d bajo el umbral (se alinean en Comparar)</string>
     <string name="t_d6adbcd82421" formatted="false">Altura facial (nasion → mentón), mm</string>
     <string name="t_d712e343d9bd" formatted="false">Consentimiento registrado. Las fotos nuevas lo llevan en sus datos.</string>
     <string name="t_d737047377da" formatted="false">d MMM yyyy</string>
@@ -1346,6 +1358,7 @@
     <string name="t_ead43ca3f825" formatted="false">el punto elegido no parece piel natural: elija piel sin sombra ni brillo</string>
     <string name="t_eb06430dfef3" formatted="false">Contornos (configuración)</string>
     <string name="t_eb29391f8be7" formatted="false">No se detecta el cuerpo del paciente</string>
+    <string name="t_eb345defe33f" formatted="false">%1$d (fuera de lo previsto)</string>
     <string name="t_eb823a506f9f" formatted="false">Tiempo de transición</string>
     <string name="t_ebaa417f7c98" formatted="false">Seleccione dos o más fotografías abajo para compararlas.</string>
     <string name="t_ebb890c46560" formatted="false">Pies (dorso)</string>
@@ -1385,6 +1398,7 @@
     <string name="t_f160e84da1b1" formatted="false">silueta abdominal, glúteo y axila</string>
     <string name="t_f1cf91e0bddc" formatted="false">Desviación hacia abajo</string>
     <string name="t_f1ff8ac62d87" formatted="false">contorno craneal</string>
+    <string name="t_f200cfe2da5c" formatted="false">Sesión terminada</string>
     <string name="t_f21ff0cca999" formatted="false">rojo</string>
     <string name="t_f23570e88159" formatted="false">Parietal derecho</string>
     <string name="t_f24d8579fbb1" formatted="false">Contorno facial</string>

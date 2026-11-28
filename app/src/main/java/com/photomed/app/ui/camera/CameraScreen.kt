@@ -274,6 +274,8 @@ private fun CameraContent(expId: String, zone: Zone, onBack: () -> Unit, sequenc
     // foto recién tomada en revisión (Guardar / Repetir); se conserva al volver de Comparar
     var reviewName by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<String?>(null) }
     var lastNear by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
+    // la última foto superó el umbral de coincidencia: la revisión la guarda sola tras una cuenta atrás
+    var lastMatch by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
     var liveMatch by remember { mutableStateOf(true) }
     val prefs = remember { context.getSharedPreferences("photomed", android.content.Context.MODE_PRIVATE) }
     var autoCapture by remember { mutableStateOf(step?.autoCapture ?: prefs.getBoolean("auto_capture", true)) }
@@ -805,7 +807,7 @@ private fun CameraContent(expId: String, zone: Zone, onBack: () -> Unit, sequenc
                     .also { file.delete() }
                 scope.launch {
                     capturing = false
-                    saved.onSuccess { lastSaved = it; reload++; lastNear = false; reviewName = it.displayName }.onFailure { snackbar.showSnackbar(tr("No se pudo guardar: %1\$s", it.message)) }
+                    saved.onSuccess { lastSaved = it; reload++; lastNear = false; lastMatch = false; reviewName = it.displayName }.onFailure { snackbar.showSnackbar(tr("No se pudo guardar: %1\$s", it.message)) }
                 }
                 val photo = saved.getOrNull() ?: return@launch
                 val msg = runCatching { ReliefCapture.process(context, frames, photo.uri, focal, zoom, depthMm) }
@@ -931,6 +933,7 @@ private fun CameraContent(expId: String, zone: Zone, onBack: () -> Unit, sequenc
                         lastSaved = it
                         reload++
                         lastNear = conditions["Status"] == MatchStatus.CLOSE.name
+                        lastMatch = conditions["Status"] == MatchStatus.MATCH.name
                         // se muestra la foto para guardarla o repetirla
                         reviewName = it.displayName
                     }.onFailure {
@@ -1499,7 +1502,7 @@ private fun CameraContent(expId: String, zone: Zone, onBack: () -> Unit, sequenc
                 onCompare = onCompare,
                 review = com.photomed.app.ui.gallery.ReviewActions(onKeep = ::keep, onRetry = {
                     reviewName = null; lastSaved = null; reload++
-                }))
+                }, autoKeepMs = if (lastMatch) AUTO_KEEP_MS else null))
         }
     }
     if (showSettings) {
@@ -1753,3 +1756,6 @@ internal fun Isolated(content: @Composable () -> Unit) { content() }
 
 @Composable
 private fun androidx.compose.foundation.layout.BoxScope.IsolatedBox(content: @Composable androidx.compose.foundation.layout.BoxScope.() -> Unit) { content() }
+
+/** Guardado automático de una foto que supera el umbral: tiempo para pulsar «Repetir» o «Revisar». */
+const val AUTO_KEEP_MS = 2500L

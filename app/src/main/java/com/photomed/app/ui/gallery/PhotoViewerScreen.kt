@@ -100,7 +100,8 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /** Revisión tras la captura: la foto recién tomada, con Guardar (se queda) o Repetir (se elimina). */
-class ReviewActions(val onKeep: () -> Unit, val onRetry: () -> Unit)
+/** [autoKeepMs]: la foto superó el umbral; se guarda sola pasado este tiempo salvo que se pida repetir o revisar. */
+class ReviewActions(val onKeep: () -> Unit, val onRetry: () -> Unit, val autoKeepMs: Long? = null)
 
 /**
  * Visor de fotos de una zona. [onCompare]: abre Comparar con las fotos dadas (nombres). [review]:
@@ -426,7 +427,23 @@ fun PhotoViewerScreen(expId: String, zone: Zone, initialName: String, onBack: ()
         },
         snackbarHost = { SnackbarHost(snackbar) },
         bottomBar = {
-            if (review != null) androidx.compose.foundation.layout.Row(
+            if (review != null) androidx.compose.foundation.layout.Column(Modifier.background(Color.Black)) {
+            // guardado automático (recomendación 24): cuenta atrás visible; «Revisar» la detiene
+            var autoLeft by remember { mutableStateOf(review.autoKeepMs) }
+            autoLeft?.let { total ->
+                val prog = remember { androidx.compose.animation.core.Animatable(0f) }
+                LaunchedEffect(total) {
+                    prog.animateTo(1f, androidx.compose.animation.core.tween(total.toInt(), easing = androidx.compose.animation.core.LinearEasing))
+                    if (!retrying) review.onKeep()
+                }
+                androidx.compose.foundation.layout.Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 8.dp, top = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically) {
+                    Text(tr("Supera el umbral: se guarda sola"), color = Color.White, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
+                    androidx.compose.material3.TextButton(onClick = { autoLeft = null }) { Text(tr("Revisar")) }
+                }
+                androidx.compose.material3.LinearProgressIndicator({ prog.value }, Modifier.fillMaxWidth().padding(horizontal = 16.dp))
+            }
+            androidx.compose.foundation.layout.Row(
                 Modifier.fillMaxWidth().background(Color.Black).navigationBarsPadding().padding(horizontal = 16.dp, vertical = 10.dp),
                 horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(12.dp)) {
                 androidx.compose.material3.OutlinedButton(enabled = !retrying, modifier = Modifier.weight(1f), onClick = {
@@ -439,6 +456,7 @@ fun PhotoViewerScreen(expId: String, zone: Zone, initialName: String, onBack: ()
                 androidx.compose.material3.Button(onClick = review.onKeep, modifier = Modifier.weight(1f)) {
                     Icon(Icons.Default.Check, null); androidx.compose.foundation.layout.Spacer(Modifier.padding(start = 8.dp)); Text(tr("Guardar"))
                 }
+            }
             }
         },
     ) { padding ->

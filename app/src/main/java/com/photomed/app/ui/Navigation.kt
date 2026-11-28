@@ -108,10 +108,11 @@ fun AppNavigation() {
             )
         }
         composable(
-            "camera/{exp}/{zone}?seq={seq}&protocol={protocol}&step={step}",
+            "camera/{exp}/{zone}?seq={seq}&protocol={protocol}&step={step}&since={since}",
             arguments = listOf(navArgument("seq") { type = NavType.StringType; nullable = true; defaultValue = null },
                 navArgument("protocol") { type = NavType.StringType; nullable = true; defaultValue = null },
-                navArgument("step") { type = NavType.IntType; defaultValue = 0 }),
+                navArgument("step") { type = NavType.IntType; defaultValue = 0 },
+                navArgument("since") { type = NavType.LongType; defaultValue = 0L }),
         ) { entry ->
             val exp = entry.arguments?.getString("exp").orEmpty()
             val zone = Zone.fromId(entry.arguments?.getString("zone")) ?: return@composable
@@ -121,24 +122,44 @@ fun AppNavigation() {
             val pid = entry.arguments?.getString("protocol")
             val protocol = androidx.compose.runtime.remember(pid) { pid?.let { com.photomed.app.data.Protocols.get(ctx, it) } }
             val stepIdx = entry.arguments?.getInt("step") ?: 0
+            // inicio de la sesión (protocolo o secuencia): se pasa de una cámara a la siguiente para el resumen final
+            val sinceArg = entry.arguments?.getLong("since") ?: 0L
+            val since = androidx.compose.runtime.remember { if (sinceArg > 0) sinceArg else System.currentTimeMillis() - 1000 }
+            fun summary(extra: String) = nav.navigate("session/$exp?since=$since$extra") { popUpTo(entry.destination.id) { inclusive = true } }
             CameraScreen(expId = exp, zone = zone, onBack = { entry.back() }, sequence = seq,
                 protocol = protocol, stepIndex = stepIdx,
                 onProtocolNext = { next ->
                     // paso siguiente: su cámara sustituye a la actual; al terminar, vuelve
                     if (entry.lifecycle.currentState == Lifecycle.State.RESUMED) {
                         val s = next?.let { protocol?.steps?.getOrNull(it) }
-                        if (s == null) entry.back()
-                        else nav.navigate("camera/$exp/${s.zone.id}?protocol=$pid&step=$next") { popUpTo(entry.destination.id) { inclusive = true } }
+                        if (s == null) summary("&protocol=$pid")
+                        else nav.navigate("camera/$exp/${s.zone.id}?protocol=$pid&step=$next&since=$since") { popUpTo(entry.destination.id) { inclusive = true } }
                     }
                 },
                 onCompare = { names -> entry.go("compare/$exp?zone=${zone.id}&sel=" + android.net.Uri.encode(names.joinToString("|"))) },
                 onNext = { next ->
                     // secuencia: la cámara de la zona siguiente sustituye a la actual; al final, vuelve
                     if (entry.lifecycle.currentState == Lifecycle.State.RESUMED) {
-                        if (next == null) entry.back()
-                        else nav.navigate("camera/$exp/${next.id}?seq=$seqArg") { popUpTo(entry.destination.id) { inclusive = true } }
+                        if (next == null) summary("&seq=$seqArg")
+                        else nav.navigate("camera/$exp/${next.id}?seq=$seqArg&since=$since") { popUpTo(entry.destination.id) { inclusive = true } }
                     }
                 })
+        }
+        composable(
+            "session/{exp}?since={since}&protocol={protocol}&seq={seq}",
+            arguments = listOf(navArgument("since") { type = NavType.LongType; defaultValue = 0L },
+                navArgument("protocol") { type = NavType.StringType; nullable = true; defaultValue = null },
+                navArgument("seq") { type = NavType.StringType; nullable = true; defaultValue = null }),
+        ) { entry ->
+            val exp = entry.arguments?.getString("exp").orEmpty()
+            val ctx = androidx.compose.ui.platform.LocalContext.current
+            val pid = entry.arguments?.getString("protocol")
+            val protocol = androidx.compose.runtime.remember(pid) { pid?.let { com.photomed.app.data.Protocols.get(ctx, it) } }
+            val seq = entry.arguments?.getString("seq")?.split(',')?.mapNotNull { Zone.fromId(it) }.orEmpty()
+            com.photomed.app.ui.camera.SessionSummaryScreen(exp, entry.arguments?.getLong("since") ?: 0L, protocol, seq,
+                onDone = { entry.back() },
+                onCompare = { zone -> entry.go("compare/$exp?zone=${zone.id}") },
+                onRetake = { zone -> entry.go("camera/$exp/${zone.id}") })
         }
         composable(
             "compare/{exp}?zone={zone}&sel={sel}",
