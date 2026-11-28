@@ -9,6 +9,7 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.material.icons.filled.FullscreenExit
 import androidx.compose.material.icons.filled.Fullscreen
 import androidx.compose.material.icons.filled.Crop
+import androidx.compose.material.icons.filled.Slideshow
 import androidx.compose.material.icons.filled.Flip
 import androidx.compose.material.icons.filled.RotateRight
 import androidx.compose.material.icons.filled.Layers
@@ -195,6 +196,8 @@ fun CompareScreen(expId: String, initialZone: Zone?, onBack: () -> Unit, initial
     var conditionsWarning by remember { mutableStateOf<String?>(null) }
     // medidas no comparables entre fotos (recomendación 29): giro de la cabeza o escala distintos
     var yawIssue by remember { mutableStateOf<String?>(null) }
+    // modo presentación al paciente (recomendación 33)
+    var presenting by remember { mutableStateOf(false) }
     var hairlineInfo by remember { mutableStateOf<String?>(null) }
     var nearCaptured by remember { mutableStateOf(false) }
     var exportSheet by remember { mutableStateOf(false) }
@@ -489,6 +492,12 @@ fun CompareScreen(expId: String, initialZone: Zone?, onBack: () -> Unit, initial
                                 leadingIcon = { Icon(Icons.Default.IosShare, null) },
                                 enabled = seq != null,
                                 onClick = { menu = false; exportSheet = true },
+                            )
+                            DropdownMenuItem(
+                                text = { Text(tr("Presentar al paciente")) },
+                                leadingIcon = { Icon(Icons.Default.Slideshow, null) },
+                                enabled = seq != null,
+                                onClick = { menu = false; presenting = true },
                             )
                             DropdownMenuItem(
                                 text = { Text(tr("Restablecer zoom")) },
@@ -1112,6 +1121,19 @@ fun CompareScreen(expId: String, initialZone: Zone?, onBack: () -> Unit, initial
             onCancel = { cropEditing = false }) { r -> manualCrop = r; cropEditing = false }
     }
 
+    if (presenting && seq != null) {
+        val shown = seq.mapNotNull { p -> resultOf(p)?.let { p.key to it } }.toMap()
+        // las fotos como se ven (alineación, recorte, color y orientación), sin trazos ni medidas
+        val imgs by androidx.compose.runtime.produceState<List<Pair<android.graphics.Bitmap, String>>?>(null, seq) {
+            val labels = stampLabels(seq.map { it.takenAt })
+            value = seq.mapIndexedNotNull { i, p ->
+                runCatching { CompareExport.render(context, p, shown[p.key], shownColors[p.key], width = 1080, crop = effectiveCrop(),
+                    orient = com.photomed.app.align.ImageEdit(viewRot, viewMirror), view = ViewLayers(diagram = false, notes = false, overlay = false)) }
+                    .getOrNull()?.let { b -> b to (if (seq.size == 2) (if (i == 0) tr("Antes · %1\$s", labels[i]) else tr("Después · %1\$s", labels[i])) else labels[i]) }
+            }
+        }
+        PresentationMode(imgs, onExit = { presenting = false })
+    }
     if (exportSheet && seq != null) {
         val shown = seq.mapNotNull { p -> resultOf(p)?.let { p.key to it } }.toMap()
         // las mismas líneas y anotaciones que se ven (ya en la foto corregida en perspectiva)

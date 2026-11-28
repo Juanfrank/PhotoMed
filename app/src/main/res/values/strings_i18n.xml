@@ -792,6 +792,7 @@
     <string name="t_842afc34500b" formatted="false">Sin gafas</string>
     <string name="t_842eda68cab4" formatted="false">Contorno externo</string>
     <string name="t_84378b0c5b0d" formatted="false">Usar la media</string>
+    <string name="t_8469b819bcbd" formatted="false">Antes y después: deslice para comparar</string>
     <string name="t_8494ff547ed6" formatted="false">Autor (opcional)</string>
     <string name="t_84aebef27172" formatted="false">Lado a lado</string>
     <string name="t_84eb18f7c1e1" formatted="false">mejillas ≤ %1$d %%</string>
@@ -1349,6 +1350,7 @@
     <string name="t_deff6d5f9ba5" formatted="false">nariz</string>
     <string name="t_df25b519128a" formatted="false">Resultados importados: %1$d fotos del protocolo «%2$s»</string>
     <string name="t_df3d0988aabe" formatted="false">Elegir varias zonas</string>
+    <string name="t_df572d5b78ff" formatted="false">Mantenga pulsado para salir</string>
     <string name="t_df7755ce5e9b" formatted="false">Rectitud</string>
     <string name="t_dfab2229cb3e" formatted="false">Cabeza: corregir giro %1$s°</string>
     <string name="t_dfbde4614273" formatted="false">Expresión: fruncir más el ceño (bajar las cejas)</string>
@@ -1356,6 +1358,7 @@
     <string name="t_dfe5a9d95670" formatted="false">Orientación original</string>
     <string name="t_dff34bc9a3b0" formatted="false">Integridad</string>
     <string name="t_dffbf368189d" formatted="false">Tono azulado −Δb* frente a la piel vecina</string>
+    <string name="t_e059562aa75f" formatted="false">Presentar al paciente</string>
     <string name="t_e09469977d0e" formatted="false">Escala del paciente</string>
     <string name="t_e0b52191b7f9" formatted="false">Ancho (comisuras), mm</string>
     <string name="t_e0c143aeb928" formatted="false">Cuero cabelludo visible</string>

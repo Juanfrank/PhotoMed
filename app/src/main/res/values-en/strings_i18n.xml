@@ -792,6 +792,7 @@
     <string name="t_842afc34500b" formatted="false">No glasses</string>
     <string name="t_842eda68cab4" formatted="false">Outer contour</string>
     <string name="t_84378b0c5b0d" formatted="false">Use the average</string>
+    <string name="t_8469b819bcbd" formatted="false">Before and after: slide to compare</string>
     <string name="t_8494ff547ed6" formatted="false">Author (optional)</string>
     <string name="t_84aebef27172" formatted="false">Side by side</string>
     <string name="t_84eb18f7c1e1" formatted="false">cheeks ≤ %1$d %%</string>
@@ -1349,6 +1350,7 @@
     <string name="t_deff6d5f9ba5" formatted="false">nose</string>
     <string name="t_df25b519128a" formatted="false">Results imported: %1$d photos from the protocol «%2$s»</string>
     <string name="t_df3d0988aabe" formatted="false">Choose several areas</string>
+    <string name="t_df572d5b78ff" formatted="false">Press and hold to exit</string>
     <string name="t_df7755ce5e9b" formatted="false">Straightness</string>
     <string name="t_dfab2229cb3e" formatted="false">Head: correct turn %1$s°</string>
     <string name="t_dfbde4614273" formatted="false">Expression: frown harder (lower the eyebrows)</string>
@@ -1356,6 +1358,7 @@
     <string name="t_dfe5a9d95670" formatted="false">Original orientation</string>
     <string name="t_dff34bc9a3b0" formatted="false">Integrity</string>
     <string name="t_dffbf368189d" formatted="false">Bluish tone −Δb* vs neighbouring skin</string>
+    <string name="t_e059562aa75f" formatted="false">Present to the patient</string>
     <string name="t_e09469977d0e" formatted="false">Patient scale</string>
     <string name="t_e0b52191b7f9" formatted="false">Width (corners), mm</string>
     <string name="t_e0c143aeb928" formatted="false">Visible scalp</string>
