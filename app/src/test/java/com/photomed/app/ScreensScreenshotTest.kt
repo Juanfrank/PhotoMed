@@ -86,7 +86,12 @@ class SettingsScreenshotTest {
 
     @org.junit.Test
     fun settings() = paparazzi.snapshot {
-        com.photomed.app.ui.theme.PhotoMedTheme { com.photomed.app.ui.settings.SettingsScreen(onBack = {}) }
+        // la pantalla de ajustes consulta los expedientes (renombrar álbumes): un repositorio vacío en un directorio temporal
+        val dir = java.nio.file.Files.createTempDirectory("ajustes").toFile()
+        val repo = com.photomed.app.data.PhotoRepository(java.io.File(dir, "meta"), com.photomed.app.data.FilePhotoStore(java.io.File(dir, "fotos")))
+        androidx.compose.runtime.CompositionLocalProvider(com.photomed.app.ui.LocalRepository provides repo) {
+            com.photomed.app.ui.theme.PhotoMedTheme { com.photomed.app.ui.settings.SettingsScreen(onBack = {}) }
+        }
     }
 
 }
