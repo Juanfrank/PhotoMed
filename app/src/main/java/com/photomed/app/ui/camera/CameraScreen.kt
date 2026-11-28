@@ -286,6 +286,8 @@ private fun CameraContent(expId: String, zone: Zone, onBack: () -> Unit, sequenc
     var nearCapture by remember { mutableStateOf(prefs.getBoolean("auto_capture_near", true)) }
     /** Ráfaga de 3 fotos: se guarda la de mayor coincidencia. */
     var burst by remember { mutableStateOf(prefs.getBoolean("burst", true)) }
+    var voiceOn by remember { mutableStateOf(prefs.getBoolean(PatientVoice.PREF, false)) }
+    var shutterKeysOn by remember { mutableStateOf(prefs.getBoolean(ShutterKeys.PREF, true)) }
     // Medición de relieve (estéreo fotométrico con la pantalla, cámara frontal)
     var reliefMode by remember { mutableStateOf(prefs.getBoolean("relief_mode", false)) }
     var psPattern by remember { mutableStateOf<com.photomed.app.align.PhotometricStereo.Pattern?>(null) }
@@ -1029,6 +1031,26 @@ private fun CameraContent(expId: String, zone: Zone, onBack: () -> Unit, sequenc
         }
     }
 
+    // disparo con volumen o mando Bluetooth (recomendación 30)
+    val shutterNow by rememberUpdatedState { if (!capturing && reviewName == null) capture() }
+    DisposableEffect(shutterKeysOn) {
+        ShutterKeys.handler = if (shutterKeysOn) ({ shutterNow() }) else null
+        onDispose { ShutterKeys.handler = null }
+    }
+    // indicaciones habladas para el paciente (recomendación 30): la corrección principal, sin grados
+    val voice = remember(voiceOn) { if (voiceOn) PatientVoice(context) else null }
+    DisposableEffect(voice) { onDispose { voice?.close() } }
+    val spokenNow by rememberUpdatedState(if (voice == null || capturing || reviewName != null) null else when (live?.eval?.status) {
+        MatchStatus.MATCH -> tr("No se mueva")
+        MatchStatus.SEARCHING, null -> null
+        else -> correctionItems(live, null, null).minByOrNull(HintCues::priority)
+            ?.let { HintText.spoken(it, rearCamera = lensFacing == CameraSelector.LENS_FACING_BACK) }
+    })
+    LaunchedEffect(voice) {
+        if (voice == null) return@LaunchedEffect
+        while (true) { voice.say(spokenNow); kotlinx.coroutines.delay(500) }
+    }
+
     Box(Modifier.fillMaxSize()) {
     Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()) {
         // Barra superior
@@ -1523,6 +1545,8 @@ private fun CameraContent(expId: String, zone: Zone, onBack: () -> Unit, sequenc
             nearCapture = nearCapture, onNearCapture = { nearCapture = it; prefs.edit().putBoolean("auto_capture_near", it).apply() },
             burst = burst, onBurst = { burst = it; prefs.edit().putBoolean("burst", it).apply() },
             expert = expert, onExpert = { expert = it; prefs.edit().putBoolean("camera_expert", it).apply() },
+            voice = voiceOn, onVoice = { voiceOn = it; prefs.edit().putBoolean(PatientVoice.PREF, it).apply() },
+            shutterKeys = shutterKeysOn, onShutterKeys = { shutterKeysOn = it; prefs.edit().putBoolean(ShutterKeys.PREF, it).apply() },
             onDismiss = { showSettings = false },
         )
     }
@@ -1560,11 +1584,15 @@ fun MatchSettingsSheet(
     onBurst: (Boolean) -> Unit = {},
     expert: Boolean = false,
     onExpert: (Boolean) -> Unit = {},
+    voice: Boolean = false,
+    onVoice: (Boolean) -> Unit = {},
+    shutterKeys: Boolean = true,
+    onShutterKeys: (Boolean) -> Unit = {},
     onDismiss: () -> Unit,
 ) {
     SafeBottomSheet(onDismiss = onDismiss) {
         MatchSettingsContent(autoCapture, threshold, onAutoCapture, onThreshold, zoomAssist, onZoomAssist, useGaze, onUseGaze,
-            feedback, onFeedback, nearCapture, onNearCapture, burst, onBurst, expert, onExpert)
+            feedback, onFeedback, nearCapture, onNearCapture, burst, onBurst, expert, onExpert, voice, onVoice, shutterKeys, onShutterKeys)
     }
 }
 
@@ -1582,6 +1610,10 @@ fun MatchSettingsContent(
     onBurst: (Boolean) -> Unit = {},
     expert: Boolean = false,
     onExpert: (Boolean) -> Unit = {},
+    voice: Boolean = false,
+    onVoice: (Boolean) -> Unit = {},
+    shutterKeys: Boolean = true,
+    onShutterKeys: (Boolean) -> Unit = {},
 ) {
     Column(Modifier.padding(horizontal = 24.dp).padding(bottom = 32.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(tr("Coincidencia con la referencia"), style = MaterialTheme.typography.titleLarge)
@@ -1614,6 +1646,10 @@ fun MatchSettingsContent(
             "la alineación fina se hace en Comparar.", 80), nearCapture, onNearCapture)
         SettingSwitch(tr("Ráfaga de 3 fotos"), tr("Al disparar toma tres y guarda la de mayor coincidencia (evita repetir por un parpadeo)."),
             burst, onBurst)
+        SettingSwitch(tr("Indicaciones habladas para el paciente"), tr("La app le dice al paciente cómo colocarse (girar, subir o bajar la barbilla, " +
+            "mirar al frente) y que no se mueva al disparar. Con la cámara trasera, los lados se dicen desde el paciente."), voice, onVoice)
+        SettingSwitch(tr("Disparar con volumen o mando Bluetooth"), tr("Los botones de volumen, o un mando de selfie emparejado, " +
+            "toman la foto con la cámara abierta."), shutterKeys, onShutterKeys)
         SettingSwitch(tr("Vibración y sonido de guía"), tr("Pulsos que se aceleran al acercarse a la coincidencia y un tono al coincidir, " +
             "para no tener que mirar la pantalla."), feedback, onFeedback)
         Row(

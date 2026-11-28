@@ -208,6 +208,33 @@ object HintText {
     private val R_ZOOM = Regex("^zoom asistido $N×$")
 
     /**
+     * La indicación dicha en voz alta al paciente (recomendación 30): solo lo que hace el paciente, sin grados y con los
+     * lados desde el propio paciente. Con la cámara trasera la izquierda de la imagen es la derecha del paciente; con la
+     * frontal el paciente ve la pantalla, y los giros se dicen sin lado. null si la indicación es para el operador.
+     */
+    fun spoken(h: String, rearCamera: Boolean): String? {
+        fun m(r: Regex) = r.containsMatchIn(h)
+        // lado de la imagen → lado del paciente (cámara trasera)
+        fun side(imageLeft: Boolean) = if (!rearCamera) null else if (imageLeft) tr("su derecha") else tr("su izquierda")
+        return when {
+            m(R_TURN_LEFT) -> side(true)?.let { tr("Gire la cabeza un poco hacia %1\$s", it) } ?: tr("Gire la cabeza un poco, despacio")
+            m(R_TURN_RIGHT) -> side(false)?.let { tr("Gire la cabeza un poco hacia %1\$s", it) } ?: tr("Gire la cabeza un poco, despacio")
+            m(R_PROFILE) -> tr("Siga girando la cabeza, despacio")
+            m(R_TURN_MORE) -> tr("Gire un poco más")
+            m(R_TURN_LESS) -> tr("Gire un poco menos")
+            m(R_YAW) -> tr("Ponga la cara de frente a la cámara")
+            m(R_CHIN_DOWN_F) || m(R_CHIN_DOWN) -> tr("Baje un poco la barbilla")
+            m(R_CHIN_UP_F) || m(R_CHIN_UP) -> tr("Suba un poco la barbilla")
+            m(R_ROLL_RIGHT) || m(R_ROLL_LEFT) -> tr("Enderece la cabeza")
+            h == "Mirada: al frente" -> tr("Mire al frente, a la cámara")
+            h == "Cara: mirar a la derecha de la imagen" -> side(false)?.let { tr("Mire hacia %1\$s", it) }
+            h == "Cara: mirar a la izquierda de la imagen" -> side(true)?.let { tr("Mire hacia %1\$s", it) }
+            h.startsWith("Expresión: ") -> imperative(h).removePrefix(tr("Paciente: %1\$s").substringBefore("%")).replaceFirstChar { it.uppercase() }
+            else -> null
+        }
+    }
+
+    /**
      * La indicación como frase imperativa con sujeto explícito: «Paciente: …» lo que hace el paciente (cabeza, barbilla,
      * mirada, expresión; los lados, de la imagen) y «Operador: …» lo que hace quien sostiene el teléfono (cámara,
      * distancia). Para el texto principal y para TalkBack; si no se reconoce, [display].

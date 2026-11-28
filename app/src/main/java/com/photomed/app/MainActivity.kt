@@ -40,6 +40,10 @@ class MainActivity : ComponentActivity() {
         i.action = null
     }
 
+    // disparador: botones de volumen o mando Bluetooth con la cámara abierta (ver ShutterKeys)
+    override fun dispatchKeyEvent(event: android.view.KeyEvent): Boolean =
+        com.photomed.app.ui.camera.ShutterKeys.dispatch(event) || super.dispatchKeyEvent(event)
+
     override fun onStop() { super.onStop(); com.photomed.app.ui.privacy.AppPrivacy.onStop(System.currentTimeMillis()) }
     override fun onStart() { super.onStart(); com.photomed.app.ui.privacy.AppPrivacy.onStart(System.currentTimeMillis()) }
     @Deprecated("Solo para la pantalla de credenciales en Android 8–9")

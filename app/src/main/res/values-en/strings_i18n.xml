@@ -54,9 +54,11 @@
     <string name="t_09d0f2d1bcf2" formatted="false">white</string>
     <string name="t_09d75e609d19" formatted="false">Back to the record</string>
     <string name="t_09d78d508a5e" formatted="false">Without patient data</string>
+    <string name="t_0a1f9905c73c" formatted="false">Raise your chin a little</string>
     <string name="t_0a2e4188186c" formatted="false">Feature · measurement</string>
     <string name="t_0a3f30b0eafe" formatted="false">Line and fold measurements</string>
     <string name="t_0a50f369c848" formatted="false">Landmark engine</string>
+    <string name="t_0a76f41f9756" formatted="false">Hold still</string>
     <string name="t_0a80464bd41d" formatted="false">Foot axis from vertical, °</string>
     <string name="t_0a9fc4c16b25" formatted="false">Chin forward, shoulders relaxed.</string>
     <string name="t_0aed0ac4e795" formatted="false">Start the protocol %1$s</string>
@@ -141,6 +143,7 @@
     <string name="t_15a6d2360496" formatted="false">MediaPipe could not start (%1$s); using ML Kit</string>
     <string name="t_15b0180f2f50" formatted="false">PDF report (clinical)</string>
     <string name="t_15cd998637d6" formatted="false">(Scale: interpupillary distance of 63 mm; iris not reliable.)</string>
+    <string name="t_15edd287617b" formatted="false">Turn your head a little, slowly</string>
     <string name="t_1631c0359f81" formatted="false">Anatomical landmarks + contours</string>
     <string name="t_16347a056990" formatted="false">phalanges</string>
     <string name="t_16ac6c8f2cec" formatted="false">Remove from comparison</string>
@@ -211,6 +214,7 @@
     <string name="t_21a686deba9a" formatted="false">Selection only: %1$s</string>
     <string name="t_21b89cc3390d" formatted="false">the chest</string>
     <string name="t_21d72415f1cc" formatted="false">Square</string>
+    <string name="t_21fa50a3ca9b" formatted="false">The app tells the patient how to position themselves (turn, raise or lower the chin, look ahead) and to hold still when shooting. With the rear camera, sides are said from the patient\'s point of view.</string>
     <string name="t_221a49c24599" formatted="false">ITA°</string>
     <string name="t_2287a8a894ae" formatted="false">euryprosopic (broad)</string>
     <string name="t_2296ce22a0af" formatted="false">Teaching or publication without being recognizable</string>
@@ -278,6 +282,7 @@
     <string name="t_2c9dab4679ab" formatted="false">Chin: lower %1$s°</string>
     <string name="t_2cb8817a760e" formatted="false">Show all (%1$d)</string>
     <string name="t_2d043845ab46" formatted="false">Camera: aim lower %1$s°</string>
+    <string name="t_2d34b7e93709" formatted="false">your left</string>
     <string name="t_2d35e4fd1b84" formatted="false">interpupillary</string>
     <string name="t_2d47bfed01f3" formatted="false">Palms toward the camera, fingers slightly apart, wrists at the top edge.</string>
     <string name="t_2d5672cde099" formatted="false">Manual vertical perspective</string>
@@ -290,6 +295,7 @@
     <string name="t_2f0ce3a73424" formatted="false">Couldn\'t create the file in the gallery</string>
     <string name="t_2f5805dbb3fc" formatted="false">No jewellery or clothing on the area</string>
     <string name="t_2fa4eae4aa41" formatted="false">nape and shoulders</string>
+    <string name="t_2fdb93149db5" formatted="false">your right</string>
     <string name="t_2ff695f0d3cc" formatted="false">superficial</string>
     <string name="t_3019e9b1bd62" formatted="false">View</string>
     <string name="t_302fa4975051" formatted="false">PhotoMed: error log</string>
@@ -321,6 +327,7 @@
     <string name="t_34935d17221f" formatted="false">Fifth 1 (edge → lateral canthus) (ideal 20 %), %</string>
     <string name="t_34bf47b5add7" formatted="false">Erase stroke</string>
     <string name="t_34e00bafc6fd" formatted="false">Area (% of width²)</string>
+    <string name="t_34edc9b05ddb" formatted="false">Shoot with volume keys or a Bluetooth remote</string>
     <string name="t_357078115a49" formatted="false">Analyzing %1$d photos…</string>
     <string name="t_35b2ecb5ac2e" formatted="false">Change</string>
     <string name="t_35f468f84181" formatted="false">PhotoMed logo</string>
@@ -362,6 +369,7 @@
     <string name="t_3b4b1c48f4b4" formatted="false">Expression: smile as in the reference</string>
     <string name="t_3b73592a2710" formatted="false">Indicative traces and measurements, not diagnostic</string>
     <string name="t_3b8639220f84" formatted="false">the arm</string>
+    <string name="t_3b8ad5a6651d" formatted="false">Lower your chin a little</string>
     <string name="t_3c3ab6f0a73c" formatted="false">Darker areas</string>
     <string name="t_3c4222417c09" formatted="false">Share protocol</string>
     <string name="t_3c48d7318913" formatted="false">orbicularis oris</string>
@@ -400,6 +408,7 @@
     <string name="t_4142de3e2de4" formatted="false">No face found in %1$d photos: they have no eye bar.</string>
     <string name="t_414daa71537f" formatted="false">Alignment details</string>
     <string name="t_41a1167e32f3" formatted="false">Face width, mm</string>
+    <string name="t_41b25e6f0987" formatted="false">Look to %1$s</string>
     <string name="t_41bb15079091" formatted="false">Very close eye: without the face mesh (the eyebrow is not visible), only the eyelid outline and the iris from the eye model; no measurements.</string>
     <string name="t_41e01f546fda" formatted="false">photos aligned to the reference</string>
     <string name="t_428b70d19f54" formatted="false">Eye: measurements with the eye section of the face mesh, eyelids and iris refined with the eye model (scale from the iris, 11.7 mm).</string>
@@ -469,6 +478,7 @@
     <string name="t_4e20603d7262" formatted="false">ΔL* contrast vs neighbouring skin</string>
     <string name="t_4e22e4ff6b0e" formatted="false">Frame the whole buttocks: both hips</string>
     <string name="t_4e7b9da23085" formatted="false">Also capture when nearly aligned</string>
+    <string name="t_4eb126caa20a" formatted="false">Spoken instructions for the patient</string>
     <string name="t_4ef50f502afc" formatted="false">Expression: raise the eyebrows more</string>
     <string name="t_4f4dd8939dd5" formatted="false">Protect the screen</string>
     <string name="t_4f56621ff92c" formatted="false">" (detail: %1$s)"</string>
@@ -542,6 +552,7 @@
     <string name="t_5c151ba1ec8f" formatted="false">Save the protocol</string>
     <string name="t_5c17cdb1c596" formatted="false">" and "</string>
     <string name="t_5c754c49873e" formatted="false">upper</string>
+    <string name="t_5c917a91789e" formatted="false">Turn a little more</string>
     <string name="t_5c9d78682ea2" formatted="false">Scale measured with the phone\'s depth sensor.</string>
     <string name="t_5cd20838c9a3" formatted="false">Move closer: frame a single eye</string>
     <string name="t_5d20980008ec" formatted="false">Protocol «%1$s» imported</string>
@@ -608,6 +619,7 @@
     <string name="t_65d477e84c2d" formatted="false">Photo from %1$s</string>
     <string name="t_65e05899cce4" formatted="false">ear and temple</string>
     <string name="t_65fa38524ad2" formatted="false">Maximum width</string>
+    <string name="t_660218854a84" formatted="false">Turn your head a little to %1$s</string>
     <string name="t_66025c5c7eaf" formatted="false">Finish</string>
     <string name="t_66c9af388952" formatted="false">A protocol is a list of shots (areas, expressions, count, match, light and reference) that is reused with any patient and shared with other professionals.</string>
     <string name="t_66f5cbc1e91b" formatted="false">Too much light: no flash</string>
@@ -854,6 +866,7 @@
     <string name="t_8e0c34b92f54" formatted="false">Fifth 4 (eye) (ideal 20 %), %</string>
     <string name="t_8e149752ad1a" formatted="false">Relief: %1$s</string>
     <string name="t_8e15f4b1a1d2" formatted="false">Remove color matching</string>
+    <string name="t_8e34ebf80134" formatted="false">Turn a little less</string>
     <string name="t_8edd895923c2" formatted="false">Revert tracing of %1$s</string>
     <string name="t_8ee7fd23efb7" formatted="false">Minimum match for shot %1$d</string>
     <string name="t_8f0bce1ba72e" formatted="false">brows and forehead contour</string>
@@ -1040,6 +1053,7 @@
     <string name="t_b09d1db47f11" formatted="false">Takes the photo automatically when the reference points match (held for ~0.4 s).</string>
     <string name="t_b0eea58fe6aa" formatted="false">Screen flash on</string>
     <string name="t_b0fc27f183f4" formatted="false">Opacity of strokes and numbers</string>
+    <string name="t_b127cc1febc5" formatted="false">Look ahead, at the camera</string>
     <string name="t_b1613f282739" formatted="false">Side by side (one row)</string>
     <string name="t_b1969328e19c" formatted="false">Clothing off the area</string>
     <string name="t_b1cd095fc01d" formatted="false">Uneven light: left side darker</string>
@@ -1157,6 +1171,7 @@
     <string name="t_c38f74bd14b5" formatted="false">Neck</string>
     <string name="t_c3d96b63ac7a" formatted="false">Photos appear in the gallery, in one album per patient, with their data embedded as metadata.</string>
     <string name="t_c41cf096b41b" formatted="false">no recorded fingerprint (photo older than the log, or imported)</string>
+    <string name="t_c4731db7de10" formatted="false">Keep turning your head, slowly</string>
     <string name="t_c49d60f2db0a" formatted="false">Text side</string>
     <string name="t_c4c511efd137" formatted="false">Tracing and measuring the fold…</string>
     <string name="t_c4d7cc98b8ee" formatted="false">Choose the view for %1$d photos.</string>
@@ -1211,6 +1226,7 @@
     <string name="t_cc5495117e01" formatted="false">tilt the camera down</string>
     <string name="t_cc698faa9f1d" formatted="false">Right profile</string>
     <string name="t_ccb1cfff15ef" formatted="false">%1$d area</string>
+    <string name="t_ccef9ec4d465" formatted="false">Face the camera straight on</string>
     <string name="t_ccf4b002ccfa" formatted="false">skin detected automatically</string>
     <string name="t_cd262f501a9d" formatted="false">Posterior view, arm relaxed beside the body and palm toward the thigh; elbow on the line.</string>
     <string name="t_cd3dfd1eeecc" formatted="false">Hide controls</string>
@@ -1279,6 +1295,7 @@
     <string name="t_d598fe776cd3" formatted="false">Nipple height difference, % of trunk</string>
     <string name="t_d5c3f269482e" formatted="false">%1$d below threshold (aligned in Compare)</string>
     <string name="t_d6adbcd82421" formatted="false">Face height (nasion → chin), mm</string>
+    <string name="t_d70a41158d8d" formatted="false">Straighten your head</string>
     <string name="t_d712e343d9bd" formatted="false">Consent recorded. New photos carry it in their data.</string>
     <string name="t_d737047377da" formatted="false">MMM d, yyyy</string>
     <string name="t_d75f5f2e3837" formatted="false">Forearm thickness / its length, %</string>
@@ -1459,6 +1476,7 @@
     <string name="t_f2f3b08f02b6" formatted="false">For the record only: the app doesn\'t block taking photos or exporting; it is noted in the record and in each photo\'s data.</string>
     <string name="t_f31bb8dfdd12" formatted="false">Tap a neutral reference in each photo (gray or white card, lab coat): corrects white balance and exposure without assuming anything about the skin. Most reliable if a card is photographed.</string>
     <string name="t_f34596659b79" formatted="false">Door closed; a chaperone if the patient wishes</string>
+    <string name="t_f35c33851537" formatted="false">The volume buttons, or a paired selfie remote, take the photo while the camera is open.</string>
     <string name="t_f36f7c976f0c" formatted="false">Recover from the gallery</string>
     <string name="t_f40e4dbe6b61" formatted="false">Measure contours</string>
     <string name="t_f44c86021554" formatted="false">and</string>
