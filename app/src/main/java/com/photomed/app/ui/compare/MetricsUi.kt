@@ -360,7 +360,7 @@ private fun MetricsBody(columns: List<Pair<String, List<AnnotLine>>>, layers: Se
     }
     // medidas parciales (sin malla facial): el motivo, también con medidas
     if (byName.isNotEmpty() && note != null) Text(note, style = MaterialTheme.typography.bodySmall,
-        color = MaterialTheme.colorScheme.error, modifier = Modifier.padding(top = 8.dp))
+        color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 8.dp))
     val hidden = byName.values.map { it.first.layer }.toSet() - layers
     if (hidden.isNotEmpty() && onShowLayers != null) {
         TextButton(onClick = { onShowLayers(layers + hidden) }) {
@@ -589,7 +589,7 @@ private fun DeleteLineButton(name: String, photos: List<Pair<Int, String>>, size
     var menu by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
     androidx.compose.foundation.layout.Box {
         IconButton(onClick = { if (photos.isEmpty()) onDelete(null) else menu = true }, modifier = Modifier.size(size)) {
-            Icon(Icons.Default.Delete, tr("Eliminar %1\$s (falso positivo)", name), Modifier.size(minOf(20.dp, size - 4.dp)), tint = MaterialTheme.colorScheme.error)
+            Icon(Icons.Default.Delete, tr("Eliminar %1\$s (falso positivo)", name), Modifier.size(minOf(20.dp, size - 4.dp)), tint = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         androidx.compose.material3.DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
             photos.forEach { (i, d) -> androidx.compose.material3.DropdownMenuItem(text = { Text(tr("En la foto %1\$d · %2\$s", i + 1, d.replace("\n", " "))) },

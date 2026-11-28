@@ -55,15 +55,16 @@ private val Shadow = Color(0x66000000)
 
 /**
  * Color de la guía según el grado de coincidencia: gris (sin detección o sin asistencia) →
- * rojo (lejos) → naranja (cerca) → verde (coincide). Entre rojo, naranja y verde el color es
- * continuo según el grado.
+ * azul (lejos) → ámbar (cerca) → verde azulado (coincide), continuo según el grado. Apto para daltónicos:
+ * azul, ámbar y verde azulado se distinguen también sin ver el rojo ni el verde (antes era un semáforo
+ * rojo–verde), y la coincidencia se confirma además con el icono ✓ y el anillo del disparador.
  */
 data class GuideTone(val color: Color) {
     companion object {
         val NORMAL = GuideTone(Color(0xFFB0B0B0))   // gris
-        val FAR = GuideTone(Color(0xFFF44336))      // rojo
-        val CLOSE = GuideTone(Color(0xFFFF9800))    // naranja
-        val MATCH = GuideTone(Color(0xFF4CAF50))    // verde
+        val FAR = GuideTone(Color(0xFF4F8DF5))      // azul
+        val CLOSE = GuideTone(Color(0xFFFFB300))    // ámbar
+        val MATCH = GuideTone(Color(0xFF1DE9B6))    // verde azulado
 
         /**
          * Grado 0..1 (fracción de puntos respecto del umbral o calidad geométrica) → color.
@@ -79,7 +80,7 @@ data class GuideTone(val color: Color) {
         /** Grado de coincidencia 0..1 (1 = coincide); null sin detección. */
         fun degree(eval: com.photomed.app.align.MatchEval?): Float? = com.photomed.app.align.AutoCapture.degree(eval)
 
-        /** Rojo (0) → naranja (0,5) → verde (1). */
+        /** Azul (0) → ámbar (0,5) → verde azulado (1). */
         fun gradient(d: Float): Color = if (d < 0.5f) androidx.compose.ui.graphics.lerp(FAR.color, CLOSE.color, d / 0.5f)
             else androidx.compose.ui.graphics.lerp(CLOSE.color, MATCH.color, (d - 0.5f) / 0.5f)
     }
@@ -705,7 +706,7 @@ fun annotColor(layer: com.photomed.app.align.AnnotLayer): Color = when (layer) {
     com.photomed.app.align.AnnotLayer.SCALP_MAP -> Color(0xFFFF7043)
     com.photomed.app.align.AnnotLayer.HAIR_PART -> Color(0xFF80D8FF)
     com.photomed.app.align.AnnotLayer.SPOTS -> Color(0xFFFFA000)
-    com.photomed.app.align.AnnotLayer.SPIDER_VEINS -> Color(0xFFFF1744)
+    com.photomed.app.align.AnnotLayer.SPIDER_VEINS -> Color(0xFFFF8A80)   // rojo suave, no de alarma
     com.photomed.app.align.AnnotLayer.VARICES -> Color(0xFF2979FF)
     com.photomed.app.align.AnnotLayer.CELLULITE -> Color(0xFFB2FF59)
 }
@@ -722,7 +723,7 @@ fun lineColor(l: com.photomed.app.align.AnnotLine): Color {
         n.startsWith("Valle lagrimal") -> Color(0xFFBA68C8)
         n.startsWith("Frente") -> Color(0xFFFFEE58)
         n.startsWith("Ceño, raíz") -> Color(0xFFFFA726)
-        n.startsWith("Ceño") -> Color(0xFFFF5252)
+        n.startsWith("Ceño") -> Color(0xFFFF80AB)
         n.startsWith("Pata de gallo") -> Color(0xFF66BB6A)
         n.startsWith("Ojera") -> Color(0xFF9575CD)
         n.startsWith("Labio inferior") -> Color(0xFFF06292)
