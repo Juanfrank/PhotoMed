@@ -20,7 +20,8 @@ enum class AnnotLayer(private val es: String) {
     // cuero cabelludo (ver HairDensity)
     SCALP_MAP(trn("Cuero cabelludo visible")), HAIR_PART(trn("Franja de la raya")),
     // hallazgos de la piel, orientativos (ver SkinLesions)
-    SPOTS(trn("Manchas")), SPIDER_VEINS(trn("Arañitas")), VARICES(trn("Várices")), CELLULITE(trn("Celulitis"));
+    // etiquetas descriptivas (lo que se ve, no un diagnóstico)
+    SPOTS(trn("Zonas más oscuras")), SPIDER_VEINS(trn("Trazos rojizos finos")), VARICES(trn("Trazos azulados")), CELLULITE(trn("Textura irregular"));
 
     val label: String get() = tr(es)
 }

@@ -110,8 +110,9 @@ fun rememberAnnotLayers(): MutableState<Set<AnnotLayer>> {
             // por defecto; las de la cara (y el contorno, común), en la de siempre
             private val bodyOnly = com.photomed.app.align.BodyDiagram.LAYERS.toSet() - AnnotLayer.CONTOUR
             private fun parse(str: String) = str.split(',').mapNotNull { n -> AnnotLayer.entries.firstOrNull { it.name == n } }.toSet()
+            // los hallazgos de la piel (orientativos) van apagados por defecto: se encienden a petición
             private val s = mutableStateOf(parse(prefs.getString(PREF_LAYERS, "").orEmpty()) - bodyOnly +
-                (prefs.getString(PREF_BODY_LAYERS, null)?.let(::parse) ?: bodyOnly))
+                (prefs.getString(PREF_BODY_LAYERS, null)?.let(::parse) ?: (bodyOnly - com.photomed.app.align.SkinLesions.LAYERS.toSet())))
             override var value: Set<AnnotLayer>
                 get() = s.value
                 set(v) {

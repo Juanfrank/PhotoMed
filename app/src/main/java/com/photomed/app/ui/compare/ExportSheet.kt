@@ -81,6 +81,8 @@ data class ExportChoice(
     val view: ViewLayers = ViewLayers(),
     /** Logo de los Ajustes y su posición (null: sin logo). */
     val watermark: com.photomed.app.export.Watermark.Mark? = null,
+    /** Incluir los hallazgos de la piel (orientativos; por defecto no se exportan). */
+    val findings: Boolean = false,
 )
 
 /**
@@ -104,6 +106,8 @@ fun ExportSheet(
     loadPreview: suspend (ViewLayers) -> List<Pair<android.graphics.Bitmap, String>> = { emptyList() },
     onExport: suspend (choice: ExportChoice, toGallery: Boolean, progress: (Int, Int) -> Unit) -> String?,
     onMessage: (String) -> Unit,
+    /** Hay hallazgos de la piel visibles (se ofrece incluirlos). */
+    hasFindings: Boolean = false,
 ) {
     val scope = rememberCoroutineScope()
     var kind by remember { mutableStateOf(if (count >= 2) ExportKind.GRID else ExportKind.INDIVIDUAL) }
@@ -111,6 +115,7 @@ fun ExportSheet(
     var holdS by remember { mutableStateOf(1.2f) }
     var transS by remember { mutableStateOf(0.7f) }
     var anonymize by remember { mutableStateOf(true) }
+    var findings by remember { mutableStateOf(false) }
     val ctx = androidx.compose.ui.platform.LocalContext.current
     // logo adjunto en los Ajustes: la posición se elige aquí y se recuerda
     val logo = remember { com.photomed.app.export.Watermark.logo(ctx) }
@@ -125,7 +130,7 @@ fun ExportSheet(
         progress = 0f
         scope.launch {
             val msg = runCatching {
-                onExport(ExportChoice(kind, gifMode, timing, anonymize, view, mark), toGallery) { i, n -> progress = if (n > 0) i / n.toFloat() else 1f }
+                onExport(ExportChoice(kind, gifMode, timing, anonymize, view, mark, findings), toGallery) { i, n -> progress = if (n > 0) i / n.toFloat() else 1f }
             }.getOrElse { tr("No se pudo exportar: %1\$s", it.message ?: it.javaClass.simpleName) }
             progress = null
             msg?.let(onMessage)
@@ -221,6 +226,15 @@ fun ExportSheet(
                         style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 Switch(checked = anonymize, onCheckedChange = null)
+            }
+            if (hasFindings) Row(Modifier.fillMaxWidth().toggleable(findings, role = Role.Switch) { findings = it }.padding(vertical = 4.dp),
+                verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text(tr("Incluir hallazgos de la piel"), style = MaterialTheme.typography.bodyLarge)
+                    Text(tr("Zonas oscuras, trazos y textura: orientativos, no son un diagnóstico. Por defecto no se exportan."),
+                        style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                Switch(checked = findings, onCheckedChange = null)
             }
             progress?.let { LinearProgressIndicator({ it }, Modifier.fillMaxWidth()) }
             val ok = !kind.needsTwo || count >= 2

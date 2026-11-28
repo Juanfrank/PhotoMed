@@ -116,12 +116,12 @@ object SkinLesions {
             val bl = blurNorm(lab.l, base, w, h, s); val ba = blurNorm(lab.a, base, w, h, s); val bb = blurNorm(lab.b, base, w, h, s)
             if (Kind.SPIDER in kinds) {
                 val red = BooleanArray(n) { region[it] && lab.a[it] - ba[it] > 8f && bl[it] - lab.l[it] > -5f }
-                out += streaks(red, w, h, nRegion, mmPerPx, AnnotLayer.SPIDER_VEINS, trn("Arañita"), minFrac = 0.0001f, minElong = 3f,
+                out += streaks(red, w, h, nRegion, mmPerPx, AnnotLayer.SPIDER_VEINS, trn("Trazo rojizo"), minFrac = 0.0001f, minElong = 3f,
                     maxWidthFrac = 0.012f, edgeL = lab.a.map { -it }.toFloatArray(), region = region) { i -> lab.a[i] - ba[i] }
             }
             if (Kind.VARICES in kinds) {
                 val blue = close(BooleanArray(n) { region[it] && lab.b[it] - bb[it] < -5f && bl[it] - lab.l[it] > 3f }, w, h, 1)
-                out += streaks(blue, w, h, nRegion, mmPerPx, AnnotLayer.VARICES, trn("Várice"), minFrac = 0.0005f, minElong = 2.5f,
+                out += streaks(blue, w, h, nRegion, mmPerPx, AnnotLayer.VARICES, trn("Trazo azulado"), minFrac = 0.0005f, minElong = 2.5f,
                     maxWidthFrac = 0.05f, edgeL = lab.b, region = region, minEdge = 3f, minLenFrac = 0.06f) { i -> bb[i] - lab.b[i] }
             }
         }
@@ -173,7 +173,7 @@ object SkinLesions {
             f += trn("Contraste ΔL* frente a la piel vecina") to dl
             f += trn("ΔE*ab frente a la piel vecina") to de
             AnnotLine(AnnotLayer.SPOTS, hull.map { Pt(it.x / w, it.y / w) }, closed = true, filled = true,
-                metrics = LineMetrics("${trn("Mancha")} ${k + 1}", scale = if (mmPerPx != null) "iris" else "foto", features = f))
+                metrics = LineMetrics("${trn("Zona oscura")} ${k + 1}", scale = if (mmPerPx != null) "iris" else "foto", features = f))
         }
     }
 
@@ -316,7 +316,7 @@ object SkinLesions {
         val hull = hullOf((0 until n).filter { inner[it] }, w).map { Pt(it.x / w, it.y / w) }
         if (hull.size < 3) return out
         out += AnnotLine(AnnotLayer.CELLULITE, hull, closed = true, estimated = true,
-            metrics = LineMetrics(trn("Celulitis (textura)"), scale = "foto", type = trn("Grado orientativo por la textura; depende de la luz"),
+            metrics = LineMetrics(trn("Textura irregular (celulitis)"), scale = "foto", type = trn("Grado orientativo por la textura; depende de la luz"),
                 features = listOf(trn("Superficie con hoyuelos, %") to pct, trn("Hoyuelos, n.º") to comps.size.toFloat(),
                     trn("Grado orientativo (0–3)") to grade.toFloat())))
         return out
