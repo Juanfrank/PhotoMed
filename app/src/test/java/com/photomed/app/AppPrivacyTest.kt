@@ -39,3 +39,18 @@ class AppPrivacyTest {
         AppPrivacy.setDiscreet(ctx, false); assertFalse(AppPrivacy.discreet(Zone.BREASTS)); AppPrivacy.setDiscreet(ctx, true)
     }
 }
+
+/** Preparación y pudor por zona (recomendación 16). */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34])
+class PrepChecklistTest {
+    @Test fun sensitiveZonesAskForModestyAndConsent() {
+        val p = com.photomed.app.ui.camera.PrepChecklist
+        assertTrue(p.sensitive(Zone.BREASTS) && p.sensitive(Zone.GLUTES) && p.sensitive(Zone.TORSO_FRONT))
+        assertFalse(p.sensitive(Zone.FACE_FRONTAL))
+        assertTrue(p.items(Zone.BREASTS).any { "bata" in it })
+        assertTrue(p.items(Zone.FACE_FRONTAL).any { "maquillaje" in it })
+        assertTrue("Glúteos" in p.explanation(Zone.GLUTES))
+        assertTrue(p.shouldShow("e:z")); p.markShown("e:z"); assertFalse(p.shouldShow("e:z"))
+    }
+}

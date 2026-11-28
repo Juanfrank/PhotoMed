@@ -2,6 +2,28 @@
 
 Registro de cambios de cada versión, de la más reciente a la más antigua.
 
+## 2.68 — 28 de noviembre de 2026
+
+Recomendaciones medianas del panel de expertos, primera tanda (ver docs/REVISION_EXPERTOS.md):
+
+- **Privacidad en el dispositivo** (1): «Bloquear la app» (opcional) pide la huella, el rostro o el PIN del dispositivo
+  al abrirla y al volver tras 30 s fuera; «Proteger la pantalla» (activado) impide capturas y grabación y deja la app
+  en blanco en recientes; «Miniaturas discretas» (activado) pixela las fotos de mamas y glúteos en las listas.
+- **Álbumes sin el nombre del paciente** (20): los expedientes nuevos usan el número de expediente o, si no tiene,
+  P0001, P0002…; los antiguos se renombran desde Ajustes → Privacidad (las fotos conservan sus datos; si alguna no se
+  puede mover, el álbum se deja como estaba).
+- **Hallazgos de la piel** (23): apagados por defecto, con etiquetas descriptivas («Zonas más oscuras», «Trazos
+  rojizos finos», «Trazos azulados», «Textura irregular») y fuera de las exportaciones salvo que se pidan.
+- **Comparabilidad** (5, 6): el aviso de Comparar incluye luz en la cara y lateral, cámara, flash, zoom y expresión;
+  cada foto guarda ISO, exposición, flash disparado, focal, balance de blancos, cámara, flash pedido y la versión de
+  PhotoMed; los trazos confirmados guardan la versión con la que se confirmaron.
+- **Colores** (12): la guía pasa de rojo–naranja–verde a azul–ámbar–verde azulado (apta para daltónicos); sin rojo de
+  alarma en papeleras, avisos y capas.
+- **Otra persona en el encuadre** (15): la cámara avisa y el análisis de una foto lo indica (se usa la cara mayor).
+- **Preparación y pudor** (16): al abrir la cámara, una lista por zona (en tronco, mamas, espalda y glúteos: explicar,
+  bata, puerta cerrada, acompañante) y «Explicar al paciente» con un texto en lenguaje llano; en esas zonas, aviso
+  sonoro en cada disparo.
+
 ## 2.67 — 28 de noviembre de 2026
 
 Recomendaciones pequeñas del panel de expertos (ver docs/REVISION_EXPERTOS.md):

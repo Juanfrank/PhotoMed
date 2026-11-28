@@ -759,6 +759,8 @@ private fun CameraContent(expId: String, zone: Zone, onBack: () -> Unit, sequenc
         if (capturing || reviewName != null) return
         capturing = true
         haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+        // zonas en las que el paciente se desviste: aviso sonoro de cada disparo, aunque el sonido de la guía esté apagado
+        if (PrepChecklist.sensitive(zone)) runCatching { toneGen?.startTone(android.media.ToneGenerator.TONE_PROP_BEEP2, 200) }
         val conditions = captureConditions() + ("Relief" to "pantalla")
         val pitch = Perspective.cameraPitchFromDevice(tilt.value.pitch, true)
         val roll = tilt.value.roll
@@ -807,6 +809,8 @@ private fun CameraContent(expId: String, zone: Zone, onBack: () -> Unit, sequenc
         if (reliefHi) { reliefCapture(); return }
         capturing = true
         haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+        // zonas en las que el paciente se desviste: aviso sonoro de cada disparo, aunque el sonido de la guía esté apagado
+        if (PrepChecklist.sensitive(zone)) runCatching { toneGen?.startTone(android.media.ToneGenerator.TONE_PROP_BEEP2, 200) }
         scope.launch {
             shutterFlash.snapTo(0.8f)
             shutterFlash.animateTo(0f, tween(Md3Motion.durationMedium2, easing = Md3Motion.easingStandard))
@@ -1443,6 +1447,11 @@ private fun CameraContent(expId: String, zone: Zone, onBack: () -> Unit, sequenc
             "(los lados, de la imagen) y el número, cuánto. Toque «+N» para ver todas."),
         Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = 120.dp),
         show = com.photomed.app.ui.components.CoachMarks.seen(androidx.compose.ui.platform.LocalContext.current, "camara_gestos"))
+    // preparación y pudor: una vez por expediente y zona en la sesión
+    val prepKey = "${expId}:${zone.id}"
+    var prepOpen by remember(prepKey) { mutableStateOf(PrepChecklist.shouldShow(prepKey)) }
+    if (prepOpen) PrepChecklistCard(zone, onDone = { PrepChecklist.markShown(prepKey); prepOpen = false },
+        Modifier.align(Alignment.TopCenter).statusBarsPadding().padding(top = 56.dp))
     ScreenFlashOverlay(screenFlash)
     ReliefPatternOverlay(psPattern)
     reviewName?.let { name ->
