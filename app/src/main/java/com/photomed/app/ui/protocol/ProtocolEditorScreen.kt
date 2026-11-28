@@ -115,6 +115,7 @@ fun ProtocolEditorScreen(expId: String, protocolId: String?, fromPhotos: List<St
     var name by remember { mutableStateOf(original?.name ?: "") }
     var author by remember { mutableStateOf(original?.author ?: "") }
     var notes by remember { mutableStateOf(original?.notes ?: "") }
+    var whiteBalance by remember { mutableStateOf(original?.whiteBalance ?: com.photomed.app.data.WhiteBalance.AUTO) }
     val steps = remember { mutableStateListOf<ProtocolStep>().apply { original?.steps?.let { addAll(it) } } }
     var photos by remember { mutableStateOf<List<Photo>>(emptyList()) }
     /** Pasos cuya referencia se está calculando (índice → texto). */
@@ -149,7 +150,7 @@ fun ProtocolEditorScreen(expId: String, protocolId: String?, fromPhotos: List<St
     val open = remember { androidx.compose.runtime.mutableStateMapOf<String, Boolean>() }
     fun isOpen(s: ProtocolStep) = open[s.id] ?: (s.id !in initialIds)
 
-    fun current() = (original ?: Protocol(name = name)).copy(name = name.ifBlank { tr("Protocolo") }, author = author, notes = notes, steps = steps.toList())
+    fun current() = (original ?: Protocol(name = name)).copy(name = name.ifBlank { tr("Protocolo") }, author = author, notes = notes, steps = steps.toList(), whiteBalance = whiteBalance)
     fun save(): Protocol? {
         if (steps.isEmpty()) { scope.launch { snackbar.showSnackbar(tr("Añada al menos una toma")) }; return null }
         return current().also { Protocols.save(context, it) }
@@ -174,6 +175,20 @@ fun ProtocolEditorScreen(expId: String, protocolId: String?, fromPhotos: List<St
                 OutlinedTextField(name, { name = it.take(80) }, label = { Text(tr("Nombre del protocolo")) }, singleLine = true, modifier = Modifier.fillMaxWidth())
                 OutlinedTextField(author, { author = it.take(80) }, label = { Text(tr("Autor (opcional)")) }, singleLine = true, modifier = Modifier.fillMaxWidth())
                 OutlinedTextField(notes, { notes = it.take(500) }, label = { Text(tr("Notas e indicaciones generales (opcional)")) }, modifier = Modifier.fillMaxWidth())
+                Box(Modifier.padding(top = 4.dp)) {
+                    var wbMenu by remember { mutableStateOf(false) }
+                    androidx.compose.material3.TextButton(onClick = { wbMenu = true }) {
+                        Text(tr("Balance de blancos: %1\$s", whiteBalance.label))
+                    }
+                    androidx.compose.material3.DropdownMenu(wbMenu, { wbMenu = false }) {
+                        com.photomed.app.data.WhiteBalance.entries.forEach { wb ->
+                            androidx.compose.material3.DropdownMenuItem(text = { Text(wb.label) }, onClick = { whiteBalance = wb; wbMenu = false })
+                        }
+                    }
+                }
+                if (whiteBalance != com.photomed.app.data.WhiteBalance.AUTO)
+                    Text(tr("Fijo en todas las tomas: el color no cambia entre visitas si la luz del consultorio es la misma."),
+                        style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 busy?.let { Column(Modifier.padding(top = 8.dp)) { Text(it, style = MaterialTheme.typography.bodySmall); LinearProgressIndicator(Modifier.fillMaxWidth()) } }
                 Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 4.dp)) {
                     refExpObj?.let { PatientThumb(it, 32.dp); Spacer(Modifier.width(8.dp)) }

@@ -14,6 +14,7 @@
     <string name="t_020874d1d2f5" formatted="false">Patient photo</string>
     <string name="t_0231d13666b7" formatted="false">Delete %1$d photo?</string>
     <string name="t_024ea0aed6da" formatted="false">Manual adjustment of later photos: %1$+.1f°</string>
+    <string name="t_026a60916568" formatted="false">Consent version</string>
     <string name="t_029aecb470a9" formatted="false">Share results without patient data</string>
     <string name="t_02a16c0db8dc" formatted="false">Face: look toward the right of the image</string>
     <string name="t_02de0ba40288" formatted="false">navel</string>
@@ -39,6 +40,7 @@
     <string name="t_07b18ac218ae" formatted="false">Opacity</string>
     <string name="t_07fc11708c64" formatted="false">the buttocks</string>
     <string name="t_08963e35ae5a" formatted="false">selected contours</string>
+    <string name="t_08d24ec36d14" formatted="false">Consent method</string>
     <string name="t_0902fcf1e707" formatted="false">Match color automatically when aligning</string>
     <string name="t_090c510ae625" formatted="false">Remove</string>
     <string name="t_093c3057cec8" formatted="false">skull contour, whorl, nape and hair pattern</string>
@@ -99,6 +101,7 @@
     <string name="t_112f220ba41d" formatted="false">Star</string>
     <string name="t_1137d6d292c6" formatted="false">Area: %1$s</string>
     <string name="t_117505051690" formatted="false">Width (at half depth)</string>
+    <string name="t_117abba564db" formatted="false">Daylight (≈ 5500 K)</string>
     <string name="t_1191194b39e2" formatted="false">elbow</string>
     <string name="t_119b057adfe1" formatted="false">Slider</string>
     <string name="t_11b9c23183bc" formatted="false">moderate</string>
@@ -231,6 +234,7 @@
     <string name="t_28b06caf116d" formatted="false">Absolute measurements are comparable if both photos have the same framing (use the guide and the match); ratios do not depend on distance.</string>
     <string name="t_28cde72263af" formatted="false">aim the camera lower %1$s°</string>
     <string name="t_28e0f891a9f8" formatted="false">cropped to the alignment</string>
+    <string name="t_28e81a1a2969" formatted="false">Warm light (≈ 3000 K)</string>
     <string name="t_28eded005f83" formatted="false">Pupils → hairline (center) / interpupillary</string>
     <string name="t_2949f4d8546a" formatted="false">Dark area</string>
     <string name="t_298033b6382a" formatted="false">Largest diameter, % of width</string>
@@ -309,6 +313,7 @@
     <string name="t_35b2ecb5ac2e" formatted="false">Change</string>
     <string name="t_35f468f84181" formatted="false">PhotoMed logo</string>
     <string name="t_36358b4fbbb2" formatted="false">Terms and conditions</string>
+    <string name="t_365c2ec44178" formatted="false">Automatic</string>
     <string name="t_3667cfc07112" formatted="false">Reddish line</string>
     <string name="t_36782846ff0b" formatted="false">Clear the log</string>
     <string name="t_3683101ec240" formatted="false">Face: look toward the left of the image</string>
@@ -600,6 +605,7 @@
     <string name="t_69b2b0092309" formatted="false">violet</string>
     <string name="t_6a0da48b668b" formatted="false">Symbol</string>
     <string name="t_6a25ffa43e97" formatted="false">Align automatically</string>
+    <string name="t_6a6ee0524463" formatted="false">Consent (purposes)</string>
     <string name="t_6a7858bfd722" formatted="false">Drawn by hand</string>
     <string name="t_6a8b50d8d3ee" formatted="false">Loading photo…</string>
     <string name="t_6a8dfad2d163" formatted="false">elbows</string>
@@ -748,6 +754,7 @@
     <string name="t_85980cb08286" formatted="false">Edit</string>
     <string name="t_85b5292afd29" formatted="false">Found using the previous photo as reference</string>
     <string name="t_85cce15be7c0" formatted="false">Remove the last point</string>
+    <string name="t_85dc262cb7d2" formatted="false">Fluorescent / white LED (≈ 4000 K)</string>
     <string name="t_85dd3ae3427e" formatted="false">Redrawn by hand</string>
     <string name="t_85e1f72b82e9" formatted="false">Importing %1$d photos…</string>
     <string name="t_85fc6c9dfa30" formatted="false">Checking the area…</string>
@@ -908,6 +915,7 @@
     <string name="t_a2eeab6cf8ab" formatted="false">Match · capturing</string>
     <string name="t_a31c8c44fee8" formatted="false">Navel</string>
     <string name="t_a3980dd32780" formatted="false">The name is required</string>
+    <string name="t_a3a63542cc63" formatted="false">Requested white balance</string>
     <string name="t_a3b22b3308b5" formatted="false">Waist / chest (armpits), %</string>
     <string name="t_a3b4b3ced269" formatted="false">Burst of 3 photos</string>
     <string name="t_a3e3d3201a4d" formatted="false">Axes and joints</string>
@@ -949,6 +957,7 @@
     <string name="t_a90d4f39afa9" formatted="false">Frame both bare feet</string>
     <string name="t_a911e08a3f15" formatted="false">shoulders, shoulder blades, waist and hips</string>
     <string name="t_a933ca0fbf05" formatted="false">Triangle</string>
+    <string name="t_a94a1f03f86a" formatted="false">Fixed for all shots: color stays the same between visits if the clinic\'s lighting is the same.</string>
     <string name="t_a9a4ba0d6b05" formatted="false">Information</string>
     <string name="t_a9c0140505bf" formatted="false">same as the reference</string>
     <string name="t_a9f2783372f5" formatted="false">Mandibular width (approx. bigonial), mm</string>
@@ -1001,7 +1010,9 @@
     <string name="t_b38c66da72fa" formatted="false">Purse your lips as if to kiss or whistle</string>
     <string name="t_b38eca360607" formatted="false">Lower-leg thickness / its length, %</string>
     <string name="t_b3b61ca0d41f" formatted="false">" · baseline"</string>
+    <string name="t_b3b8178300c4" formatted="false">different white balance</string>
     <string name="t_b4191e0c89c6" formatted="false">Buttocks</string>
+    <string name="t_b44f17037109" formatted="false">Cloudy / shade (≈ 6500 K)</string>
     <string name="t_b49f5e4ef251" formatted="false">Take the first one</string>
     <string name="t_b4d237c413a5" formatted="false">Anatomical contours</string>
     <string name="t_b4f9a0730767" formatted="false">Protocols</string>
@@ -1062,6 +1073,7 @@
     <string name="t_bd4fa49fd746" formatted="false">Move closer</string>
     <string name="t_bdbdb16bc541" formatted="false">Lower / upper ratio</string>
     <string name="t_be2bc2605e83" formatted="false">Perioral</string>
+    <string name="t_be7830544e53" formatted="false">White balance: %1$s</string>
     <string name="t_be7dbbf70598" formatted="false">Whole feet: toes and edges inside the frame</string>
     <string name="t_be94adf8a363" formatted="false">Aligned %1$d photos to the reference (%2$s)</string>
     <string name="t_beaa8a4d3c28" formatted="false">Last shot</string>
@@ -1315,6 +1327,7 @@
     <string name="t_e8094cdbd370" formatted="false">Patient record</string>
     <string name="t_e828ad8f71a7" formatted="false">Bradford (neutral point)</string>
     <string name="t_e87e0d301789" formatted="false">Eraser</string>
+    <string name="t_e88388049d38" formatted="false">Exposure locked at capture</string>
     <string name="t_e88ee37fbbc3" formatted="false">\nThe required light was adjusted to the reference\'s.</string>
     <string name="t_e8dbdbb390f6" formatted="false">Top</string>
     <string name="t_e8f77fe9b2a0" formatted="false">Distance: %1$s cm → %2$s cm</string>

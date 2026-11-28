@@ -482,5 +482,18 @@
   "Se puede reconocer al paciente: quitar los datos no oculta la cara. La banda solo va en lo exportado.": "The patient can be recognized: removing the data doesn't hide the face. The bar only goes on the exported files.",
   "Se puede reconocer al paciente": "The patient can be recognized",
   "Quitar los datos no oculta la cara. Puede tapar los ojos con una banda negra antes de enviarla; la foto original no cambia.": "Removing the data doesn't hide the face. You can cover the eyes with a black bar before sending; the original photo doesn't change.",
-  "Enviar así": "Send as is"
+  "Enviar así": "Send as is",
+  "Automático": "Automatic",
+  "Luz de día (≈ 5500 K)": "Daylight (≈ 5500 K)",
+  "Nublado / sombra (≈ 6500 K)": "Cloudy / shade (≈ 6500 K)",
+  "Fluorescente / LED blanco (≈ 4000 K)": "Fluorescent / white LED (≈ 4000 K)",
+  "Luz cálida (≈ 3000 K)": "Warm light (≈ 3000 K)",
+  "balance de blancos distinto": "different white balance",
+  "Balance de blancos pedido": "Requested white balance",
+  "Exposición bloqueada al disparar": "Exposure locked at capture",
+  "Consentimiento (finalidades)": "Consent (purposes)",
+  "Versión del consentimiento": "Consent version",
+  "Forma del consentimiento": "Consent method",
+  "Balance de blancos: %1$s": "White balance: %1$s",
+  "Fijo en todas las tomas: el color no cambia entre visitas si la luz del consultorio es la misma.": "Fixed for all shots: color stays the same between visits if the clinic's lighting is the same."
 }

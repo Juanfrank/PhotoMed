@@ -90,19 +90,8 @@ object ReliefCapture {
         return PhotometricStereo.Screen(minOf(w, h), maxOf(w, h))
     }
 
-    /** Bloquea (o libera) la exposición automática y el balance de blancos. */
-    @androidx.annotation.OptIn(ExperimentalCamera2Interop::class)
-    fun lockExposure(camera: Camera?, lock: Boolean) {
-        val c = camera ?: return
-        runCatching {
-            val ctl = Camera2CameraControl.from(c.cameraControl)
-            if (lock) ctl.captureRequestOptions = CaptureRequestOptions.Builder()
-                .setCaptureRequestOption(CaptureRequest.CONTROL_AE_LOCK, true)
-                .setCaptureRequestOption(CaptureRequest.CONTROL_AWB_LOCK, true)
-                .build()
-            else ctl.clearCaptureRequestOptions()
-        }
-    }
+    /** Bloquea (o libera) la exposición automática y el balance de blancos (conserva el balance fijo del protocolo). */
+    fun lockExposure(camera: Camera?, lock: Boolean) = ExposureLock.apply(camera, lock)
 
     /**
      * Secuencia: pantalla blanca (exposición) → bloqueo → oscura → [CYCLES] × (izquierda, derecha,

@@ -1375,6 +1375,8 @@ fun captureConditionsWarning(b: Map<String, String>, a: Map<String, String>): St
     if (fb != null && fa != null && fb != fa) issues += tr("flash distinto")
     val zb = b["Zoom"]?.toFloatOrNull(); val za = a["Zoom"]?.toFloatOrNull()
     if (zb != null && za != null && kotlin.math.abs(zb - za) / maxOf(zb, za) > 0.3f) issues += tr("zoom %1\$.1f× vs %2\$.1f×", zb, za)
+    val wb = b["WhiteBalanceMode"]; val wa = a["WhiteBalanceMode"]
+    if (wb != null && wa != null && wb != wa) issues += tr("balance de blancos distinto")
     if (b["Expression"] != null && a["Expression"] != null && b["Expression"] != a["Expression"])
         issues += tr("expresión %1\$s / %2\$s", tr(b["Expression"]!!), tr(a["Expression"]!!))
     listOf(b, a).forEachIndexed { i, c ->

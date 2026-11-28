@@ -652,6 +652,18 @@ private fun CameraContent(expId: String, zone: Zone, onBack: () -> Unit, sequenc
         }
     }
 
+    // exposición y balance de blancos bloqueados durante la toma (sin flash: con flash la cámara mide en el disparo)
+    val lockOnShot = effectiveFlash == ImageCapture.FLASH_MODE_OFF
+    suspend fun <T> withExposureLock(block: suspend () -> T): T {
+        if (!lockOnShot) return block()
+        ExposureLock.applyAwait(camera, true)
+        try { return block() } finally { ExposureLock.apply(camera, false) }
+    }
+    LaunchedEffect(camera, protocol) {
+        ExposureLock.whiteBalance = protocol?.whiteBalance ?: com.photomed.app.data.WhiteBalance.AUTO
+        ExposureLock.apply(camera, false)
+    }
+
     fun captureConditions(): Map<String, String> = buildMap {
         // motor que dio los puntos: MediaPipe, o ML Kit si MediaPipe no estuvo disponible
         put("Engine", if (matcher.detectorUnavailable) "ML Kit (respaldo)" else engine.label)
@@ -668,6 +680,8 @@ private fun CameraContent(expId: String, zone: Zone, onBack: () -> Unit, sequenc
         put("Lens", if (lensFacing == CameraSelector.LENS_FACING_FRONT) "frontal" else "trasera")
         put("FlashMode", when (effectiveFlash) { ImageCapture.FLASH_MODE_ON -> "flash"; ImageCapture.FLASH_MODE_SCREEN -> "pantalla"
             ImageCapture.FLASH_MODE_AUTO -> "automático"; else -> "sin flash" })
+        put("AeAwbLock", if (lockOnShot) "sí" else "no")
+        put("WhiteBalanceMode", ExposureLock.whiteBalance.code)
         if (protocol != null && step != null) {
             putAll(com.photomed.app.data.ProtocolResults.conditions(protocol, stepIndex, shotsDone + 1))
             put("ProtocolThreshold", "%.0f".format(java.util.Locale.US, (step.threshold ?: threshold) * 100))
@@ -696,7 +710,7 @@ private fun CameraContent(expId: String, zone: Zone, onBack: () -> Unit, sequenc
      * las guardadas, en orden. [onExposed]: todas las exposiciones hechas (desde ahí no hace falta estar quieto:
      * solo falta procesar y guardar).
      */
-    suspend fun shootAll(files: List<File>, onExposed: () -> Unit): List<File> = kotlinx.coroutines.suspendCancellableCoroutine { c ->
+    suspend fun shootAllRaw(files: List<File>, onExposed: () -> Unit): List<File> = kotlinx.coroutines.suspendCancellableCoroutine { c ->
         var pending = files.size; var exposed = 0; var exposedFired = false
         val ok = HashSet<File>()
         fun exposedOne() { exposed++; if (exposed >= files.size && !exposedFired) { exposedFired = true; onExposed() } }
@@ -716,13 +730,17 @@ private fun CameraContent(expId: String, zone: Zone, onBack: () -> Unit, sequenc
     }
 
     /** Una toma a [file]; true si se guardó. */
-    suspend fun shoot(file: File): Boolean = kotlinx.coroutines.suspendCancellableCoroutine { c ->
+    suspend fun shootRaw(file: File): Boolean = kotlinx.coroutines.suspendCancellableCoroutine { c ->
         imageCapture.takePicture(ImageCapture.OutputFileOptions.Builder(file).build(), ContextCompat.getMainExecutor(context),
             object : ImageCapture.OnImageSavedCallback {
                 override fun onImageSaved(output: ImageCapture.OutputFileResults) { if (c.isActive) c.resume(true) }
                 override fun onError(exception: ImageCaptureException) { file.delete(); if (c.isActive) c.resume(false) }
             })
     }
+
+    suspend fun shootAll(files: List<File>, onExposed: () -> Unit): List<File> = withExposureLock { shootAllRaw(files, onExposed) }
+
+    suspend fun shoot(file: File): Boolean = withExposureLock { shootRaw(file) }
 
     /**
      * Puntuación de una foto frente a la referencia, en el hilo de análisis (sin tocar el estado en vivo).

@@ -14,6 +14,7 @@
     <string name="t_020874d1d2f5" formatted="false">Foto del paciente</string>
     <string name="t_0231d13666b7" formatted="false">¿Eliminar %1$d fotografía?</string>
     <string name="t_024ea0aed6da" formatted="false">Ajuste manual de las fotos posteriores: %1$+.1f°</string>
+    <string name="t_026a60916568" formatted="false">Versión del consentimiento</string>
     <string name="t_029aecb470a9" formatted="false">Compartir resultados sin datos del paciente</string>
     <string name="t_02a16c0db8dc" formatted="false">Cara: mirar a la derecha de la imagen</string>
     <string name="t_02de0ba40288" formatted="false">ombligo</string>
@@ -39,6 +40,7 @@
     <string name="t_07b18ac218ae" formatted="false">Opacidad</string>
     <string name="t_07fc11708c64" formatted="false">los glúteos</string>
     <string name="t_08963e35ae5a" formatted="false">contornos seleccionados</string>
+    <string name="t_08d24ec36d14" formatted="false">Forma del consentimiento</string>
     <string name="t_0902fcf1e707" formatted="false">Igualar el color automáticamente al alinear</string>
     <string name="t_090c510ae625" formatted="false">Quitar</string>
     <string name="t_093c3057cec8" formatted="false">contorno del cráneo, remolino, nuca y patrón del cabello</string>
@@ -99,6 +101,7 @@
     <string name="t_112f220ba41d" formatted="false">Estrella</string>
     <string name="t_1137d6d292c6" formatted="false">Zona: %1$s</string>
     <string name="t_117505051690" formatted="false">Ancho (a media profundidad)</string>
+    <string name="t_117abba564db" formatted="false">Luz de día (≈ 5500 K)</string>
     <string name="t_1191194b39e2" formatted="false">codo</string>
     <string name="t_119b057adfe1" formatted="false">Deslizar</string>
     <string name="t_11b9c23183bc" formatted="false">moderada</string>
@@ -231,6 +234,7 @@
     <string name="t_28b06caf116d" formatted="false">Las medidas absolutas son comparables si ambas fotos tienen el mismo encuadre (use la guía y la coincidencia); las proporciones no dependen de la distancia.</string>
     <string name="t_28cde72263af" formatted="false">apunte la cámara más abajo %1$s°</string>
     <string name="t_28e0f891a9f8" formatted="false">recortadas según la alineación</string>
+    <string name="t_28e81a1a2969" formatted="false">Luz cálida (≈ 3000 K)</string>
     <string name="t_28eded005f83" formatted="false">Pupilas → pelo (centro) / interpupilar</string>
     <string name="t_2949f4d8546a" formatted="false">Zona oscura</string>
     <string name="t_298033b6382a" formatted="false">Diámetro mayor, % del ancho</string>
@@ -309,6 +313,7 @@
     <string name="t_35b2ecb5ac2e" formatted="false">Cambiar</string>
     <string name="t_35f468f84181" formatted="false">Logo de PhotoMed</string>
     <string name="t_36358b4fbbb2" formatted="false">Términos y condiciones</string>
+    <string name="t_365c2ec44178" formatted="false">Automático</string>
     <string name="t_3667cfc07112" formatted="false">Trazo rojizo</string>
     <string name="t_36782846ff0b" formatted="false">Borrar el registro</string>
     <string name="t_3683101ec240" formatted="false">Cara: mirar a la izquierda de la imagen</string>
@@ -600,6 +605,7 @@
     <string name="t_69b2b0092309" formatted="false">violeta</string>
     <string name="t_6a0da48b668b" formatted="false">Símbolo</string>
     <string name="t_6a25ffa43e97" formatted="false">Alinear automáticamente</string>
+    <string name="t_6a6ee0524463" formatted="false">Consentimiento (finalidades)</string>
     <string name="t_6a7858bfd722" formatted="false">Trazado a mano</string>
     <string name="t_6a8b50d8d3ee" formatted="false">Cargando foto…</string>
     <string name="t_6a8dfad2d163" formatted="false">codos</string>
@@ -748,6 +754,7 @@
     <string name="t_85980cb08286" formatted="false">Editar</string>
     <string name="t_85b5292afd29" formatted="false">Hallada con la foto anterior como referencia</string>
     <string name="t_85cce15be7c0" formatted="false">Quitar el último punto</string>
+    <string name="t_85dc262cb7d2" formatted="false">Fluorescente / LED blanco (≈ 4000 K)</string>
     <string name="t_85dd3ae3427e" formatted="false">Trazado de nuevo a mano</string>
     <string name="t_85e1f72b82e9" formatted="false">Importando %1$d fotos…</string>
     <string name="t_85fc6c9dfa30" formatted="false">Comprobando la zona…</string>
@@ -908,6 +915,7 @@
     <string name="t_a2eeab6cf8ab" formatted="false">Coincide · capturando</string>
     <string name="t_a31c8c44fee8" formatted="false">Ombligo</string>
     <string name="t_a3980dd32780" formatted="false">El nombre es obligatorio</string>
+    <string name="t_a3a63542cc63" formatted="false">Balance de blancos pedido</string>
     <string name="t_a3b22b3308b5" formatted="false">Cintura / tórax (axilas), %</string>
     <string name="t_a3b4b3ced269" formatted="false">Ráfaga de 3 fotos</string>
     <string name="t_a3e3d3201a4d" formatted="false">Ejes y articulaciones</string>
@@ -949,6 +957,7 @@
     <string name="t_a90d4f39afa9" formatted="false">Encuadre los dos pies descalzos</string>
     <string name="t_a911e08a3f15" formatted="false">hombros, escápulas, cintura y caderas</string>
     <string name="t_a933ca0fbf05" formatted="false">Triángulo</string>
+    <string name="t_a94a1f03f86a" formatted="false">Fijo en todas las tomas: el color no cambia entre visitas si la luz del consultorio es la misma.</string>
     <string name="t_a9a4ba0d6b05" formatted="false">Información</string>
     <string name="t_a9c0140505bf" formatted="false">igual a la referencia</string>
     <string name="t_a9f2783372f5" formatted="false">Ancho mandibular (bigonial aprox.), mm</string>
@@ -1001,7 +1010,9 @@
     <string name="t_b38c66da72fa" formatted="false">Junte los labios como para dar un beso o silbar</string>
     <string name="t_b38eca360607" formatted="false">Grosor de la pierna / su largo, %</string>
     <string name="t_b3b61ca0d41f" formatted="false">" · basal"</string>
+    <string name="t_b3b8178300c4" formatted="false">balance de blancos distinto</string>
     <string name="t_b4191e0c89c6" formatted="false">Glúteos</string>
+    <string name="t_b44f17037109" formatted="false">Nublado / sombra (≈ 6500 K)</string>
     <string name="t_b49f5e4ef251" formatted="false">Tomar la primera</string>
     <string name="t_b4d237c413a5" formatted="false">Contornos anatómicos</string>
     <string name="t_b4f9a0730767" formatted="false">Protocolos</string>
@@ -1062,6 +1073,7 @@
     <string name="t_bd4fa49fd746" formatted="false">Acérquese</string>
     <string name="t_bdbdb16bc541" formatted="false">Proporción inferior / superior</string>
     <string name="t_be2bc2605e83" formatted="false">Perioral</string>
+    <string name="t_be7830544e53" formatted="false">Balance de blancos: %1$s</string>
     <string name="t_be7dbbf70598" formatted="false">Pies completos: los dedos y los bordes dentro del cuadro</string>
     <string name="t_be94adf8a363" formatted="false">Alineadas %1$d fotos a la referencia (%2$s)</string>
     <string name="t_beaa8a4d3c28" formatted="false">Última toma</string>
@@ -1315,6 +1327,7 @@
     <string name="t_e8094cdbd370" formatted="false">Expediente</string>
     <string name="t_e828ad8f71a7" formatted="false">Bradford (punto neutro)</string>
     <string name="t_e87e0d301789" formatted="false">Goma</string>
+    <string name="t_e88388049d38" formatted="false">Exposición bloqueada al disparar</string>
     <string name="t_e88ee37fbbc3" formatted="false">\nLa luz pedida se ajustó a la de la referencia.</string>
     <string name="t_e8dbdbb390f6" formatted="false">Arriba</string>
     <string name="t_e8f77fe9b2a0" formatted="false">Distancia: %1$s cm → %2$s cm</string>

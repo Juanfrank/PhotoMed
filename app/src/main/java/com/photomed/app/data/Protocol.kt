@@ -23,6 +23,8 @@ data class Protocol(
     val notes: String = "",
     val createdAt: Long = System.currentTimeMillis(),
     val steps: List<ProtocolStep> = emptyList(),
+    /** Balance de blancos fijo para todas las tomas (automático por defecto). */
+    val whiteBalance: WhiteBalance = WhiteBalance.AUTO,
 ) {
     /** Total de fotos pedidas (suma de las cantidades de cada paso). */
     val totalShots: Int get() = steps.sumOf { it.count }
@@ -132,6 +134,7 @@ object ProtocolJson {
         .put("format", FORMAT).put("version", VERSION)
         .put("id", p.id).put("name", p.name).put("author", p.author).put("notes", p.notes).put("createdAt", p.createdAt)
         .put("steps", JSONArray().apply { p.steps.forEach { put(stepJson(it)) } })
+        .apply { if (p.whiteBalance != WhiteBalance.AUTO) put("whiteBalance", p.whiteBalance.code) }
         .toString(2)
 
     private fun pts(l: List<Pt>) = JSONArray().apply { l.forEach { put(JSONArray().put(r(it.x)).put(r(it.y))) } }
@@ -174,7 +177,8 @@ object ProtocolJson {
         val steps = (0 until a.length()).map { i -> step(a.getJSONObject(i), i) }
         if (steps.isEmpty()) throw IllegalArgumentException(tr("El protocolo no tiene tomas."))
         return Protocol(o.optString("id").ifBlank { UUID.randomUUID().toString() }, o.optString("name").ifBlank { "Protocolo" },
-            o.optString("author"), o.optString("notes"), o.optLong("createdAt", System.currentTimeMillis()), steps)
+            o.optString("author"), o.optString("notes"), o.optLong("createdAt", System.currentTimeMillis()), steps,
+            WhiteBalance.of(o.optString("whiteBalance").ifBlank { null }))
     }
 
     private fun f(o: JSONObject?, k: String): Float? = o?.takeIf { it.has(k) && !it.isNull(k) }?.optDouble(k)?.toFloat()?.takeIf { !it.isNaN() }
