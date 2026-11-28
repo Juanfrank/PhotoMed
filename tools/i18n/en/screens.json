@@ -542,5 +542,10 @@
   "Integridad": "Integrity",
   "sin huella registrada (foto anterior al registro o importada)": "no recorded fingerprint (photo older than the log, or imported)",
   "sin cambios desde que se guardó": "unchanged since it was saved",
-  "el archivo cambió fuera de PhotoMed desde que se guardó": "the file changed outside PhotoMed since it was saved"
+  "el archivo cambió fuera de PhotoMed desde que se guardó": "the file changed outside PhotoMed since it was saved",
+  "Estructura": "Structure",
+  "Volumen y ojeras": "Volume and dark circles",
+  "Cabello": "Hair",
+  "Cuerpo": "Body",
+  "Hallazgos de la piel": "Skin findings"
 }

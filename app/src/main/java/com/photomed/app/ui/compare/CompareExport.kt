@@ -109,7 +109,7 @@ object CompareExport {
                 style = Paint.Style.STROKE; strokeWidth = width; this.color = color; strokeCap = Paint.Cap.ROUND
                 strokeJoin = Paint.Join.ROUND; pathEffect = dash
             }
-            c.drawPath(path, paint(android.graphics.Color.argb((0x66 * alpha).toInt(), 0, 0, 0), 3.6f * k))
+            c.drawPath(path, paint(android.graphics.Color.argb((255 * com.photomed.app.ui.camera.LayerPalette.HALO_ALPHA * alpha).toInt(), 0, 0, 0), 3.6f * k))
             c.drawPath(path, paint(col, 1.5f * k))
         }
         // números (los mismos que en la tabla de medidas)

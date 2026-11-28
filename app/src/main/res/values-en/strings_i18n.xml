@@ -420,6 +420,7 @@
     <string name="t_44509d401a83" formatted="false">eyes and brows</string>
     <string name="t_44aed0109780" formatted="false">Hand</string>
     <string name="t_44dbc756c463" formatted="false">Reference points</string>
+    <string name="t_44f930235cd9" formatted="false">Structure</string>
     <string name="t_45583668a731" formatted="false">Expression: close the lips</string>
     <string name="t_45965b380fd4" formatted="false">light ≥ %1$d %%</string>
     <string name="t_45cef7c7f58c" formatted="false">Automatic from contour proportions</string>
@@ -440,6 +441,7 @@
     <string name="t_4983db4be84a" formatted="false">Gaze differs: in “after” the patient looks %1$s (in the image)</string>
     <string name="t_49cd4c058a1f" formatted="false">Length</string>
     <string name="t_49eb97288e92" formatted="false">Dark areas, lines and texture: indicative, not a diagnosis. Not exported by default.</string>
+    <string name="t_4a1ed589a074" formatted="false">Skin findings</string>
     <string name="t_4a3ac8201945" formatted="false">Transition: none (cut)</string>
     <string name="t_4a5b3733374b" formatted="false">No jewellery, watches or nail polish, unless they are the subject</string>
     <string name="t_4a6a19c750ad" formatted="false">Saved %1$d images to the gallery: %2$s</string>
@@ -819,6 +821,7 @@
     <string name="t_8a19b4a51fac" formatted="false">Dorsum width (middle), mm</string>
     <string name="t_8a695023a201" formatted="false">Analyzing wrinkles and features…</string>
     <string name="t_8a850948781b" formatted="false">Alignment</string>
+    <string name="t_8aaa57b748b2" formatted="false">Volume and dark circles</string>
     <string name="t_8ae701cbc8b4" formatted="false">Frame the scalp (the hair is not visible)</string>
     <string name="t_8b3e31080154" formatted="false">%1$d more hints: %2$s</string>
     <string name="t_8b44404982d5" formatted="false">Waist / hips (skin), %</string>
@@ -837,6 +840,7 @@
     <string name="t_8d2aaadc2bd5" formatted="false">frontalis</string>
     <string name="t_8d871db0a35d" formatted="false">Grid</string>
     <string name="t_8d87885e4576" formatted="false">The eye was not found in the photo (frame the eye with the eyebrow and the inner corner, as in the guide).</string>
+    <string name="t_8da3eeaf0441" formatted="false">Hair</string>
     <string name="t_8dbafb8d4997" formatted="false">(no name)</string>
     <string name="t_8df5c9892441" formatted="false">Informed consent</string>
     <string name="t_8e01d018e058" formatted="false">MP4 video</string>
@@ -1081,6 +1085,7 @@
     <string name="t_b90b02a0f5e6" formatted="false">Shot %1$d: unknown area “%2$s”.</string>
     <string name="t_b914c1386093" formatted="false">Light difference between cheeks: max. %1$d %%</string>
     <string name="t_b915675fc12f" formatted="false">%1$d days</string>
+    <string name="t_b98f941ce727" formatted="false">Body</string>
     <string name="t_b9b78451e24f" formatted="false">Right eye</string>
     <string name="t_ba1855345cf7" formatted="false">Width/height ratio</string>
     <string name="t_baf06b3da531" formatted="false">After (adjusted)</string>

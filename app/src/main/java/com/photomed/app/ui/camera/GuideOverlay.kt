@@ -683,54 +683,14 @@ fun HairlineGuide(points: List<com.photomed.app.align.Pt>, color: Color, modifie
 }
 
 /** Colores de las capas de anotación (mismo estilo de trazo que el contorno de la guía). */
-fun annotColor(layer: com.photomed.app.align.AnnotLayer): Color = when (layer) {
-    com.photomed.app.align.AnnotLayer.CONTOUR -> ContourColor
-    com.photomed.app.align.AnnotLayer.HAIRLINE -> Color(0xFFFFD54F)
-    com.photomed.app.align.AnnotLayer.EYES -> Color(0xFF80DEEA)
-    com.photomed.app.align.AnnotLayer.NOSE -> Color(0xFFB39DDB)
-    com.photomed.app.align.AnnotLayer.LIPS -> Color(0xFFF48FB1)
-    com.photomed.app.align.AnnotLayer.FOLDS -> Color(0xFFFFAB91)
-    com.photomed.app.align.AnnotLayer.FOREHEAD -> Color(0xFFFFE082)
-    com.photomed.app.align.AnnotLayer.GLABELLA -> Color(0xFFFF8A65)
-    com.photomed.app.align.AnnotLayer.CROWS_FEET -> Color(0xFFA5D6A7)
-    com.photomed.app.align.AnnotLayer.DARK_CIRCLES -> Color(0xFFCE93D8)
-    com.photomed.app.align.AnnotLayer.EYE_BAGS -> Color(0xFF80CBC4)
-    com.photomed.app.align.AnnotLayer.JAWLINE -> Color(0xFF4FC3F7)
-    com.photomed.app.align.AnnotLayer.PAPADA -> Color(0xFFFFB74D)
-    com.photomed.app.align.AnnotLayer.INFRAORBITAL -> Color(0xFFB0BEC5)
-    com.photomed.app.align.AnnotLayer.PERIORAL -> Color(0xFFF06292)
-    com.photomed.app.align.AnnotLayer.BODY_AXES -> Color(0xFFFFFFFF)
-    com.photomed.app.align.AnnotLayer.FINGERS -> Color(0xFF80DEEA)
-    com.photomed.app.align.AnnotLayer.NAILS -> Color(0xFFFFEB3B)
-    com.photomed.app.align.AnnotLayer.BODY_POINTS -> Color(0xFFE040FB)
-    com.photomed.app.align.AnnotLayer.SCALP_MAP -> Color(0xFFFF7043)
-    com.photomed.app.align.AnnotLayer.HAIR_PART -> Color(0xFF80D8FF)
-    com.photomed.app.align.AnnotLayer.SPOTS -> Color(0xFFFFA000)
-    com.photomed.app.align.AnnotLayer.SPIDER_VEINS -> Color(0xFFFF8A80)   // rojo suave, no de alarma
-    com.photomed.app.align.AnnotLayer.VARICES -> Color(0xFF2979FF)
-    com.photomed.app.align.AnnotLayer.CELLULITE -> Color(0xFFB2FF59)
-}
+fun annotColor(layer: com.photomed.app.align.AnnotLayer): Color = Color(LayerPalette.argb(layer))
 
 /**
  * Color de cada línea según su tipo (no solo su capa): cada surco y arruga con el suyo, para
  * distinguirlos a simple vista; los rasgos, con el de su capa.
  */
-fun lineColor(l: com.photomed.app.align.AnnotLine): Color {
-    val n = l.metrics?.name ?: return annotColor(l.layer)
-    return when {
-        n.startsWith("Nasogeniano") -> Color(0xFFFF7043)
-        n.startsWith("Marioneta") -> Color(0xFFEC407A)
-        n.startsWith("Valle lagrimal") -> Color(0xFFBA68C8)
-        n.startsWith("Frente") -> Color(0xFFFFEE58)
-        n.startsWith("Ceño, raíz") -> Color(0xFFFFA726)
-        n.startsWith("Ceño") -> Color(0xFFFF80AB)
-        n.startsWith("Pata de gallo") -> Color(0xFF66BB6A)
-        n.startsWith("Ojera") -> Color(0xFF9575CD)
-        n.startsWith("Labio inferior") -> Color(0xFFF06292)
-        n.startsWith("Ceja") -> Color(0xFF4DD0E1)
-        else -> annotColor(l.layer)
-    }
-}
+fun lineColor(l: com.photomed.app.align.AnnotLine): Color =
+    l.metrics?.name?.let { LayerPalette.lineArgb(it) }?.let { Color(it) } ?: annotColor(l.layer)
 
 /**
  * Números de las líneas medidas ([numbers]: nombre → número), en una pastilla oscura con el borde del
@@ -851,7 +811,7 @@ fun androidx.compose.ui.graphics.drawscope.DrawScope.drawAnnotations(
         val col = lineColor(l)
         if (l.filled) { drawPath(path, col.copy(alpha = 0.28f * alpha)); drawPath(path, col.copy(alpha = 0.7f * alpha), style = Stroke(1.dp.toPx() * k)); continue }
         val dash = if (l.estimated) PathEffect.dashPathEffect(floatArrayOf(7.dp.toPx() * k, 5.dp.toPx() * k)) else null
-        drawPath(path, Shadow.copy(alpha = Shadow.alpha * alpha), style = Stroke(3.6.dp.toPx() * k, cap = StrokeCap.Round, pathEffect = dash))
+        drawPath(path, Color.Black.copy(alpha = LayerPalette.HALO_ALPHA * alpha), style = Stroke(3.6.dp.toPx() * k, cap = StrokeCap.Round, pathEffect = dash))
         drawPath(path, col.copy(alpha = alpha), style = Stroke(1.5.dp.toPx() * k, cap = StrokeCap.Round, pathEffect = dash))
     }
     if (numbers != null) drawLineNumbers(lines, layers, numbers, k, map, alpha)

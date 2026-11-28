@@ -420,6 +420,7 @@
     <string name="t_44509d401a83" formatted="false">ojos y cejas</string>
     <string name="t_44aed0109780" formatted="false">Mano</string>
     <string name="t_44dbc756c463" formatted="false">Puntos de referencia</string>
+    <string name="t_44f930235cd9" formatted="false">Estructura</string>
     <string name="t_45583668a731" formatted="false">Expresión: juntar los labios</string>
     <string name="t_45965b380fd4" formatted="false">luz ≥ %1$d %%</string>
     <string name="t_45cef7c7f58c" formatted="false">Automática por proporciones de contornos</string>
@@ -440,6 +441,7 @@
     <string name="t_4983db4be84a" formatted="false">La mirada difiere: en “después” mira %1$s (de la imagen)</string>
     <string name="t_49cd4c058a1f" formatted="false">Longitud</string>
     <string name="t_49eb97288e92" formatted="false">Zonas oscuras, trazos y textura: orientativos, no son un diagnóstico. Por defecto no se exportan.</string>
+    <string name="t_4a1ed589a074" formatted="false">Hallazgos de la piel</string>
     <string name="t_4a3ac8201945" formatted="false">Transición: sin transición (corte)</string>
     <string name="t_4a5b3733374b" formatted="false">Sin joyas, relojes ni esmalte, salvo que sean el objetivo</string>
     <string name="t_4a6a19c750ad" formatted="false">Guardadas %1$d imágenes en la galería: %2$s</string>
@@ -819,6 +821,7 @@
     <string name="t_8a19b4a51fac" formatted="false">Ancho del dorso (mitad), mm</string>
     <string name="t_8a695023a201" formatted="false">Analizando arrugas y rasgos…</string>
     <string name="t_8a850948781b" formatted="false">Alineación</string>
+    <string name="t_8aaa57b748b2" formatted="false">Volumen y ojeras</string>
     <string name="t_8ae701cbc8b4" formatted="false">Encuadre el cuero cabelludo (no se ve el pelo)</string>
     <string name="t_8b3e31080154" formatted="false">%1$d indicaciones más: %2$s</string>
     <string name="t_8b44404982d5" formatted="false">Cintura / caderas (piel), %</string>
@@ -837,6 +840,7 @@
     <string name="t_8d2aaadc2bd5" formatted="false">frontal</string>
     <string name="t_8d871db0a35d" formatted="false">Cuadrícula</string>
     <string name="t_8d87885e4576" formatted="false">No se encontró el ojo en la foto (encuadre el ojo con la ceja y el canto interno, como en la guía).</string>
+    <string name="t_8da3eeaf0441" formatted="false">Cabello</string>
     <string name="t_8dbafb8d4997" formatted="false">(sin nombre)</string>
     <string name="t_8df5c9892441" formatted="false">Consentimiento informado</string>
     <string name="t_8e01d018e058" formatted="false">Vídeo MP4</string>
@@ -1081,6 +1085,7 @@
     <string name="t_b90b02a0f5e6" formatted="false">Toma %1$d: zona desconocida «%2$s».</string>
     <string name="t_b914c1386093" formatted="false">Diferencia de luz entre mejillas: máx. %1$d %%</string>
     <string name="t_b915675fc12f" formatted="false">%1$d días</string>
+    <string name="t_b98f941ce727" formatted="false">Cuerpo</string>
     <string name="t_b9b78451e24f" formatted="false">Ojo derecho</string>
     <string name="t_ba1855345cf7" formatted="false">Proporción ancho/alto</string>
     <string name="t_baf06b3da531" formatted="false">Después (ajustada)</string>
