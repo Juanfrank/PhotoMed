@@ -84,4 +84,11 @@ class StandardizationTest {
         val w = captureConditionsWarning(a, mapOf("HeadYaw" to "15", "DistanceCm" to "60", "Engine" to "Google ML Kit", "Status" to "CLOSE"))!!
         assertTrue("giro" in w && "distancia" in w && "motor" in w && "sin encuadre" in w)
     }
+
+    @Test fun comparabilityWarnsOnLightCameraFlashZoomAndExpression() {
+        val a = mapOf("LightFace" to "0.60", "Lens" to "trasera", "FlashFired" to "no", "Zoom" to "1.00", "Expression" to "Neutra")
+        assertNull(captureConditionsWarning(a, a))
+        val w = captureConditionsWarning(a, mapOf("LightFace" to "0.30", "Lens" to "frontal", "FlashFired" to "sí", "Zoom" to "2.00", "Expression" to "Sonrisa"))!!
+        listOf("luz", "cámara", "flash", "zoom", "expresión").forEach { assertTrue(it, it in w) }
+    }
 }

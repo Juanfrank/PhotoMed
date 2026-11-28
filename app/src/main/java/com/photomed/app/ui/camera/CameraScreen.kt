@@ -664,6 +664,10 @@ private fun CameraContent(expId: String, zone: Zone, onBack: () -> Unit, sequenc
         }
         put("Expression", expression.labelEs)
         put("Zoom", "%.2f".format(java.util.Locale.US, zoomRatio))
+        // cámara y flash (Comparar avisa si cambian entre las fotos)
+        put("Lens", if (lensFacing == CameraSelector.LENS_FACING_FRONT) "frontal" else "trasera")
+        put("FlashMode", when (effectiveFlash) { ImageCapture.FLASH_MODE_ON -> "flash"; ImageCapture.FLASH_MODE_SCREEN -> "pantalla"
+            ImageCapture.FLASH_MODE_AUTO -> "automático"; else -> "sin flash" })
         if (protocol != null && step != null) {
             putAll(com.photomed.app.data.ProtocolResults.conditions(protocol, stepIndex, shotsDone + 1))
             put("ProtocolThreshold", "%.0f".format(java.util.Locale.US, (step.threshold ?: threshold) * 100))

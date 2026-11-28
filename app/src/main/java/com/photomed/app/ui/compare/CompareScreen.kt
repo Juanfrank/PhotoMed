@@ -1363,6 +1363,18 @@ fun captureConditionsWarning(b: Map<String, String>, a: Map<String, String>): St
     val db = b["DistanceCm"]?.toFloatOrNull(); val da = a["DistanceCm"]?.toFloatOrNull()
     if (db != null && da != null && kotlin.math.abs(db - da) / maxOf(db, da) > 0.25f) issues += tr("distancia %1\$.0f vs %2\$.0f cm", db, da)
     if (b["Engine"] != null && a["Engine"] != null && b["Engine"] != a["Engine"]) issues += tr("motor de puntos distinto")
+    // luz, cámara, flash, zoom y expresión: cambian el aspecto de la piel y de las arrugas aunque la pose coincida
+    val lb = b["LightFace"]?.toFloatOrNull(); val la = a["LightFace"]?.toFloatOrNull()
+    if (lb != null && la != null && kotlin.math.abs(lb - la) > 0.15f) issues += tr("luz en la cara %1\$.0f %% vs %2\$.0f %%", lb * 100, la * 100)
+    val ab = b["LightAsymmetry"]?.toFloatOrNull(); val aa = a["LightAsymmetry"]?.toFloatOrNull()
+    if (ab != null && aa != null && kotlin.math.abs(ab - aa) > 0.15f) issues += tr("luz lateral distinta")
+    if (b["Lens"] != null && a["Lens"] != null && b["Lens"] != a["Lens"]) issues += tr("cámara %1\$s / %2\$s", tr(b["Lens"]!!), tr(a["Lens"]!!))
+    val fb = b["FlashFired"] ?: b["FlashMode"]; val fa = a["FlashFired"] ?: a["FlashMode"]
+    if (fb != null && fa != null && fb != fa) issues += tr("flash distinto")
+    val zb = b["Zoom"]?.toFloatOrNull(); val za = a["Zoom"]?.toFloatOrNull()
+    if (zb != null && za != null && kotlin.math.abs(zb - za) / maxOf(zb, za) > 0.3f) issues += tr("zoom %1\$.1f× vs %2\$.1f×", zb, za)
+    if (b["Expression"] != null && a["Expression"] != null && b["Expression"] != a["Expression"])
+        issues += tr("expresión %1\$s / %2\$s", tr(b["Expression"]!!), tr(a["Expression"]!!))
     listOf(b, a).forEachIndexed { i, c ->
         if (c["Status"] != null && c["Status"] != "MATCH") issues += if (i == 0) tr("“antes” sin encuadre confirmado") else tr("“después” sin encuadre confirmado")
     }

@@ -155,6 +155,7 @@ object TraceJson {
         o.optJSONArray("guides")?.let { a -> (0 until a.length()).map { i -> val g = a.getJSONObject(i); val p = ptsOf(g.getJSONArray("p")); MeasureGuide(g.getString("l"), p[0], p[1], g.optString("k")) } }.orEmpty())
 
     fun write(s: TraceSet): String = JSONObject().put("v", 1).put("aspect", r(s.baseAspect)).put("at", s.confirmedAt)
+        .put("app", com.photomed.app.BuildConfig.VERSION_NAME)
         .put("traces", JSONArray().apply { s.traces.forEach { put(trace(it)) } })
         .put("removed", JSONArray().apply { s.removed.forEach { put(trace(it)) } }).toString()
 

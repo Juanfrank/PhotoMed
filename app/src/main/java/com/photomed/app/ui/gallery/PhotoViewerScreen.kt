@@ -670,7 +670,10 @@ fun PhotoViewerScreen(expId: String, zone: Zone, initialName: String, onBack: ()
                 InfoRow(tr("Consentimiento"), if (meta?.consent == true) tr("Registrado") else tr("No registrado"))
                 meta?.conditions?.takeIf { it.isNotEmpty() }?.let { c ->
                     val labels = mapOf("Engine" to trn("Motor de puntos"), "Assist" to trn("Asistencia"), "MatchPercent" to trn("Puntos coincidentes (%)"),
-                        "HeadYaw" to trn("Giro de la cabeza (°)"), "HeadPitch" to trn("Cabeceo, barbilla arriba + (°)"), "Side" to trn("Lado (extremidad)"), "DistanceCm" to trn("Distancia estimada (cm)"), "Zoom" to trn("Zoom"), "Status" to trn("Estado"))
+                        "HeadYaw" to trn("Giro de la cabeza (°)"), "HeadPitch" to trn("Cabeceo, barbilla arriba + (°)"), "Side" to trn("Lado (extremidad)"), "DistanceCm" to trn("Distancia estimada (cm)"), "Zoom" to trn("Zoom"), "Status" to trn("Estado"),
+                        "Lens" to trn("Cámara"), "FlashMode" to trn("Flash pedido"), "FlashFired" to trn("Flash disparado"), "ISO" to trn("ISO"),
+                        "ExposureS" to trn("Exposición (s)"), "FocalMm" to trn("Focal (mm)"), "WhiteBalance" to trn("Balance de blancos"),
+                        "AppVersion" to trn("Versión de PhotoMed"))
                     c.forEach { (k, v) -> InfoRow(labels[k]?.let { tr(it) } ?: k, v) }
                 }
                 InfoRow(tr("Archivo"), "Pictures/PhotoMed/$expId/${photo.displayName}")

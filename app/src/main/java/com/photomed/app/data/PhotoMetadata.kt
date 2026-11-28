@@ -60,6 +60,23 @@ object PhotoMetadata {
     }
 
     /**
+     * Datos de la exposición que la cámara dejó en el EXIF de la toma (ISO, tiempo, flash disparado, focal, balance de
+     * blancos) y la versión de la app (que fija la del análisis), para la trazabilidad y para avisar en Comparar si las
+     * condiciones cambian.
+     */
+    fun exposureOf(file: File): Map<String, String> = runCatching {
+        val e = ExifInterface(file)
+        buildMap {
+            e.getAttribute(ExifInterface.TAG_PHOTOGRAPHIC_SENSITIVITY)?.let { put("ISO", it) }
+            e.getAttributeDouble(ExifInterface.TAG_EXPOSURE_TIME, Double.NaN).takeIf { !it.isNaN() }?.let { put("ExposureS", "%.5f".format(java.util.Locale.US, it)) }
+            e.getAttributeInt(ExifInterface.TAG_FLASH, -1).takeIf { it >= 0 }?.let { put("FlashFired", if (it and 1 == 1) "sí" else "no") }
+            e.getAttributeDouble(ExifInterface.TAG_FOCAL_LENGTH, Double.NaN).takeIf { !it.isNaN() }?.let { put("FocalMm", "%.2f".format(java.util.Locale.US, it)) }
+            e.getAttributeInt(ExifInterface.TAG_WHITE_BALANCE, -1).takeIf { it >= 0 }?.let { put("WhiteBalance", if (it == 0) "automático" else "manual") }
+            put("AppVersion", com.photomed.app.BuildConfig.VERSION_NAME)
+        }
+    }.getOrDefault(mapOf("AppVersion" to com.photomed.app.BuildConfig.VERSION_NAME))
+
+    /**
      * Copia anonimizada de verdad: la foto se vuelve a codificar solo con sus píxeles (girados según su orientación),
      * sin ningún metadato: ni XMP ni comentario, pero tampoco la miniatura EXIF (que conserva la imagen original), la
      * marca y el modelo de la cámara, las fechas originales ni el GPS. Si no se puede decodificar, se quitan los

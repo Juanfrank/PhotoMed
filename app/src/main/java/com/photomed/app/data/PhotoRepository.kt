@@ -226,7 +226,7 @@ class PhotoRepository(
         PhotoMetadata.write(
             capture,
             PhotoInfo(exp.patientName, exp.recordNumber, exp.id, zone.id, zone.labelEs, takenAt, exp.consent,
-                cameraPitch, roll, focalNorm, conditions),
+                cameraPitch, roll, focalNorm, PhotoMetadata.exposureOf(capture) + conditions),
         )
         val name = "${zone.id}_${variant?.let { "${it}_" } ?: ""}${stampFormat.format(Date(takenAt))}.jpg"
         val uri = store.save(exp.id, name, capture, takenAt)
