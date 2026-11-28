@@ -108,6 +108,7 @@ fun ZoneGalleryScreen(
     val selecting = selection.isNotEmpty()
     var confirmDelete by remember { mutableStateOf(false) }
     var shareMenu by remember { mutableStateOf(false) }
+    var pendingShare by remember { mutableStateOf<Pair<List<com.photomed.app.data.Photo>, Boolean>?>(null) }
     var pendingDelete by remember { mutableStateOf<List<com.photomed.app.data.Photo>>(emptyList()) }
     val galleryDelete = rememberGalleryDelete { ok ->
         val del = pendingDelete; pendingDelete = emptyList()
@@ -144,6 +145,12 @@ fun ZoneGalleryScreen(
                     IconButton(onClick = { onCompare(selectedPhotos().map { it.displayName }) }, enabled = selection.size >= 2) {
                         Icon(Icons.Default.Compare, tr("Comparar seleccionadas"))
                     }
+                    pendingShare?.let { (list, anon) ->
+                        IdentifiableNotice(onDismiss = { pendingShare = null }) { cover ->
+                            pendingShare = null
+                            scope.launch { if (!sharePhotos(context, list, anon, coverEyes = cover)) snackbar.showSnackbar(tr("Algunas fotografías no se pudieron compartir")) }
+                        }
+                    }
                     Box {
                         IconButton(onClick = { shareMenu = true }) { Icon(Icons.Default.Share, tr("Compartir seleccionadas")) }
                         DropdownMenu(expanded = shareMenu, onDismissRequest = { shareMenu = false }) {
@@ -151,7 +158,8 @@ fun ZoneGalleryScreen(
                                 DropdownMenuItem(text = { Text(label) }, onClick = {
                                     shareMenu = false
                                     val list = selectedPhotos()
-                                    scope.launch { if (!sharePhotos(context, list, anon)) snackbar.showSnackbar(tr("Algunas fotografías no se pudieron compartir")) }
+                                    if (list.any { com.photomed.app.align.Deidentify.identifiable(it.zone) }) pendingShare = list to anon
+                                    else scope.launch { if (!sharePhotos(context, list, anon)) snackbar.showSnackbar(tr("Algunas fotografías no se pudieron compartir")) }
                                 })
                             }
                         }

@@ -476,5 +476,11 @@
   "Consentimiento revocado. Queda en el historial.": "Consent revoked. It stays in the history.",
   "Consentimiento registrado. Las fotos nuevas lo llevan en sus datos.": "Consent recorded. New photos carry it in their data.",
   "Ver consentimiento": "View consent",
-  "Registrar consentimiento": "Record consent"
+  "Registrar consentimiento": "Record consent",
+  "En %1$d fotos no se encontró la cara: van sin banda en los ojos.": "No face found in %1$d photos: they have no eye bar.",
+  "Tapar los ojos": "Cover the eyes",
+  "Se puede reconocer al paciente: quitar los datos no oculta la cara. La banda solo va en lo exportado.": "The patient can be recognized: removing the data doesn't hide the face. The bar only goes on the exported files.",
+  "Se puede reconocer al paciente": "The patient can be recognized",
+  "Quitar los datos no oculta la cara. Puede tapar los ojos con una banda negra antes de enviarla; la foto original no cambia.": "Removing the data doesn't hide the face. You can cover the eyes with a black bar before sending; the original photo doesn't change.",
+  "Enviar así": "Send as is"
 }

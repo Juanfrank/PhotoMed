@@ -118,6 +118,7 @@ fun PhotoViewerScreen(expId: String, zone: Zone, initialName: String, onBack: ()
     var reload by remember { mutableIntStateOf(0) }
     var confirmDelete by remember { mutableStateOf(false) }
     var shareMenu by remember { mutableStateOf(false) }
+    var pendingShare by remember { mutableStateOf<Boolean?>(null) }
     var info by remember { mutableStateOf<Pair<Photo, PhotoInfo?>?>(null) }
     // capas de anotación y edición no destructiva (giro, espejo, recorte)
     val layersState = com.photomed.app.ui.compare.rememberAnnotLayers()
@@ -381,18 +382,28 @@ fun PhotoViewerScreen(expId: String, zone: Zone, initialName: String, onBack: ()
                         Icon(Icons.Default.Draw, if (inking) tr("Terminar de anotar") else tr("Anotar sobre la foto"))
                     }
                     IconButton(onClick = { fullscreen = true }) { Icon(Icons.Default.Fullscreen, tr("Pantalla completa")) }
+                    pendingShare?.let { anon ->
+                        IdentifiableNotice(onDismiss = { pendingShare = null }) { cover ->
+                            pendingShare = null
+                            scope.launch { if (!sharePhotos(context, listOf(current), anonymize = anon, coverEyes = cover)) snackbar.showSnackbar(tr("No se pudo compartir la fotografía")) }
+                        }
+                    }
                     Box {
                         IconButton(onClick = { shareMenu = true }) { Icon(Icons.Default.Share, tr("Compartir")) }
                         DropdownMenu(expanded = shareMenu, onDismissRequest = { shareMenu = false }) {
                             DropdownMenuItem(
                                 text = { Text(tr("Compartir sin datos del paciente")) },
                                 leadingIcon = { Icon(Icons.Outlined.PrivacyTip, null) },
-                                onClick = { shareMenu = false; scope.launch { if (!sharePhotos(context, listOf(current), anonymize = true)) snackbar.showSnackbar(tr("No se pudo compartir la fotografía")) } },
+                                onClick = { shareMenu = false
+                                    if (com.photomed.app.align.Deidentify.identifiable(current.zone)) pendingShare = true
+                                    else scope.launch { if (!sharePhotos(context, listOf(current), anonymize = true)) snackbar.showSnackbar(tr("No se pudo compartir la fotografía")) } },
                             )
                             DropdownMenuItem(
                                 text = { Text(tr("Compartir con datos del paciente")) },
                                 leadingIcon = { Icon(Icons.Outlined.Badge, null) },
-                                onClick = { shareMenu = false; scope.launch { if (!sharePhotos(context, listOf(current), anonymize = false)) snackbar.showSnackbar(tr("No se pudo compartir la fotografía")) } },
+                                onClick = { shareMenu = false
+                                    if (com.photomed.app.align.Deidentify.identifiable(current.zone)) pendingShare = false
+                                    else scope.launch { if (!sharePhotos(context, listOf(current), anonymize = false)) snackbar.showSnackbar(tr("No se pudo compartir la fotografía")) } },
                             )
                         }
                     }

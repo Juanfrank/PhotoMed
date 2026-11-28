@@ -355,7 +355,8 @@ object CompareExport {
 
     private fun jpeg(b: Bitmap, f: File): File = f.also { out -> out.outputStream().use { b.compress(Bitmap.CompressFormat.JPEG, 95, it) } }
 
-    data class Result(val files: List<File>, val failed: Int)
+    /** [eyesMissed]: fotos en que se pidió tapar los ojos y no se encontró la cara (van sin banda). */
+    data class Result(val files: List<File>, val failed: Int, val eyesMissed: Int = 0)
 
     /**
      * Genera los archivos de la exportación en [dir]. Con [anonymize] los nombres no contienen
@@ -390,9 +391,11 @@ object CompareExport {
         /** Capas de la imagen exportada (sin overlay: sin etiquetas de fecha). */
         view: ViewLayers = ViewLayers(),
         ink: Map<String, List<com.photomed.app.align.InkStroke>> = emptyMap(),
+        /** Banda ocular en las fotos en que se reconoce al paciente (ver [com.photomed.app.align.Deidentify]). */
+        coverEyes: Boolean = false,
     ): Result {
         dir.mkdirs()
-        val files = mutableListOf<File>(); var failed = 0
+        val files = mutableListOf<File>(); var failed = 0; var eyesMissed = 0
         val rendered = mutableListOf<Pair<Bitmap, String>>()
         val stamp = SimpleDateFormat("yyyyMMdd_HHmmss", Locale.US).format(Date())
         val numbers = com.photomed.app.align.MeasureNumbering.of(annots.values.toList())
@@ -403,9 +406,11 @@ object CompareExport {
         seq.forEachIndexed { i, p ->
             coroutineContext.ensureActive()
             onProgress(i, seq.size)
-            val b = runCatching { render(context, p, results[p.key], colors[p.key], crop = crop, annots = annots[p.key], layers = layers, orient = orient, numbers = numbers, annotAlpha = annotAlpha,
+            val b0 = runCatching { render(context, p, results[p.key], colors[p.key], crop = crop, annots = annots[p.key], layers = layers, orient = orient, numbers = numbers, annotAlpha = annotAlpha,
                 view = view, ink = ink[p.key].orEmpty()) }.getOrNull()
-            if (b == null) { failed++; return@forEachIndexed }
+            if (b0 == null) { failed++; return@forEachIndexed }
+            val b = if (coverEyes && com.photomed.app.align.Deidentify.identifiable(p.zone))
+                com.photomed.app.align.Deidentify.coverEyes(context, b0) ?: b0.also { eyesMissed++ } else b0
             val d = labels?.getOrNull(i) ?: formatDate(p.takenAt)
             val label = if (!view.overlay) "" else if (seq.size == 2) (if (i == 0) tr("Antes · %1\$s", d) else tr("Después · %1\$s", d)) else "${i + 1} · $d"
             rendered += (if (grid || side || gif != null) Bitmap.createScaledBitmap(b, 540, 540 * b.height / b.width, true) else b) to label
@@ -447,7 +452,7 @@ object CompareExport {
             }
         }
         onProgress(seq.size, seq.size)
-        return Result(files, failed)
+        return Result(files, failed, eyesMissed)
     }
 
     /** Guarda los archivos en la galería (subálbum Exportadas del expediente). */

@@ -30,6 +30,7 @@
     <string name="t_05ca47e6e2f6" formatted="false">rotate the camera clockwise</string>
     <string name="t_0619c956132e" formatted="false">ISO</string>
     <string name="t_068adb33e7f6" formatted="false">Contrast ΔL*</string>
+    <string name="t_06b457e28e06" formatted="false">Cover the eyes</string>
     <string name="t_06ed6be6fc9c" formatted="false">Face front</string>
     <string name="t_0755f6112cdb" formatted="false">Unlock with the device fingerprint, face or PIN.</string>
     <string name="t_07592612817c" formatted="false">Abdomen right side</string>
@@ -375,6 +376,7 @@
     <string name="t_411ba31f0183" formatted="false">Back</string>
     <string name="t_412cec9894e0" formatted="false">Automatic alignment (compare)</string>
     <string name="t_412d4bd4d6e1" formatted="false">Create the first one</string>
+    <string name="t_4142de3e2de4" formatted="false">No face found in %1$d photos: they have no eye bar.</string>
     <string name="t_414daa71537f" formatted="false">Alignment details</string>
     <string name="t_41a1167e32f3" formatted="false">Face width, mm</string>
     <string name="t_41bb15079091" formatted="false">Very close eye: without the face mesh (the eyebrow is not visible), only the eyelid outline and the iris from the eye model; no measurements.</string>
@@ -422,11 +424,13 @@
     <string name="t_4a3ac8201945" formatted="false">Transition: none (cut)</string>
     <string name="t_4a5b3733374b" formatted="false">No jewellery, watches or nail polish, unless they are the subject</string>
     <string name="t_4a6a19c750ad" formatted="false">Saved %1$d images to the gallery: %2$s</string>
+    <string name="t_4a775bdf566a" formatted="false">The patient can be recognized</string>
     <string name="t_4acd99878e19" formatted="false">Patient records</string>
     <string name="t_4af96df36831" formatted="false">buttock</string>
     <string name="t_4afe25027944" formatted="false">Photo information</string>
     <string name="t_4b813c257383" formatted="false">Shots from photos</string>
     <string name="t_4bc68be6b728" formatted="false">Forehead (eyebrows → hairline): %1$s ×IPD (%2$+.0f %%%3$s)</string>
+    <string name="t_4bdd711c5b7c" formatted="false">Send as is</string>
     <string name="t_4be2d4a6d850" formatted="false">Hand on the %1$s of the image: fully inside the frame</string>
     <string name="t_4c15aade2391" formatted="false">Could not change the date</string>
     <string name="t_4c5c21ea9391" formatted="false">Stomion → chin / subnasale → stomion (ideal 2)</string>
@@ -484,6 +488,7 @@
     <string name="t_5749b90fc97f" formatted="false">Chin forward: look at the camera</string>
     <string name="t_575dab1075d7" formatted="false">Start photo session (protocols)</string>
     <string name="t_57a4cce1c970" formatted="false">frontal hairline, part, temples and hair pattern</string>
+    <string name="t_57a7ef0902e3" formatted="false">Removing the data doesn\'t hide the face. You can cover the eyes with a black bar before sending; the original photo doesn\'t change.</string>
     <string name="t_57b07cd55112" formatted="false">Head: tilt less, raise the chin (nose–chin)</string>
     <string name="t_57d396bb6e2c" formatted="false">Abdomen left side</string>
     <string name="t_57d4c792a6bb" formatted="false">Height above pupil, mm</string>
@@ -919,6 +924,7 @@
     <string name="t_a5714f0e2414" formatted="false">Area · measurement</string>
     <string name="t_a5eb5d15060e" formatted="false">Compare</string>
     <string name="t_a5f8d8f332d0" formatted="false">Latest face photo</string>
+    <string name="t_a6018f1e183f" formatted="false">The patient can be recognized: removing the data doesn\'t hide the face. The bar only goes on the exported files.</string>
     <string name="t_a6b8e28b41d6" formatted="false">Relief not saved: too much ambient light (use dim light)</string>
     <string name="t_a6e75d5e41e6" formatted="false">Importing %1$d photo…</string>
     <string name="t_a6ea4d4431ae" formatted="false">image right</string>

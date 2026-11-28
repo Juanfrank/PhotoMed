@@ -83,6 +83,8 @@ data class ExportChoice(
     val watermark: com.photomed.app.export.Watermark.Mark? = null,
     /** Incluir los hallazgos de la piel (orientativos; por defecto no se exportan). */
     val findings: Boolean = false,
+    /** Tapar los ojos (banda negra) en las fotos en que se reconoce al paciente. */
+    val coverEyes: Boolean = false,
 )
 
 /**
@@ -108,6 +110,8 @@ fun ExportSheet(
     onMessage: (String) -> Unit,
     /** Hay hallazgos de la piel visibles (se ofrece incluirlos). */
     hasFindings: Boolean = false,
+    /** Las fotos permiten reconocer al paciente: se avisa y se ofrece tapar los ojos (nunca se impide exportar). */
+    identifiable: Boolean = false,
 ) {
     val scope = rememberCoroutineScope()
     var kind by remember { mutableStateOf(if (count >= 2) ExportKind.GRID else ExportKind.INDIVIDUAL) }
@@ -116,6 +120,7 @@ fun ExportSheet(
     var transS by remember { mutableStateOf(0.7f) }
     var anonymize by remember { mutableStateOf(true) }
     var findings by remember { mutableStateOf(false) }
+    var coverEyes by remember { mutableStateOf(false) }
     val ctx = androidx.compose.ui.platform.LocalContext.current
     // logo adjunto en los Ajustes: la posición se elige aquí y se recuerda
     val logo = remember { com.photomed.app.export.Watermark.logo(ctx) }
@@ -130,7 +135,7 @@ fun ExportSheet(
         progress = 0f
         scope.launch {
             val msg = runCatching {
-                onExport(ExportChoice(kind, gifMode, timing, anonymize, view, mark, findings), toGallery) { i, n -> progress = if (n > 0) i / n.toFloat() else 1f }
+                onExport(ExportChoice(kind, gifMode, timing, anonymize, view, mark, findings, coverEyes), toGallery) { i, n -> progress = if (n > 0) i / n.toFloat() else 1f }
             }.getOrElse { tr("No se pudo exportar: %1\$s", it.message ?: it.javaClass.simpleName) }
             progress = null
             msg?.let(onMessage)
@@ -226,6 +231,15 @@ fun ExportSheet(
                         style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 Switch(checked = anonymize, onCheckedChange = null)
+            }
+            if (identifiable) Row(Modifier.fillMaxWidth().toggleable(coverEyes, role = Role.Switch) { coverEyes = it }.padding(vertical = 4.dp),
+                verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text(tr("Tapar los ojos"), style = MaterialTheme.typography.bodyLarge)
+                    Text(tr("Se puede reconocer al paciente: quitar los datos no oculta la cara. La banda solo va en lo exportado."),
+                        style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                Switch(checked = coverEyes, onCheckedChange = null)
             }
             if (hasFindings) Row(Modifier.fillMaxWidth().toggleable(findings, role = Role.Switch) { findings = it }.padding(vertical = 4.dp),
                 verticalAlignment = Alignment.CenterVertically) {

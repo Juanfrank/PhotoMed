@@ -1114,6 +1114,7 @@ fun CompareScreen(expId: String, initialZone: Zone?, onBack: () -> Unit, initial
         ExportSheet(
             initialView = viewLayers.value,
             hasFindings = diagram.any { it in com.photomed.app.align.SkinLesions.LAYERS },
+            identifiable = seq.any { com.photomed.app.align.Deidentify.identifiable(it.zone) },
             count = seq.size, aligned = shown.isNotEmpty(), colorMatched = shownColors.isNotEmpty(), cropped = crop != null,
             onDismiss = { exportSheet = false },
             // vista previa del GIF: las fotos ajustadas (alineación, recorte, color) en tamaño reducido
@@ -1138,7 +1139,8 @@ fun CompareScreen(expId: String, initialZone: Zone?, onBack: () -> Unit, initial
                     onProgress = progress, side = ch.kind == ExportKind.SIDE, gif = ch.gif.takeIf { ch.kind.animated }, mp4 = ch.kind == ExportKind.MP4, watermark = ch.watermark,
                     gifTiming = ch.timing, crop = effectiveCrop(), labels = stampLabels(seq.map { it.takenAt }), order = order,
                     annots = exportAnnots, layers = if (ch.findings) diagram else diagram - com.photomed.app.align.SkinLesions.LAYERS.toSet(),
-                    annotAlpha = annotAlpha.value, orient = com.photomed.app.align.ImageEdit(viewRot, viewMirror), view = ch.view, ink = exportInk)
+                    annotAlpha = annotAlpha.value, orient = com.photomed.app.align.ImageEdit(viewRot, viewMirror), view = ch.view, ink = exportInk, coverEyes = ch.coverEyes)
+                if (r.eyesMissed > 0) scope.launch { snackbar.showSnackbar(tr("En %1\$d fotos no se encontró la cara: van sin banda en los ojos.", r.eyesMissed)) }
                 when {
                     r.files.isEmpty() -> tr("No se pudo exportar ninguna imagen")
                     toGallery && e != null -> {

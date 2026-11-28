@@ -30,6 +30,7 @@
     <string name="t_05ca47e6e2f6" formatted="false">gire la cámara en sentido horario</string>
     <string name="t_0619c956132e" formatted="false">ISO</string>
     <string name="t_068adb33e7f6" formatted="false">Contraste ΔL*</string>
+    <string name="t_06b457e28e06" formatted="false">Tapar los ojos</string>
     <string name="t_06ed6be6fc9c" formatted="false">Rostro frontal</string>
     <string name="t_0755f6112cdb" formatted="false">Desbloquee con la huella, el rostro o el PIN del dispositivo.</string>
     <string name="t_07592612817c" formatted="false">Abdomen lateral derecho</string>
@@ -375,6 +376,7 @@
     <string name="t_411ba31f0183" formatted="false">Atrás</string>
     <string name="t_412cec9894e0" formatted="false">Alineación automática (comparar)</string>
     <string name="t_412d4bd4d6e1" formatted="false">Crear el primero</string>
+    <string name="t_4142de3e2de4" formatted="false">En %1$d fotos no se encontró la cara: van sin banda en los ojos.</string>
     <string name="t_414daa71537f" formatted="false">Detalles de la alineación</string>
     <string name="t_41a1167e32f3" formatted="false">Ancho de la cara, mm</string>
     <string name="t_41bb15079091" formatted="false">Ojo muy de cerca: sin la malla facial (no se ve la ceja), solo el contorno de los párpados y el iris con el modelo de ojo; sin medidas.</string>
@@ -422,11 +424,13 @@
     <string name="t_4a3ac8201945" formatted="false">Transición: sin transición (corte)</string>
     <string name="t_4a5b3733374b" formatted="false">Sin joyas, relojes ni esmalte, salvo que sean el objetivo</string>
     <string name="t_4a6a19c750ad" formatted="false">Guardadas %1$d imágenes en la galería: %2$s</string>
+    <string name="t_4a775bdf566a" formatted="false">Se puede reconocer al paciente</string>
     <string name="t_4acd99878e19" formatted="false">Expedientes</string>
     <string name="t_4af96df36831" formatted="false">glúteo</string>
     <string name="t_4afe25027944" formatted="false">Información de la fotografía</string>
     <string name="t_4b813c257383" formatted="false">Tomas desde fotos</string>
     <string name="t_4bc68be6b728" formatted="false">Frente (cejas → implantación): %1$s ×IPD (%2$+.0f %%%3$s)</string>
+    <string name="t_4bdd711c5b7c" formatted="false">Enviar así</string>
     <string name="t_4be2d4a6d850" formatted="false">Mano a la %1$s de la imagen: entera dentro del cuadro</string>
     <string name="t_4c15aade2391" formatted="false">No se pudo cambiar la fecha</string>
     <string name="t_4c5c21ea9391" formatted="false">Estomion → mentón / subnasal → estomion (ideal 2)</string>
@@ -484,6 +488,7 @@
     <string name="t_5749b90fc97f" formatted="false">Mentón al frente: mire a la cámara</string>
     <string name="t_575dab1075d7" formatted="false">Iniciar sesión de fotos (protocolos)</string>
     <string name="t_57a4cce1c970" formatted="false">línea de implantación frontal, raya, entradas y patrón del cabello</string>
+    <string name="t_57a7ef0902e3" formatted="false">Quitar los datos no oculta la cara. Puede tapar los ojos con una banda negra antes de enviarla; la foto original no cambia.</string>
     <string name="t_57b07cd55112" formatted="false">Cabeza: inclinar menos, subir la barbilla (nariz–mentón)</string>
     <string name="t_57d396bb6e2c" formatted="false">Abdomen lateral izquierdo</string>
     <string name="t_57d4c792a6bb" formatted="false">Altura sobre la pupila, mm</string>
@@ -919,6 +924,7 @@
     <string name="t_a5714f0e2414" formatted="false">Zona · medida</string>
     <string name="t_a5eb5d15060e" formatted="false">Comparar</string>
     <string name="t_a5f8d8f332d0" formatted="false">Última foto de la cara</string>
+    <string name="t_a6018f1e183f" formatted="false">Se puede reconocer al paciente: quitar los datos no oculta la cara. La banda solo va en lo exportado.</string>
     <string name="t_a6b8e28b41d6" formatted="false">Relieve no guardado: demasiada luz ambiente (use penumbra)</string>
     <string name="t_a6e75d5e41e6" formatted="false">Importando %1$d foto…</string>
     <string name="t_a6ea4d4431ae" formatted="false">derecha de la imagen</string>
