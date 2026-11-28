@@ -2,6 +2,34 @@
 
 Registro de cambios de cada versión, de la más reciente a la más antigua.
 
+## 2.69 — 28 de noviembre de 2026
+
+Recomendaciones medianas del panel de expertos, segunda tanda (ver docs/REVISION_EXPERTOS.md):
+
+- **Registro de consentimiento** (17): finalidades (historia clínica, equipo, docencia anónima o identificable, zonas
+  íntimas), cómo se obtuvo (papel, firma en el dispositivo, verbal con testigo), representante, versión del texto y
+  revocación con historial. Cada foto nueva lleva las finalidades en sus datos. Solo informa: no bloquea nada.
+- **Foto identificable al compartir o exportar** (19): aviso en las fotos de la cara y opción de tapar los ojos con una
+  banda negra en lo que se envía; nunca impide compartir.
+- **Exposición y balance de blancos** (22): sin flash, se bloquean al disparar; un protocolo puede fijar el balance de
+  blancos. Comparar avisa si difiere entre fotos.
+- **Guardado automático y cierre de sesión** (24): si la foto supera el umbral, la revisión se guarda sola en 2,5 s
+  («Repetir» y «Revisar» la detienen). Al terminar un protocolo o una secuencia, un resumen con lo tomado, lo saltado y
+  lo que quedó bajo el umbral.
+- **Informe PDF y CSV** (26): desde Exportar, informe clínico (fotos, leyenda, tabla de medidas con la diferencia,
+  aviso y trazabilidad), informe para el paciente en lenguaje llano y medidas en CSV.
+- **Auditoría** (27): cada expediente lleva un registro encadenado con SHA-256 (fotos guardadas, fechas corregidas,
+  borrados, consentimiento, ediciones, exportaciones). La información de cada foto muestra su huella, si cambió fuera
+  de la app y la fecha original si se corrigió.
+- **Paleta de capas** (28): colores por significado (estructura, arrugas, volumen, cabello, cuerpo, hallazgos), con un
+  halo más oscuro. Contraste de al menos 3:1 sobre los fototipos I–VI.
+- **Escala del paciente** (29): diámetro del iris calibrado por expediente. Comparar avisa de medidas no comparables si
+  el giro de la cabeza difiere más de 10° o si las fotos miden con escalas distintas.
+- **Voz y disparador** (30): indicaciones habladas para el paciente (opcional), con los lados desde el paciente;
+  disparo con los botones de volumen o con un mando Bluetooth de selfie.
+- **Modo presentación** (33): desde Comparar, solo las fotos (cortina antes/después), con el logo de la clínica y la
+  app fijada en pantalla; para salir, mantener pulsado y desbloquear el teléfono.
+
 ## 2.68 — 28 de noviembre de 2026
 
 Recomendaciones medianas del panel de expertos, primera tanda (ver docs/REVISION_EXPERTOS.md):

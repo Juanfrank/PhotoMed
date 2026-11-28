@@ -444,3 +444,15 @@ Pendiente de implementar: aún no se ha empezado ninguna.
 - **Pequeñas:** 3, 4, 7, 8, 9, 10, 13, 14.
 - **Medianas:** 1, 5, 6, 12, 15, 16, 17, 19, 20, 22, 23, 24, 26, 27, 28, 29, 30, 33.
 - **Grandes:** 25, 31, 32, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45.
+
+### Estado de la implementación
+- **Pequeñas:** todas hechas (versión 2.67).
+- **Medianas:** todas hechas. En la versión 2.68: 1, 5, 6, 12, 15, 16, 20 y 23. En la versión 2.69: 17, 19, 22, 24, 26, 27, 28, 29, 30 y 33.
+- **Grandes:** pendientes de decisión.
+
+**Límites conocidos de las medianas:**
+- **17.** El consentimiento se guarda en la carpeta privada del expediente y en los datos de cada foto nueva, no en el XMP de las fotos anteriores.
+- **22.** El bloqueo de exposición al disparar solo se aplica sin flash; con flash, la cámara mide en el disparo.
+- **26.** El informe es por comparación (desde Exportar en Comparar), no por sesión.
+- **29.** La escala del paciente se introduce a mano (diámetro del iris medido en consulta). No hay corrección automática del escorzo: se avisa de «no comparable» cuando el giro difiere más de 10°.
+- **30.** Con la cámara frontal, los giros se dicen sin lado.
