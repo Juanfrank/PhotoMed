@@ -90,7 +90,8 @@ class MediaPipeFace(context: Context) : Closeable {
         FaceLandmarker.FaceLandmarkerOptions.builder()
             .setBaseOptions(BaseOptions.builder().setModelAssetPath("face_landmarker.task").build())
             .setRunningMode(RunningMode.IMAGE)
-            .setNumFaces(1)
+            // hasta 3 caras: se analiza la mayor y se avisa si hay otra persona (antes solo se veía una)
+            .setNumFaces(3)
             .setMinFaceDetectionConfidence(0.5f)
             .setOutputFacialTransformationMatrixes(true)
             .build()
@@ -99,17 +100,32 @@ class MediaPipeFace(context: Context) : Closeable {
     fun detect(bmp: Bitmap): Detection {
         val argb = if (bmp.config == Bitmap.Config.ARGB_8888) bmp else bmp.copy(Bitmap.Config.ARGB_8888, false)
         val r = lm.detect(BitmapImageBuilder(argb).build())
-        val face = r.faceLandmarks().firstOrNull() ?: return Detection.EMPTY
-        val m = r.facialTransformationMatrixes().orElse(null)?.firstOrNull()
+        val all = r.faceLandmarks()
+        val i = largest(all) ?: run { extraFaces = 0; return Detection.EMPTY }
+        val face = all[i]
+        val m = r.facialTransformationMatrixes().orElse(null)?.getOrNull(i)
         return FaceMeshMap.detectionOf({ i -> face[i].x() to face[i].y() }, face.size, bmp.width, bmp.height, m)
     }
 
     /** Malla completa (478 puntos; x e y divididas por el ancho de la imagen) o null sin rostro. */
     fun mesh(bmp: Bitmap): List<Pt>? {
         val argb = if (bmp.config == Bitmap.Config.ARGB_8888) bmp else bmp.copy(Bitmap.Config.ARGB_8888, false)
-        val face = lm.detect(BitmapImageBuilder(argb).build()).faceLandmarks().firstOrNull() ?: return null
+        val all = lm.detect(BitmapImageBuilder(argb).build()).faceLandmarks()
+        val face = largest(all)?.let { all[it] } ?: run { extraFaces = 0; return null }
         val k = bmp.height / bmp.width.toFloat()
         return face.map { Pt(it.x(), it.y() * k) }
+    }
+
+    /** Otras personas en la última imagen: caras de al menos un 30 % del área de la mayor (las del fondo, lejos, no). */
+    @Volatile var extraFaces = 0; private set
+
+    /** Índice de la cara mayor (área de su caja) y cuenta de [extraFaces]. */
+    private fun largest(all: List<List<com.google.mediapipe.tasks.components.containers.NormalizedLandmark>>): Int? {
+        if (all.isEmpty()) return null
+        val areas = all.map { f -> (f.maxOf { it.x() } - f.minOf { it.x() }) * (f.maxOf { it.y() } - f.minOf { it.y() }) }
+        val i = areas.indices.maxBy { areas[it] }
+        extraFaces = areas.count { it >= 0.3f * areas[i] } - 1
+        return i
     }
 
     override fun close() = lm.close()

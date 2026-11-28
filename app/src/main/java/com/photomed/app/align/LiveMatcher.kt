@@ -394,6 +394,9 @@ class LiveMatcher(private val zone: Zone, context: android.content.Context? = nu
         }
         matched = eval.status == MatchStatus.MATCH
         eval = withDiagnostic(eval, cur)
+        // otra persona en el encuadre (acompañante, operador en un espejo): se usa la cara mayor, pero se avisa
+        if (spec.detector == Detector.FACE && cur.points.isNotEmpty() && detector.extraFaces > 0)
+            eval = eval.copy(hints = eval.hints + HINT_OTHER_PERSON)
         val shown = if (drawKeys.size > MAX_DRAWN) drawKeys.filterIndexed { i, _ -> i % (drawKeys.size / MAX_DRAWN + 1) == 0 } else drawKeys
         // luz del rostro: siempre (antes solo en protocolos); fuera de ellos, con el mínimo y máximo generales
         val light = if (spec.detector == Detector.FACE && cur.points.isNotEmpty())
@@ -534,6 +537,8 @@ class LiveMatcher(private val zone: Zone, context: android.content.Context? = nu
 
     companion object {
         const val EDGE_W = 96
+        /** Indicación: otra cara grande en el cuadro (se usa la mayor). */
+        const val HINT_OTHER_PERSON = "Hay otra persona en el encuadre"
 
         /**
          * Con referencia: ¿se comparan puntos? Solo si la referencia tiene los de ESTA zona (no basta

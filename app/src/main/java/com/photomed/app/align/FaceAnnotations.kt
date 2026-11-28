@@ -1031,7 +1031,10 @@ class PhotoAnnotator(private val context: Context) {
                     "poca resolución de la cara o luz muy plana).") else beardNote(info)
                 // de perfil: además, el cuello y la papada por la silueta (la papada de frente no aplica)
                 val withProf = if (prof.isEmpty()) lines else lines.filter { it.layer != AnnotLayer.PAPADA } + prof
-                return@withContext withProf to note
+                // otra persona en la foto: se analiza la cara más grande, y se dice
+                val others = MediaPipeFace.sharedOrNull(context)?.extraFaces ?: 0
+                val note2 = if (others > 0) listOfNotNull(note, tr("Hay otra persona en la foto: se analizó la cara más grande.")).joinToString(" ") else note
+                return@withContext withProf to note2
             }
         }
         // sin malla: puntos de ML Kit; surcos estimados y ajustados a la sombra, con medidas (escala

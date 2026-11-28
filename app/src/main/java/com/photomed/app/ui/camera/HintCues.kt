@@ -144,6 +144,7 @@ object HintText {
     private val FIXED = setOf(
         trn("Perfil: alinee la oreja y el plano de Frankfort con la guía"),
         trn("No se detecta el rostro del paciente"),
+        trn("Hay otra persona en el encuadre"),
         trn("No se detecta el cuerpo del paciente"),
         trn("Mantenga el teléfono quieto"),
         trn("Encuadre la zona dentro de la guía"),
@@ -245,6 +246,7 @@ object HintText {
             "Gire la cámara ↺" -> return op(tr("gire la cámara en sentido antihorario"))
             "Gire la cámara ↻" -> return op(tr("gire la cámara en sentido horario"))
             "Mantenga el teléfono quieto" -> return op(tr("mantenga el teléfono quieto"))
+            "Hay otra persona en el encuadre" -> return op(tr("deje solo al paciente en el encuadre (se usa la cara más grande)"))
         }
         if (h.startsWith("Mirada: ")) {
             val parts = h.removePrefix("Mirada: ").split(" y ")

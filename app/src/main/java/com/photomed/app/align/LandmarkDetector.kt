@@ -52,6 +52,8 @@ class LandmarkDetector(stream: Boolean, context: Context? = null, val engine: Fa
         else null
     }
     private val mediaPipe: MediaPipeFace? get() = mediaPipeLazy.value
+    /** Otras personas (caras grandes) en el último cuadro: se usa la mayor y se avisa. */
+    @Volatile var extraFaces = 0; private set
     /** En vivo: ML Kit de respaldo cuando MediaPipe no ve cara, solo uno de cada [FALLBACK_EVERY] cuadros. */
     private var noFaceFrames = 0
     // Los detectores de ML Kit se crean solo si se usan: antes cada LandmarkDetector creaba el de la cara y el
@@ -119,7 +121,7 @@ class LandmarkDetector(stream: Boolean, context: Context? = null, val engine: Fa
                 lastError = "MediaPipe: " + e.javaClass.simpleName
                 null
             }
-            if (mp != null && mp.points.isNotEmpty()) { noFaceFrames = 0; return withPoseAndGaze(mp) }
+            if (mp != null && mp.points.isNotEmpty()) { noFaceFrames = 0; extraFaces = mpEngine.extraFaces; return withPoseAndGaze(mp) }
             // en vivo, sin cara (no por error): el segundo detector no en cada cuadro (dos detectores por cuadro sin cara)
             if (mp != null && isStream && noFaceFrames++ % FALLBACK_EVERY != 0) return Detection.EMPTY
         }
@@ -146,7 +148,9 @@ class LandmarkDetector(stream: Boolean, context: Context? = null, val engine: Fa
 
     private fun detectFace(bmp: Bitmap): Detection {
         val faces = awaitMlKit(face.process(InputImage.fromBitmap(bmp, 0)))
-        val f = faces.maxByOrNull { it.boundingBox.width() * it.boundingBox.height() } ?: return Detection.EMPTY
+        val f = faces.maxByOrNull { it.boundingBox.width() * it.boundingBox.height() } ?: run { extraFaces = 0; return Detection.EMPTY }
+        val big = f.boundingBox.width() * f.boundingBox.height()
+        extraFaces = faces.count { it.boundingBox.width() * it.boundingBox.height() >= 0.3f * big } - 1
         val w = bmp.width.toFloat()
         val out = mutableMapOf<String, Pt>()
         mapOf(
