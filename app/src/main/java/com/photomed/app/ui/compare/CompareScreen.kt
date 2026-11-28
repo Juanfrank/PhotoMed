@@ -915,7 +915,7 @@ fun CompareScreen(expId: String, initialZone: Zone?, onBack: () -> Unit, initial
                                     contentDescription = "${p.zone.label}, ${formatDate(p.takenAt)}"
                                 }
                         ) {
-                            AsyncImage(com.photomed.app.ui.photoModel(context, p.uri), null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize()
+                            AsyncImage(com.photomed.app.ui.thumbModel(context, p.uri, p.zone), null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize()
                                 .graphicsLayer { alpha = if (isSel || selected.size < 2) 1f else 0.6f })
                             if (badge != null) {
                                 Text(

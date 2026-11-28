@@ -234,7 +234,7 @@ fun ZoneGalleryScreen(
                             )
                             .semantics { if (selecting) selected = isSel },
                     ) {
-                        AsyncImage(com.photomed.app.ui.photoModel(LocalContext.current, photo.uri), desc, contentScale = ContentScale.Crop,
+                        AsyncImage(com.photomed.app.ui.thumbModel(LocalContext.current, photo.uri, photo.zone), desc, contentScale = ContentScale.Crop,
                             modifier = Modifier.fillMaxSize().then(if (isSel) Modifier.padding(10.dp).clip(MaterialTheme.shapes.small) else Modifier))
                         // expresión de la foto (arrugas dinámicas)
                         if (ex != com.photomed.app.data.FacialExpression.NEUTRAL) Text(ex.label.substringBefore(" ("),

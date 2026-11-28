@@ -220,7 +220,7 @@ fun ProtocolEditorScreen(expId: String, protocolId: String?, fromPhotos: List<St
                             val k = chosen.indexOf(p.key)
                             Box(Modifier.clickable { if (k >= 0) chosen.remove(p.key) else chosen += p.key }
                                 .semantics { contentDescription = "${p.zone.label}, ${formatDate(p.takenAt)}" + if (k >= 0) tr(", elegida %1\$d", k + 1) else "" }) {
-                                AsyncImage(com.photomed.app.ui.photoModel(context, p.uri), null, contentScale = ContentScale.Crop,
+                                AsyncImage(com.photomed.app.ui.thumbModel(context, p.uri, p.zone), null, contentScale = ContentScale.Crop,
                                     modifier = Modifier.fillMaxWidth().aspectRatio(3f / 4f))
                                 Text(if (k >= 0) "${k + 1}" else p.zone.label, style = MaterialTheme.typography.labelSmall,
                                     color = androidx.compose.ui.graphics.Color.White, maxLines = 2,
@@ -271,7 +271,7 @@ fun ProtocolEditorScreen(expId: String, protocolId: String?, fromPhotos: List<St
                                 }
                             }
                         }.semantics { contentDescription = tr("Foto del %1\$s", formatDate(p.takenAt)) }) {
-                            AsyncImage(com.photomed.app.ui.photoModel(context, p.uri), null, contentScale = ContentScale.Crop,
+                            AsyncImage(com.photomed.app.ui.thumbModel(context, p.uri, p.zone), null, contentScale = ContentScale.Crop,
                                 modifier = Modifier.fillMaxWidth().aspectRatio(3f / 4f))
                             Text(formatDate(p.takenAt) + (p.expression.takeIf { it != FacialExpression.NEUTRAL }?.let { " · ${it.label}" } ?: ""),
                                 style = MaterialTheme.typography.labelSmall, maxLines = 2)
@@ -401,7 +401,7 @@ private fun RefThumb(s: ProtocolStep, photo: Photo?, width: androidx.compose.ui.
     val context = LocalContext.current
     Box(Modifier.width(width).aspectRatio(3f / 4f).androidxClip().background(MaterialTheme.colorScheme.surfaceContainerHighest)
         .semantics { contentDescription = tr("Miniatura de la referencia de %1\$s", s.title) }) {
-        if (photo != null) AsyncImage(com.photomed.app.ui.photoModel(context, photo.uri), null, contentScale = ContentScale.Crop,
+        if (photo != null) AsyncImage(com.photomed.app.ui.thumbModel(context, photo.uri, photo.zone), null, contentScale = ContentScale.Crop,
             modifier = Modifier.fillMaxSize())
         val line = MaterialTheme.colorScheme.primary
         val dot = MaterialTheme.colorScheme.tertiary

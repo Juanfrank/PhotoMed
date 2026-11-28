@@ -721,9 +721,9 @@ class UsageFlowsTest {
     @Test
     fun settingsAlignmentChecksPersist() {
         setContent { SettingsScreen(onBack = {}) }
-        compose.onNodeWithText("Usar puntos anatómicos").performClick()
-        compose.onNodeWithText("Usar puntos anatómicos").performClick()
-        compose.onNodeWithText("Usar mirada (gaze)").performClick()
+        compose.onNodeWithText("Usar puntos anatómicos").performScrollTo().performClick()
+        compose.onNodeWithText("Usar puntos anatómicos").performScrollTo().performClick()
+        compose.onNodeWithText("Usar mirada (gaze)").performScrollTo().performClick()
         val prefs = ApplicationProvider.getApplicationContext<Context>().getSharedPreferences("photomed", Context.MODE_PRIVATE)
         assertTrue(prefs.getBoolean(AlignOptions.PREF_POINTS, false))
         assertFalse(prefs.getBoolean(AlignOptions.PREF_GAZE, true))

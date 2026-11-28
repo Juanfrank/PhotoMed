@@ -40,6 +40,14 @@ class MainActivity : ComponentActivity() {
         i.action = null
     }
 
+    override fun onStop() { super.onStop(); com.photomed.app.ui.privacy.AppPrivacy.onStop(System.currentTimeMillis()) }
+    override fun onStart() { super.onStart(); com.photomed.app.ui.privacy.AppPrivacy.onStart(System.currentTimeMillis()) }
+    @Deprecated("Solo para la pantalla de credenciales en Android 8–9")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: android.content.Intent?) {
+        @Suppress("DEPRECATION") super.onActivityResult(requestCode, resultCode, data)
+        com.photomed.app.ui.privacy.AppPrivacy.onActivityResult(requestCode, resultCode)
+    }
+
     override fun attachBaseContext(newBase: android.content.Context) {
         // idioma elegido en Ajustes (antes de Android 13; después lo aplica el sistema)
         super.attachBaseContext(com.photomed.app.i18n.AppLanguage.wrap(newBase))
@@ -58,6 +66,7 @@ class MainActivity : ComponentActivity() {
         com.photomed.app.align.WrinkleTuning.load(applicationContext)
         runCatching { com.photomed.app.data.BuiltInProtocols.seed(applicationContext) }
         com.photomed.app.ui.theme.AppTheme.load(applicationContext)
+        com.photomed.app.ui.privacy.AppPrivacy.load(applicationContext)
         enableEdgeToEdge()
         val repository = PhotoRepository.create(applicationContext)
         // Versión 1 guardaba las fotos en almacenamiento privado: se mueven a la galería.
@@ -68,10 +77,17 @@ class MainActivity : ComponentActivity() {
         lifecycleScope.launch(Dispatchers.IO) { runCatching { com.photomed.app.data.OrphanSweep.runDaily(applicationContext, repository) } }
         handleShared(intent)
         setContent {
+            val privacy = com.photomed.app.ui.privacy.AppPrivacy
+            // proteger la pantalla: sin capturas y en blanco en recientes (salvo el modo presentación)
+            androidx.compose.runtime.LaunchedEffect(privacy.secureScreen, privacy.allowCapture) {
+                if (privacy.secureScreen && !privacy.allowCapture) window.addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE)
+                else window.clearFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE)
+            }
             PhotoMedTheme {
                 CompositionLocalProvider(LocalRepository provides repository) {
                     AppNavigation()
                     CrashNotice()
+                    if (privacy.locked) com.photomed.app.ui.privacy.LockScreen()
                 }
             }
         }

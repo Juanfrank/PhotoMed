@@ -496,7 +496,7 @@ private fun ZoneCard(zone: Zone, photos: List<Photo>, order: Int? = null, select
                 .background(Md3Palette.neutral17) // fondo oscuro fijo: guía legible en claro y oscuro
         ) {
             if (last != null) {
-                AsyncImage(model = com.photomed.app.ui.photoModel(LocalContext.current, last.uri), contentDescription = null, contentScale = ContentScale.Crop,
+                AsyncImage(model = com.photomed.app.ui.thumbModel(LocalContext.current, last.uri, last.zone), contentDescription = null, contentScale = ContentScale.Crop,
                     modifier = Modifier.fillMaxSize())
             } else {
                 GuideOverlay(zone = zone, showContour = true, showGrid = false, modifier = Modifier.fillMaxSize().padding(8.dp))

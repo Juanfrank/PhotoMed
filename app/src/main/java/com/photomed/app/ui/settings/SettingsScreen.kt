@@ -79,6 +79,25 @@ fun SettingsScreen(onBack: () -> Unit) {
                 }
             }
             HorizontalDivider()
+            // privacidad en el dispositivo (bloqueo, capturas de pantalla, miniaturas de zonas íntimas)
+            SectionHeader(tr("Privacidad"), Modifier.padding(horizontal = Md3Spacing.s6))
+            val privacy = com.photomed.app.ui.privacy.AppPrivacy
+            var lockMsg by remember { mutableStateOf<String?>(null) }
+            ListItem(headlineContent = { Text(tr("Bloquear la app")) },
+                supportingContent = { Text(lockMsg ?: tr("Pide la huella, el rostro o el PIN del dispositivo al abrirla y al volver tras 30 s.")) },
+                trailingContent = { androidx.compose.material3.Switch(checked = privacy.lockEnabled, onCheckedChange = null) },
+                modifier = Modifier.fillMaxWidth().toggleable(privacy.lockEnabled, role = Role.Switch) {
+                    lockMsg = if (privacy.setLock(context, it)) null else tr("Configure primero un bloqueo de pantalla en el dispositivo.")
+                })
+            ListItem(headlineContent = { Text(tr("Proteger la pantalla")) },
+                supportingContent = { Text(tr("Sin capturas ni grabación de pantalla; la app aparece en blanco en recientes.")) },
+                trailingContent = { androidx.compose.material3.Switch(checked = privacy.secureScreen, onCheckedChange = null) },
+                modifier = Modifier.fillMaxWidth().toggleable(privacy.secureScreen, role = Role.Switch) { privacy.setSecureScreen(context, it) })
+            ListItem(headlineContent = { Text(tr("Miniaturas discretas")) },
+                supportingContent = { Text(tr("Las fotos de mamas y glúteos se ven pixeladas en las listas; al abrirlas, enteras.")) },
+                trailingContent = { androidx.compose.material3.Switch(checked = privacy.discreetThumbs, onCheckedChange = null) },
+                modifier = Modifier.fillMaxWidth().toggleable(privacy.discreetThumbs, role = Role.Switch) { privacy.setDiscreet(context, it) })
+            HorizontalDivider()
             MatchSettingsContent(
                 autoCapture = auto, threshold = threshold,
                 onAutoCapture = { auto = it; prefs.edit().putBoolean("auto_capture", it).apply() },
