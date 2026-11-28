@@ -37,6 +37,11 @@ interface PhotoStore {
     fun delete(uris: List<Uri>): DeleteResult
     /** Cambia el nombre y la fecha de toma de una foto; devuelve su URI (la misma en la galería). */
     fun rename(uri: Uri, displayName: String, dateTaken: Long): Uri
+    /**
+     * Mueve una foto a otra carpeta del álbum conservando su URI (los datos privados de la foto siguen asociados);
+     * false si no se puede (sin permiso sobre la foto, o almacenamiento que cambiaría la URI).
+     */
+    fun move(uri: Uri, folder: String): Boolean = false
 
     companion object {
         const val ALBUM = "PhotoMed"
@@ -111,6 +116,10 @@ class MediaStorePhotoStore(private val resolver: ContentResolver) : PhotoStore {
         }
         return uri
     }
+
+    override fun move(uri: Uri, folder: String): Boolean = try {
+        resolver.update(uri, ContentValues().apply { put(MediaStore.MediaColumns.RELATIVE_PATH, "$base$folder/") }, null, null) > 0
+    } catch (e: SecurityException) { false }
 
     override fun rename(uri: Uri, displayName: String, dateTaken: Long): Uri {
         resolver.update(uri, ContentValues().apply {

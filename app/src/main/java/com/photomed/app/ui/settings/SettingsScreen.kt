@@ -97,6 +97,27 @@ fun SettingsScreen(onBack: () -> Unit) {
                 supportingContent = { Text(tr("Las fotos de mamas y glúteos se ven pixeladas en las listas; al abrirlas, enteras.")) },
                 trailingContent = { androidx.compose.material3.Switch(checked = privacy.discreetThumbs, onCheckedChange = null) },
                 modifier = Modifier.fillMaxWidth().toggleable(privacy.discreetThumbs, role = Role.Switch) { privacy.setDiscreet(context, it) })
+            // álbumes antiguos con el nombre del paciente (los nuevos ya no lo llevan): se renombran a petición
+            val repo = com.photomed.app.ui.LocalRepository.current
+            var named by remember { mutableStateOf<List<com.photomed.app.data.Expediente>?>(null) }
+            var renameMsg by remember { mutableStateOf<String?>(null) }
+            val scope = androidx.compose.runtime.rememberCoroutineScope()
+            androidx.compose.runtime.LaunchedEffect(renameMsg) {
+                named = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { runCatching { repo.listExpedientes().filter { repo.albumHasName(it) } }.getOrDefault(emptyList()) }
+            }
+            val pending = named.orEmpty()
+            if (pending.isNotEmpty() || renameMsg != null) ListItem(
+                headlineContent = { Text(tr("Álbumes sin el nombre del paciente")) },
+                supportingContent = { Text(renameMsg ?: tr("%1\$d álbumes de la galería llevan el nombre del paciente. Se renombran al número de expediente (o P0001…); las fotos no cambian.", pending.size)) },
+                trailingContent = { if (pending.isNotEmpty()) androidx.compose.material3.TextButton(onClick = {
+                    scope.launch {
+                        val (ok, fail) = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                            pending.map { e -> runCatching { repo.pseudonymize(e) }.getOrNull() != null }.partition { it }.let { it.first.size to it.second.size }
+                        }
+                        renameMsg = if (fail == 0) tr("Renombrados %1\$d álbumes.", ok)
+                            else tr("Renombrados %1\$d; %2\$d no se pudieron (fotos de una instalación anterior o almacenamiento de Android 9 o anterior).", ok, fail)
+                    }
+                }) { Text(tr("Renombrar")) } })
             HorizontalDivider()
             MatchSettingsContent(
                 autoCapture = auto, threshold = threshold,

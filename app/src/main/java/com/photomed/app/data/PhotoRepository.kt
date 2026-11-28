@@ -15,7 +15,8 @@ import java.util.Locale
  * Expedientes y fotografías.
  *
  * - Metadatos del expediente: almacenamiento privado `files/expedientes/<id>/expediente.json`.
- * - Fotografías: galería del teléfono, álbum `Pictures/PhotoMed/<id>/`, nombre
+ * - Fotografías: galería del teléfono, álbum `Pictures/PhotoMed/<id>/` (el id no lleva el nombre del paciente: el
+ *   número de expediente o P0001…, ver [pseudonymousId]), nombre
  *   `<zona>_<yyyyMMdd_HHmmss_SSS>.jpg`, con los datos del paciente en EXIF/XMP.
  */
 class PhotoRepository(
@@ -46,13 +47,27 @@ class PhotoRepository(
 
     fun getExpediente(id: String): Expediente? = readExpediente(File(metaRoot, id))
 
+    /**
+     * Carpeta (y álbum de la galería) de un expediente nuevo, sin el nombre del paciente: el número de expediente o,
+     * si no tiene, un número secuencial (P0001, P0002…). El álbum es visible para cualquier app con acceso a la galería
+     * y para las copias en la nube.
+     */
+    private fun pseudonymousId(recordNumber: String, taken: Set<String>): String {
+        val rec = sanitize(recordNumber)
+        if (rec.isNotBlank()) {
+            var name = rec; var i = 2
+            while (name in taken) name = "${rec}_${i++}"
+            return name
+        }
+        var n = 1
+        while ("P%04d".format(n) in taken) n++
+        return "P%04d".format(n)
+    }
+
+    private fun takenIds() = (metaRoot.listFiles()?.map { it.name }.orEmpty() + store.folders()).toSet()
+
     fun createExpediente(patientName: String, recordNumber: String, notes: String, consent: Boolean): Expediente {
-        val base = sanitize(listOf(recordNumber, patientName).filter { it.isNotBlank() }.joinToString("_"))
-            .ifBlank { "expediente" }
-        val taken = (metaRoot.listFiles()?.map { it.name }.orEmpty() + store.folders()).toSet()
-        var name = base
-        var i = 2
-        while (name in taken) name = "${base}_${i++}"
+        val name = pseudonymousId(recordNumber, takenIds())
         val dir = File(metaRoot, name).apply { mkdirs() }
         writeMeta(dir, patientName.trim(), recordNumber.trim(), notes.trim(), consent, System.currentTimeMillis())
         return readExpediente(dir)!!
@@ -60,6 +75,39 @@ class PhotoRepository(
 
     fun updateExpediente(exp: Expediente, patientName: String, recordNumber: String, notes: String, consent: Boolean) {
         writeMeta(exp.metaDir, patientName.trim(), recordNumber.trim(), notes.trim(), consent, exp.createdAt)
+    }
+
+    /** El álbum del expediente lleva el nombre del paciente (creado antes de los álbumes seudónimos). */
+    fun albumHasName(exp: Expediente): Boolean {
+        val n = sanitize(exp.patientName)
+        return n.length >= 3 && n.lowercase() in exp.id.lowercase()
+    }
+
+    /**
+     * Renombra el álbum de [exp] (y su carpeta de datos) a un nombre sin el paciente ([pseudonymousId]): mueve cada foto
+     * y exportación conservando su URI. Si alguna no se puede mover (fotos de una instalación anterior, sin permiso), se
+     * deshace lo movido y se deja como estaba. Devuelve el expediente con su nuevo id, o null si no se pudo.
+     */
+    fun pseudonymize(exp: Expediente): Expediente? {
+        if (!albumHasName(exp)) return exp
+        val newId = pseudonymousId(exp.recordNumber, takenIds() - exp.id)
+        val photos = store.list(exp.id).map { it.uri to newId } +
+            runCatching { store.list("${exp.id}/$EXPORT_DIR") }.getOrDefault(emptyList()).map { it.uri to "$newId/$EXPORT_DIR" }
+        val moved = ArrayList<Pair<Uri, String>>()
+        for ((uri, folder) in photos) {
+            if (store.move(uri, folder)) moved += uri to folder
+            else {
+                // deshacer: todo vuelve a la carpeta anterior
+                moved.forEach { (u, f) -> store.move(u, if (f.endsWith("/$EXPORT_DIR")) "${exp.id}/$EXPORT_DIR" else exp.id) }
+                return null
+            }
+        }
+        val newDir = File(metaRoot, newId)
+        if (!exp.metaDir.renameTo(newDir)) {
+            moved.forEach { (u, f) -> store.move(u, if (f.endsWith("/$EXPORT_DIR")) "${exp.id}/$EXPORT_DIR" else exp.id) }
+            return null
+        }
+        return readExpediente(newDir)
     }
 
     private val pendingForget = HashMap<String, List<Uri>>()

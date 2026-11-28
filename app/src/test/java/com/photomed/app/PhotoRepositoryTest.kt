@@ -45,13 +45,14 @@ class PhotoRepositoryTest {
     fun photosGoToPatientAlbumWithMetadata() {
         val r = repo()
         val exp = r.createExpediente("Ana Pérez", "001", "Toxina", consent = true)
-        assertEquals("001_Ana_Perez", exp.id)
+        // el álbum de la galería no lleva el nombre del paciente: el número de expediente
+        assertEquals("001", exp.id)
         val p1 = r.savePhoto(exp, Zone.LIPS, jpeg(), takenAt = 1_000_000L)
         val p2 = r.savePhoto(exp, Zone.LIPS, jpeg(), takenAt = 2_000_000L)
         r.savePhoto(exp, Zone.FACE_FRONTAL, jpeg(), takenAt = 1_500_000L)
 
         // Álbum por paciente, sin subcarpetas
-        val files = File(gallery, "001_Ana_Perez").listFiles()!!.map { it.name }.sorted()
+        val files = File(gallery, "001").listFiles()!!.map { it.name }.sorted()
         assertEquals(3, files.size)
         assertTrue(files.all { it.endsWith(".jpg") })
 
@@ -98,5 +99,25 @@ class PhotoRepositoryTest {
         r.deleteExpediente(exp)
         assertEquals(0, r.listExpedientes().size)
         assertEquals(0, File(gallery, "001_Ana").listFiles()!!.size)
+    }
+
+    @Test
+    fun albumsWithoutPatientNames() {
+        val r = repo()
+        // sin número de expediente: secuencial; con el mismo número: sufijo
+        assertEquals("P0001", r.createExpediente("Ana", "", "", consent = true).id)
+        assertEquals("P0002", r.createExpediente("Luis", "", "", consent = true).id)
+        assertEquals("15", r.createExpediente("Eva", "15", "", consent = true).id)
+        assertEquals("15_2", r.createExpediente("Eva B", "15", "", consent = true).id)
+        assertTrue(r.listExpedientes().none { r.albumHasName(it) })
+        // un expediente antiguo con el nombre en el álbum se detecta; con almacenamiento que no puede mover
+        // conservando la URI (Android 8–9), se deja como estaba
+        val legacy = File(tmp.root, "private/9_Rosa_Diaz").apply { mkdirs() }
+        File(legacy, "expediente.json").writeText("""{"patientName":"Rosa Díaz","recordNumber":"9","notes":"","consent":true,"createdAt":1}""")
+        val old = r.getExpediente("9_Rosa_Diaz")!!
+        assertTrue(r.albumHasName(old))
+        r.savePhoto(old, Zone.NECK, jpeg())
+        assertEquals(null, r.pseudonymize(old))
+        assertTrue(legacy.exists())
     }
 }
