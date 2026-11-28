@@ -188,6 +188,7 @@
     <string name="t_1d7495e97c6e" formatted="false">View: image, diagram, annotations and overlay</string>
     <string name="t_1d7ea196ebd2" formatted="false">Crop area</string>
     <string name="t_1d928203f8be" formatted="false">Match</string>
+    <string name="t_1dc69ad5adbc" formatted="false">Horizontal iris diameter (white to white), measured in clinic. Without calibration the adult average, 11.7 mm, is used; each 0.5 mm of difference changes measurements by 4%.</string>
     <string name="t_1dff477ee9e9" formatted="false">Reference thumbnail for %1$s</string>
     <string name="t_1e0ff7ae5eab" formatted="false">Standard framing · capturing</string>
     <string name="t_1e4a2b79f969" formatted="false">Middle / lower third (ideal 1)</string>
@@ -335,6 +336,8 @@
     <string name="t_36d230ccded6" formatted="false">Conservative</string>
     <string name="t_36e37887e080" formatted="false">All</string>
     <string name="t_370cadbbc2e5" formatted="false">A point matches if it is within %1$d %% of the width from its position in the reference photo. Default %2$d %%.</string>
+    <string name="t_37148f2bae9b" formatted="false">Measurements not comparable: the head is turned %1$.0f° differently (foreshortening changes lengths and areas)</string>
+    <string name="t_3759b9cef128" formatted="false">patient\'s iris (%1$s mm)</string>
     <string name="t_377cafea39a1" formatted="false">Grid with dates</string>
     <string name="t_37b6b243a5d6" formatted="false">Language</string>
     <string name="t_381d8e7bd7a5" formatted="false">leptoprosopic (long)</string>
@@ -344,6 +347,7 @@
     <string name="t_3869222c591a" formatted="false">≈ %1$s cm: step back ≥ 1 m and use zoom</string>
     <string name="t_3897f53716ec" formatted="false">Author</string>
     <string name="t_394b982af15b" formatted="false">Beard or moustache on %1$d %% of the lower face: folds in that area are traced and measured only on visible skin (lines marked with ✱ are partial).</string>
+    <string name="t_3955ae52535b" formatted="false">Measurements not comparable in mm: different scale between photos (%1$s)</string>
     <string name="t_3968e915637e" formatted="false">"Color difference ΔE2000: %1$.1f → %2$.1f  (≤ 2: barely perceptible)"</string>
     <string name="t_3a1d4de09167" formatted="false">Indicative skin findings (spots, spider veins, varicose veins, cellulite), comparing each area with the neighbouring skin; they are not a diagnosis. Fibrosis cannot be detected in a photo (it needs palpation or ultrasound).</string>
     <string name="t_3a34ea0d24cd" formatted="false">Strokes confirmed: saved in the photo</string>
@@ -475,6 +479,7 @@
     <string name="t_5001101ae06a" formatted="false">Reference from %1$s: %2$d points, %3$d contours and folds</string>
     <string name="t_5002b07aad4c" formatted="false">Open patient record</string>
     <string name="t_5017da185ac2" formatted="false">keep only the patient in the frame (the largest face is used)</string>
+    <string name="t_503368ce9def" formatted="false">Iris (mm)</string>
     <string name="t_50482af326c7" formatted="false">Patient standing, feet parallel and apart; camera directly above the dorsum.</string>
     <string name="t_504ba47b717f" formatted="false">right</string>
     <string name="t_505cf0a43ae3" formatted="false">left</string>
@@ -701,6 +706,7 @@
     <string name="t_782d9db5352e" formatted="false">Select all</string>
     <string name="t_784623e1f673" formatted="false">Color, typography, shape, elevation and motion tokens from Juanfrank/MD (@material/web v0_192).</string>
     <string name="t_788b3c975f16" formatted="false">Auto</string>
+    <string name="t_78a0cc275e82" formatted="false">Between 10.2 and 13.5 mm</string>
     <string name="t_78cc94402413" formatted="false">Visible scalp, %</string>
     <string name="t_79251ac92752" formatted="false">Saved in %1$s</string>
     <string name="t_792e9d1e2d15" formatted="false">Rotate, mirror and crop</string>
@@ -773,6 +779,7 @@
     <string name="t_83f3ad0a4102" formatted="false">Opacity %1$d %%</string>
     <string name="t_842afc34500b" formatted="false">No glasses</string>
     <string name="t_842eda68cab4" formatted="false">Outer contour</string>
+    <string name="t_84378b0c5b0d" formatted="false">Use the average</string>
     <string name="t_8494ff547ed6" formatted="false">Author (optional)</string>
     <string name="t_84aebef27172" formatted="false">Side by side</string>
     <string name="t_84eb18f7c1e1" formatted="false">cheeks ≤ %1$d %%</string>
@@ -919,6 +926,7 @@
     <string name="t_9c3b3561cdbe" formatted="false">left ear</string>
     <string name="t_9c3b7adc51d0" formatted="false">Photo from %1$s</string>
     <string name="t_9c5b6b10ba42" formatted="false">Chin: raise %1$s° (Frankfort)</string>
+    <string name="t_9c5d1c9858fa" formatted="false">Scale: average adult iris (11.7 mm)</string>
     <string name="t_9c7706beaba2" formatted="false">different landmark engine</string>
     <string name="t_9cf00ab7e291" formatted="false">Expert mode</string>
     <string name="t_9d216d7dbc1b" formatted="false">It will be deleted from the phone\'s gallery and from the patient record.</string>
@@ -1131,6 +1139,7 @@
     <string name="t_c105f7a0e771" formatted="false">Contours: %1$s</string>
     <string name="t_c114994c49e6" formatted="false">cheeks</string>
     <string name="t_c132a1589c3a" formatted="false">Asks for the device fingerprint, face or PIN when opening it and when returning after 30 s.</string>
+    <string name="t_c13478e37bf1" formatted="false">Scale updated: measurements in mm use this patient\'s iris.</string>
     <string name="t_c14045d4103a" formatted="false">Session finished · %1$s</string>
     <string name="t_c1505510411d" formatted="false">Welcome to PhotoMed</string>
     <string name="t_c1546eff2391" formatted="false">Expression: narrow the eyes as in the reference</string>
@@ -1240,6 +1249,7 @@
     <string name="t_d07b2f59af76" formatted="false">Previous photo overlaid</string>
     <string name="t_d09ac0aa6343" formatted="false">Without the clinical purpose, the record will show no valid consent.</string>
     <string name="t_d11aacc843c5" formatted="false">nasalis (bunny lines)</string>
+    <string name="t_d11b23542b85" formatted="false">Calibrate</string>
     <string name="t_d15a45406be6" formatted="false">Turn sideways to the camera</string>
     <string name="t_d15dda78e48b" formatted="false">Armpit distance / shoulder width, %</string>
     <string name="t_d18106e60221" formatted="false">%1$s (copy)</string>
@@ -1329,6 +1339,7 @@
     <string name="t_dfe5a9d95670" formatted="false">Original orientation</string>
     <string name="t_dff34bc9a3b0" formatted="false">Integrity</string>
     <string name="t_dffbf368189d" formatted="false">Bluish tone −Δb* vs neighbouring skin</string>
+    <string name="t_e09469977d0e" formatted="false">Patient scale</string>
     <string name="t_e0b52191b7f9" formatted="false">Width (corners), mm</string>
     <string name="t_e0c143aeb928" formatted="false">Visible scalp</string>
     <string name="t_e0d877a84b4d" formatted="false">vermilion, mouth corners and nasal base</string>
@@ -1508,6 +1519,7 @@
     <string name="t_fd34c795be45" formatted="false">Level hips</string>
     <string name="t_fd5316cbb849" formatted="false">shoulders</string>
     <string name="t_fda144e2796e" formatted="false">Visible scalp beside it, %</string>
+    <string name="t_fdc42854fa3c" formatted="false">Scale: patient\'s iris, %1$s mm</string>
     <string name="t_fdf1055e24e6" formatted="false">vertex</string>
     <string name="t_fe18f806b021" formatted="false">You are responsible for obtaining informed consent and for complying with health data regulations.</string>
     <string name="t_feaff3568f5e" formatted="false">No make-up, creams or jewellery</string>

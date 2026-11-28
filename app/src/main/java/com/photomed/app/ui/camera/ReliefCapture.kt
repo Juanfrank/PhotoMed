@@ -150,7 +150,7 @@ object ReliefCapture {
         runCatching {
             val photo = ImageOps.loadFull(context, photoUri, 1440, ImageEdit.NONE)
             val mesh = MediaPipeFace.sharedOrNull(context)?.mesh(photo) ?: return@runCatching
-            val iris = LineMeasure.scale(mesh)?.takeIf { it.second == "iris" }?.first ?: return@runCatching
+            val iris = LineMeasure.scale(mesh)?.takeIf { it.second.startsWith("iris") }?.first ?: return@runCatching
             // ancho de la foto = lado corto del sensor (3/4 del largo) a la distancia medida
             val shortSide = minOf(photo.width, photo.height) / maxOf(photo.width, photo.height).toFloat()
             val widthMm = depthMm * (if (photo.width <= photo.height) shortSide else 1f) / focalNorm / zoom

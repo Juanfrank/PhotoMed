@@ -117,6 +117,7 @@ fun ExpedienteScreen(
     var reload by remember { mutableIntStateOf(0) }
     var editing by remember { mutableStateOf(false) }
     var consentOpen by remember { mutableStateOf(false) }
+    var scaleOpen by remember { mutableStateOf(false) }
     var confirmDelete by remember { mutableStateOf(false) }
     // importación de fotos: selector del sistema → ángulo de cada foto → guardado en el expediente
     val context = androidx.compose.ui.platform.LocalContext.current
@@ -163,7 +164,7 @@ fun ExpedienteScreen(
     ExpedienteContent(
         exp = exp, photos = photos, snackbar = snackbar,
         onBack = onBack, onZone = onZone, onCompare = onCompare,
-        onEdit = { editing = true }, onDelete = { confirmDelete = true }, onConsent = { consentOpen = true },
+        onEdit = { editing = true }, onDelete = { confirmDelete = true }, onConsent = { consentOpen = true }, onScale = { scaleOpen = true },
         onSequence = onSequence,
         onProtocol = onProtocol, onEditProtocol = onEditProtocol, photoVersion = reload, onPhotosImported = { reload++ }, repo = repo,
         onImportProtocol = { protocolPicker.launch(arrayOf("application/json", "application/zip", "application/octet-stream", "*/*")) },
@@ -223,6 +224,16 @@ fun ExpedienteScreen(
             }
         )
     }
+    if (scaleOpen && current != null) {
+        ScaleDialog(current.hvidMm, onDismiss = { scaleOpen = false }) { mm ->
+            scaleOpen = false
+            scope.launch {
+                withContext(Dispatchers.IO) { repo.setHvid(current, mm) }
+                reload++
+                snackbar.showSnackbar(tr("Escala actualizada: las medidas en mm usan el iris de este paciente."))
+            }
+        }
+    }
     if (consentOpen && current != null) {
         val record = remember(current, reload) { repo.consentOf(current) }
         ConsentDialog(current, record, onDismiss = { consentOpen = false }) { r, png ->
@@ -277,6 +288,8 @@ fun ExpedienteContent(
     protocolsVersion: Int = 0,
     /** Abrir el registro de consentimiento (finalidades, firma, revocación). */
     onConsent: () -> Unit = {},
+    /** Calibrar la escala del paciente (diámetro del iris). */
+    onScale: () -> Unit = {},
 ) {
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
     var menu by remember { mutableStateOf(false) }
@@ -367,7 +380,7 @@ fun ExpedienteContent(
             verticalArrangement = Arrangement.spacedBy(Md3Spacing.s3),
         ) {
             if (exp != null) {
-                item(span = { GridItemSpan(maxLineSpan) }) { SummaryCard(exp, photos.size, photos.minOfOrNull { it.takenAt }?.takeIf { it > 0L }, onConsent) }
+                item(span = { GridItemSpan(maxLineSpan) }) { SummaryCard(exp, photos.size, photos.minOfOrNull { it.takenAt }?.takeIf { it > 0L }, onConsent, onScale) }
             }
             // iniciar una sesión: protocolos (los predefinidos incluidos), plegados si el expediente ya tiene fotos
             item(span = { GridItemSpan(maxLineSpan) }, key = "sesion") {
@@ -453,7 +466,7 @@ private fun TemplateNameDialog(onDismiss: () -> Unit, onSave: (String) -> Unit) 
 }
 
 @Composable
-private fun SummaryCard(exp: Expediente, count: Int, firstPhoto: Long?, onConsent: () -> Unit = {}) {
+private fun SummaryCard(exp: Expediente, count: Int, firstPhoto: Long?, onConsent: () -> Unit = {}, onScale: () -> Unit = {}) {
     // una línea (número, fotos, consentimiento); al tocarla, las notas y el álbum
     var open by remember { mutableStateOf(false) }
     androidx.compose.material3.OutlinedCard(Modifier.fillMaxWidth().clickable(onClickLabel = if (open) tr("Ocultar detalles") else tr("Ver detalles")) { open = !open }) {
@@ -484,6 +497,12 @@ private fun SummaryCard(exp: Expediente, count: Int, firstPhoto: Long?, onConsen
                     androidx.compose.material3.TextButton(onClick = onConsent) {
                         Text(if (exp.consent) tr("Ver consentimiento") else tr("Registrar consentimiento"))
                     }
+                }
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(exp.hvidMm?.let { tr("Escala: iris del paciente, %1\$s mm", String.format(java.util.Locale.getDefault(), "%.1f", it)) }
+                        ?: tr("Escala: iris medio de un adulto (11,7 mm)"), style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f))
+                    androidx.compose.material3.TextButton(onClick = onScale) { Text(tr("Calibrar")) }
                 }
                 Text(tr("Álbum en la galería: %1\$s", "Pictures/PhotoMed/${exp.id}"), style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -548,4 +567,36 @@ private fun ZoneCard(zone: Zone, photos: List<Photo>, order: Int? = null, select
             }
         }
     }
+}
+
+/**
+ * Calibración de la escala del paciente (recomendación 29): su diámetro horizontal del iris (de blanco a blanco), medido
+ * en consulta; las medidas en mm de sus fotos lo usan en lugar de la media adulta.
+ */
+@Composable
+private fun ScaleDialog(current: Float?, onDismiss: () -> Unit, onSave: (Float?) -> Unit) {
+    var text by remember { mutableStateOf(current?.let { String.format(java.util.Locale.getDefault(), "%.1f", it) } ?: "") }
+    val value = text.replace(',', '.').toFloatOrNull()
+    val ok = value != null && value in com.photomed.app.align.LineMeasure.HVID_RANGE
+    androidx.compose.material3.AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(tr("Escala del paciente")) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(tr("Diámetro horizontal del iris (de blanco a blanco), medido en consulta. Sin calibrar se usa la media adulta, 11,7 mm; cada 0,5 mm de diferencia cambia las medidas un 4 %."),
+                    style = MaterialTheme.typography.bodySmall)
+                androidx.compose.material3.OutlinedTextField(text, { text = it.take(5) }, singleLine = true,
+                    label = { Text(tr("Iris (mm)")) }, isError = text.isNotEmpty() && !ok,
+                    supportingText = { if (text.isNotEmpty() && !ok) Text(tr("Entre 10,2 y 13,5 mm")) },
+                    keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(keyboardType = androidx.compose.ui.text.input.KeyboardType.Decimal))
+            }
+        },
+        confirmButton = { androidx.compose.material3.TextButton(onClick = { onSave(value) }, enabled = ok) { Text(tr("Guardar")) } },
+        dismissButton = {
+            Row {
+                if (current != null) androidx.compose.material3.TextButton(onClick = { onSave(null) }) { Text(tr("Usar la media")) }
+                androidx.compose.material3.TextButton(onClick = onDismiss) { Text(tr("Cancelar")) }
+            }
+        },
+    )
 }

@@ -159,6 +159,7 @@ private enum class Mode(private val labelEs: String, private val shortEs: String
 @Composable
 fun CompareScreen(expId: String, initialZone: Zone?, onBack: () -> Unit, initialSelection: List<String> = emptyList()) {
     val repo = LocalRepository.current
+    com.photomed.app.ui.PatientScaleScope(expId)
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val snackbar = remember { SnackbarHostState() }
@@ -192,6 +193,8 @@ fun CompareScreen(expId: String, initialZone: Zone?, onBack: () -> Unit, initial
     val shownColors: Map<String, ColorAdjust> = if (useColor) colorAdjusts else emptyMap()
     var contourOutlines by remember { mutableStateOf<Map<String, List<Pt>>>(emptyMap()) }
     var conditionsWarning by remember { mutableStateOf<String?>(null) }
+    // medidas no comparables entre fotos (recomendación 29): giro de la cabeza o escala distintos
+    var yawIssue by remember { mutableStateOf<String?>(null) }
     var hairlineInfo by remember { mutableStateOf<String?>(null) }
     var nearCaptured by remember { mutableStateOf(false) }
     var exportSheet by remember { mutableStateOf(false) }
@@ -341,6 +344,8 @@ fun CompareScreen(expId: String, initialZone: Zone?, onBack: () -> Unit, initial
         conditionsWarning = infos.drop(1).mapIndexedNotNull { i, c ->
             captureConditionsWarning(infos[0], c)?.let { w -> if (s.size > 2) tr("Foto %1\$d: %2\$s", i + 2, w) else w }
         }.joinToString("\n").ifEmpty { null }
+        yawIssue = infos.drop(1).mapIndexedNotNull { i, c -> yawNotComparable(infos[0], c)?.let { w -> if (s.size > 2) tr("Foto %1\$d: %2\$s", i + 2, w) else w } }
+            .joinToString("\n").ifEmpty { null }
     }
 
     // la igualación de color es relativa a la referencia de la selección: se quita con ella (antes podía aplicarse
@@ -850,7 +855,8 @@ fun CompareScreen(expId: String, initialZone: Zone?, onBack: () -> Unit, initial
                         alignments[p.key]?.gazeHint?.let { h -> if (n > 2) tr("Foto %1\$d: %2\$s", i + 2, h) else h }
                     } else emptyList()
                     val zoneWarn = if (s.map { it.zone }.distinct().size > 1) tr("Atención: zonas distintas (%1\$s)", s.map { it.zone.label }.distinct().joinToString(" / ")) else null
-                    val warnings = listOfNotNull(conditionsWarning, zoneWarn) + gazeIssues
+                    val notComparable = listOfNotNull(yawIssue, scaleNotComparable(s.map { annotsNow[it.key].orEmpty() }))
+                    val warnings = listOfNotNull(conditionsWarning, zoneWarn) + notComparable + gazeIssues
                     if (res != null || hairlineInfo != null || warnings.isNotEmpty()) AlignmentInfoButton(warnings.isNotEmpty()) {
                         res?.let { AlignmentDetails(it, if (n > 2) tr("Foto %1\$d: ", s.indexOf(target) + 1) else "") }
                         hairlineInfo?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
@@ -858,6 +864,7 @@ fun CompareScreen(expId: String, initialZone: Zone?, onBack: () -> Unit, initial
                             Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.tertiary)
                         }
                         zoneWarn?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error) }
+                        notComparable.forEach { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error) }
                     }
                 }
             }
@@ -1143,7 +1150,8 @@ fun CompareScreen(expId: String, initialZone: Zone?, onBack: () -> Unit, initial
                     document = ch.kind.takeIf { it.document },
                     patientLine = e?.takeIf { !anonymize }?.let { x -> listOfNotNull(x.patientName, x.recordNumber.takeIf { it.isNotBlank() }?.let { tr("Exp. %1\$s", it) }).joinToString(" · ") },
                     trace = listOfNotNull(if (shown.isNotEmpty()) tr("fotos alineadas a la referencia") else tr("fotos sin alinear"),
-                        if (shownColors.isNotEmpty()) tr("color igualado") else null, if (effectiveCrop() != null) tr("recorte común") else null))
+                        if (shownColors.isNotEmpty()) tr("color igualado") else null, if (effectiveCrop() != null) tr("recorte común") else null) +
+                        listOfNotNull(yawIssue, scaleNotComparable(seq.map { exportAnnots[it.key].orEmpty() })))
                 if (r.eyesMissed > 0) scope.launch { snackbar.showSnackbar(tr("En %1\$d fotos no se encontró la cara: van sin banda en los ojos.", r.eyesMissed)) }
                 when {
                     r.files.isEmpty() -> tr("No se pudo exportar ninguna imagen")
@@ -1360,6 +1368,23 @@ fun hairlineSummary(infos: List<Map<String, String>>): String? {
 }
 
 /** Diferencias relevantes entre las condiciones de captura de dos fotos (o null si son comparables). */
+/** Giro de la cabeza a partir del cual las longitudes y áreas no son comparables (el escorzo las acorta). */
+const val YAW_NOT_COMPARABLE_DEG = 10f
+
+/** «No comparable» por guiñada: diferencia de giro de la cabeza mayor que [YAW_NOT_COMPARABLE_DEG]. */
+fun yawNotComparable(b: Map<String, String>, a: Map<String, String>): String? {
+    val yb = b["HeadYaw"]?.toFloatOrNull() ?: return null; val ya = a["HeadYaw"]?.toFloatOrNull() ?: return null
+    val d = kotlin.math.abs(yb - ya)
+    return if (d > YAW_NOT_COMPARABLE_DEG) tr("Medidas no comparables: la cabeza está girada %1\$.0f° distinto (el escorzo cambia longitudes y áreas)", d) else null
+}
+
+/** «No comparable» por escala: las fotos miden en mm con referencias distintas (iris, interpupilar, sensor…). */
+fun scaleNotComparable(lines: List<List<com.photomed.app.align.AnnotLine>>): String? {
+    val per = lines.map { l -> l.firstNotNullOfOrNull { it.metrics?.scale?.takeIf { s -> s != "foto" } } }
+    val distinct = per.filterNotNull().distinct()
+    return if (distinct.size > 1) tr("Medidas no comparables en mm: escala distinta entre fotos (%1\$s)", distinct.joinToString(" / ") { scaleLabel(it) }) else null
+}
+
 fun captureConditionsWarning(b: Map<String, String>, a: Map<String, String>): String? {
     val issues = mutableListOf<String>()
     val yb = b["HeadYaw"]?.toFloatOrNull(); val ya = a["HeadYaw"]?.toFloatOrNull()

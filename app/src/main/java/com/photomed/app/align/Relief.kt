@@ -83,7 +83,7 @@ object Relief {
         val mask = BooleanArray(n * n) { k -> inside(Pt(k % n + 0.5f, k / n + 0.5f), oval) }
         // escala y distancia
         val irisPx = maxOf(hypot(mesh[469].x - mesh[471].x, mesh[469].y - mesh[471].y), hypot(mesh[474].x - mesh[476].x, mesh[474].y - mesh[476].y)) * fw
-        val mmPerPxIris = LineMeasure.HVID_MM / irisPx.coerceAtLeast(1f)
+        val mmPerPxIris = LineMeasure.hvidMm / irisPx.coerceAtLeast(1f)
         val (dist, src) = when {
             sensorDistMm != null && sensorDistMm in 100f..1500f -> sensorDistMm to trn("sensor de profundidad")
             focalPx != null -> focalPx * mmPerPxIris to "iris"
@@ -132,7 +132,7 @@ object Relief {
         val bmp = Bitmap.createBitmap(px, outW, outH, Bitmap.Config.ARGB_8888)
         // mm por unidad de ancho de la foto medidos / según el iris de la foto
         val measured = r.mmPerPx * r.frameW / t.scale
-        val iris = LineMeasure.scale(photoMesh)?.takeIf { it.second == "iris" }?.first
+        val iris = LineMeasure.scale(photoMesh)?.takeIf { it.second.startsWith("iris") }?.first
         return bmp to iris?.let { measured / it }
     }
 

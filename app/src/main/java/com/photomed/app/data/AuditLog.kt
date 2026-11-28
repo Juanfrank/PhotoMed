@@ -24,6 +24,7 @@ object AuditLog {
     const val RECORD_EDITED = "expediente_editado"
     const val EXPORTED = "exportacion"
     const val PSEUDONYMIZED = "album_renombrado"
+    const val SCALE = "escala_calibrada"
 
     data class Entry(val at: Long, val action: String, val target: String, val details: Map<String, String>, val prev: String, val hash: String)
 

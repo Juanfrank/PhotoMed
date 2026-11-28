@@ -14,6 +14,8 @@ data class Expediente(
     val metaDir: File,
     val photoCount: Int = 0,
     val lastPhotoAt: Long? = null,
+    /** Diámetro horizontal del iris del paciente (mm), si se calibró; si no, la media adulta (11,7 mm). */
+    val hvidMm: Float? = null,
 )
 
 data class Photo(

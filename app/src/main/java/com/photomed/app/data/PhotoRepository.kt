@@ -89,6 +89,23 @@ class PhotoRepository(
         runCatching { AuditLog.append(dir, action, target, details) }
     }
 
+    /** Diámetro del iris calibrado del expediente [id] (lee solo su expediente.json), o null. */
+    fun hvidOf(id: String): Float? = runCatching {
+        JSONObject(File(File(metaRoot, id), META).readText()).optDouble("hvidMm", Double.NaN).toFloat().takeIf { !it.isNaN() }
+    }.getOrNull()
+
+    /**
+     * Calibra la escala del paciente con su diámetro del iris en mm (medido en consulta o con regla); null vuelve a
+     * la media adulta. Queda en el registro de auditoría.
+     */
+    fun setHvid(exp: Expediente, mm: Float?) {
+        val f = File(exp.metaDir, META)
+        val json = runCatching { JSONObject(f.readText()) }.getOrNull() ?: return
+        if (mm == null) json.remove("hvidMm") else json.put("hvidMm", mm.toDouble())
+        com.photomed.app.align.AtomicFile.write(f, json.toString(2))
+        audit(exp.metaDir, AuditLog.SCALE, exp.id, mapOf("iris_mm" to (mm?.toString() ?: "media")))
+    }
+
     /** Consentimiento registrado del expediente (null si solo se marcó el sí / no de versiones anteriores). */
     fun consentOf(exp: Expediente): ConsentRecord? = Consent.read(exp.metaDir)
 
@@ -179,7 +196,8 @@ class PhotoRepository(
     }
 
     private fun writeMeta(dir: File, name: String, record: String, notes: String, consent: Boolean, createdAt: Long) {
-        val json = JSONObject()
+        // se conservan las demás claves (p. ej. la escala del paciente)
+        val json = (runCatching { JSONObject(File(dir, META).readText()) }.getOrNull() ?: JSONObject())
             .put("patientName", name)
             .put("recordNumber", record)
             .put("notes", notes)
@@ -205,6 +223,7 @@ class PhotoRepository(
                 metaDir = dir,
                 photoCount = photos.size,
                 lastPhotoAt = photos.maxOfOrNull { it.takenAt },
+                hvidMm = json.optDouble("hvidMm", Double.NaN).toFloat().takeIf { !it.isNaN() },
             )
         } catch (e: Exception) {
             // expediente.json ilegible (corte a medias en versiones anteriores): se reconstruye con los datos

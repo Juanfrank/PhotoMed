@@ -250,6 +250,7 @@ private fun CameraContent(expId: String, zone: Zone, onBack: () -> Unit, sequenc
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
     val repo = LocalRepository.current
+    com.photomed.app.ui.PatientScaleScope(expId)
     val scope = rememberCoroutineScope()
 
     var exp by remember { mutableStateOf<Expediente?>(null) }

@@ -547,5 +547,17 @@
   "Volumen y ojeras": "Volume and dark circles",
   "Cabello": "Hair",
   "Cuerpo": "Body",
-  "Hallazgos de la piel": "Skin findings"
+  "Hallazgos de la piel": "Skin findings",
+  "Medidas no comparables: la cabeza está girada %1$.0f° distinto (el escorzo cambia longitudes y áreas)": "Measurements not comparable: the head is turned %1$.0f° differently (foreshortening changes lengths and areas)",
+  "Medidas no comparables en mm: escala distinta entre fotos (%1$s)": "Measurements not comparable in mm: different scale between photos (%1$s)",
+  "iris del paciente (%1$s mm)": "patient's iris (%1$s mm)",
+  "Escala actualizada: las medidas en mm usan el iris de este paciente.": "Scale updated: measurements in mm use this patient's iris.",
+  "Escala: iris del paciente, %1$s mm": "Scale: patient's iris, %1$s mm",
+  "Escala: iris medio de un adulto (11,7 mm)": "Scale: average adult iris (11.7 mm)",
+  "Calibrar": "Calibrate",
+  "Escala del paciente": "Patient scale",
+  "Diámetro horizontal del iris (de blanco a blanco), medido en consulta. Sin calibrar se usa la media adulta, 11,7 mm; cada 0,5 mm de diferencia cambia las medidas un 4 %.": "Horizontal iris diameter (white to white), measured in clinic. Without calibration the adult average, 11.7 mm, is used; each 0.5 mm of difference changes measurements by 4%.",
+  "Iris (mm)": "Iris (mm)",
+  "Entre 10,2 y 13,5 mm": "Between 10.2 and 13.5 mm",
+  "Usar la media": "Use the average"
 }

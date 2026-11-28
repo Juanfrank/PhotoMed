@@ -188,6 +188,7 @@
     <string name="t_1d7495e97c6e" formatted="false">Vista: imagen, diagrama, anotaciones y overlay</string>
     <string name="t_1d7ea196ebd2" formatted="false">Área de recorte</string>
     <string name="t_1d928203f8be" formatted="false">Igualar</string>
+    <string name="t_1dc69ad5adbc" formatted="false">Diámetro horizontal del iris (de blanco a blanco), medido en consulta. Sin calibrar se usa la media adulta, 11,7 mm; cada 0,5 mm de diferencia cambia las medidas un 4 %.</string>
     <string name="t_1dff477ee9e9" formatted="false">Miniatura de la referencia de %1$s</string>
     <string name="t_1e0ff7ae5eab" formatted="false">Encuadre estándar · capturando</string>
     <string name="t_1e4a2b79f969" formatted="false">Tercio medio / inferior (ideal 1)</string>
@@ -335,6 +336,8 @@
     <string name="t_36d230ccded6" formatted="false">Conservadora</string>
     <string name="t_36e37887e080" formatted="false">Todas</string>
     <string name="t_370cadbbc2e5" formatted="false">Un punto coincide si está a menos del %1$d %% del ancho de su posición en la foto de referencia. Por defecto %2$d %%.</string>
+    <string name="t_37148f2bae9b" formatted="false">Medidas no comparables: la cabeza está girada %1$.0f° distinto (el escorzo cambia longitudes y áreas)</string>
+    <string name="t_3759b9cef128" formatted="false">iris del paciente (%1$s mm)</string>
     <string name="t_377cafea39a1" formatted="false">Cuadrícula con fechas</string>
     <string name="t_37b6b243a5d6" formatted="false">Idioma</string>
     <string name="t_381d8e7bd7a5" formatted="false">leptoprosopo (largo)</string>
@@ -344,6 +347,7 @@
     <string name="t_3869222c591a" formatted="false">≈ %1$s cm: aléjese ≥ 1 m y use zoom</string>
     <string name="t_3897f53716ec" formatted="false">Autor</string>
     <string name="t_394b982af15b" formatted="false">Barba o bigote en %1$d %% de la parte inferior de la cara: los surcos de esa zona se trazan y miden solo sobre la piel visible (las líneas marcadas con ✱ son parciales).</string>
+    <string name="t_3955ae52535b" formatted="false">Medidas no comparables en mm: escala distinta entre fotos (%1$s)</string>
     <string name="t_3968e915637e" formatted="false">"Diferencia de color ΔE2000: %1$.1f → %2$.1f  (≤ 2: apenas perceptible)"</string>
     <string name="t_3a1d4de09167" formatted="false">Hallazgos de la piel orientativos (manchas, arañitas, várices, celulitis), comparando cada zona con la piel vecina; no son un diagnóstico. La fibrosis no se puede detectar en una foto (necesita palpación o ecografía).</string>
     <string name="t_3a34ea0d24cd" formatted="false">Trazos confirmados: guardados en la foto</string>
@@ -475,6 +479,7 @@
     <string name="t_5001101ae06a" formatted="false">Referencia del %1$s: %2$d puntos, %3$d contornos y surcos</string>
     <string name="t_5002b07aad4c" formatted="false">Abrir expediente</string>
     <string name="t_5017da185ac2" formatted="false">deje solo al paciente en el encuadre (se usa la cara más grande)</string>
+    <string name="t_503368ce9def" formatted="false">Iris (mm)</string>
     <string name="t_50482af326c7" formatted="false">Paciente de pie, pies paralelos separados; cámara cenital sobre el dorso.</string>
     <string name="t_504ba47b717f" formatted="false">derecha</string>
     <string name="t_505cf0a43ae3" formatted="false">izquierda</string>
@@ -701,6 +706,7 @@
     <string name="t_782d9db5352e" formatted="false">Seleccionar todas</string>
     <string name="t_784623e1f673" formatted="false">Tokens de color, tipografía, forma, elevación y movimiento de Juanfrank/MD (@material/web v0_192).</string>
     <string name="t_788b3c975f16" formatted="false">Auto</string>
+    <string name="t_78a0cc275e82" formatted="false">Entre 10,2 y 13,5 mm</string>
     <string name="t_78cc94402413" formatted="false">Cuero cabelludo visible, %</string>
     <string name="t_79251ac92752" formatted="false">Guardado en %1$s</string>
     <string name="t_792e9d1e2d15" formatted="false">Girar, espejo y recorte</string>
@@ -773,6 +779,7 @@
     <string name="t_83f3ad0a4102" formatted="false">Opacidad %1$d %%</string>
     <string name="t_842afc34500b" formatted="false">Sin gafas</string>
     <string name="t_842eda68cab4" formatted="false">Contorno externo</string>
+    <string name="t_84378b0c5b0d" formatted="false">Usar la media</string>
     <string name="t_8494ff547ed6" formatted="false">Autor (opcional)</string>
     <string name="t_84aebef27172" formatted="false">Lado a lado</string>
     <string name="t_84eb18f7c1e1" formatted="false">mejillas ≤ %1$d %%</string>
@@ -919,6 +926,7 @@
     <string name="t_9c3b3561cdbe" formatted="false">oreja izquierda</string>
     <string name="t_9c3b7adc51d0" formatted="false">Fotografía del %1$s</string>
     <string name="t_9c5b6b10ba42" formatted="false">Barbilla: subir %1$s° (Frankfort)</string>
+    <string name="t_9c5d1c9858fa" formatted="false">Escala: iris medio de un adulto (11,7 mm)</string>
     <string name="t_9c7706beaba2" formatted="false">motor de puntos distinto</string>
     <string name="t_9cf00ab7e291" formatted="false">Modo experto</string>
     <string name="t_9d216d7dbc1b" formatted="false">Se eliminará de la galería del teléfono y del expediente.</string>
@@ -1131,6 +1139,7 @@
     <string name="t_c105f7a0e771" formatted="false">Contornos: %1$s</string>
     <string name="t_c114994c49e6" formatted="false">mejillas</string>
     <string name="t_c132a1589c3a" formatted="false">Pide la huella, el rostro o el PIN del dispositivo al abrirla y al volver tras 30 s.</string>
+    <string name="t_c13478e37bf1" formatted="false">Escala actualizada: las medidas en mm usan el iris de este paciente.</string>
     <string name="t_c14045d4103a" formatted="false">Sesión terminada · %1$s</string>
     <string name="t_c1505510411d" formatted="false">Bienvenido a PhotoMed</string>
     <string name="t_c1546eff2391" formatted="false">Expresión: entrecerrar los ojos como en la referencia</string>
@@ -1240,6 +1249,7 @@
     <string name="t_d07b2f59af76" formatted="false">Foto anterior superpuesta</string>
     <string name="t_d09ac0aa6343" formatted="false">Sin la finalidad clínica el expediente figurará sin consentimiento vigente.</string>
     <string name="t_d11aacc843c5" formatted="false">nasal (líneas nasales)</string>
+    <string name="t_d11b23542b85" formatted="false">Calibrar</string>
     <string name="t_d15a45406be6" formatted="false">Póngase de lado a la cámara</string>
     <string name="t_d15dda78e48b" formatted="false">Distancia entre axilas / ancho de hombros, %</string>
     <string name="t_d18106e60221" formatted="false">%1$s (copia)</string>
@@ -1329,6 +1339,7 @@
     <string name="t_dfe5a9d95670" formatted="false">Orientación original</string>
     <string name="t_dff34bc9a3b0" formatted="false">Integridad</string>
     <string name="t_dffbf368189d" formatted="false">Tono azulado −Δb* frente a la piel vecina</string>
+    <string name="t_e09469977d0e" formatted="false">Escala del paciente</string>
     <string name="t_e0b52191b7f9" formatted="false">Ancho (comisuras), mm</string>
     <string name="t_e0c143aeb928" formatted="false">Cuero cabelludo visible</string>
     <string name="t_e0d877a84b4d" formatted="false">bermellón, comisuras y base nasal</string>
@@ -1508,6 +1519,7 @@
     <string name="t_fd34c795be45" formatted="false">Caderas niveladas</string>
     <string name="t_fd5316cbb849" formatted="false">hombros</string>
     <string name="t_fda144e2796e" formatted="false">Cuero visible a los lados, %</string>
+    <string name="t_fdc42854fa3c" formatted="false">Escala: iris del paciente, %1$s mm</string>
     <string name="t_fdf1055e24e6" formatted="false">vértice</string>
     <string name="t_fe18f806b021" formatted="false">Usted es responsable de obtener el consentimiento informado y de cumplir la normativa de datos de salud.</string>
     <string name="t_feaff3568f5e" formatted="false">Sin maquillaje, cremas ni joyas</string>

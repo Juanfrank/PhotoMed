@@ -112,6 +112,7 @@ class ReviewActions(val onKeep: () -> Unit, val onRetry: () -> Unit, val autoKee
 fun PhotoViewerScreen(expId: String, zone: Zone, initialName: String, onBack: () -> Unit,
                       onCompare: ((List<String>) -> Unit)? = null, review: ReviewActions? = null) = ImmersiveTheme {
     val repo = LocalRepository.current
+    com.photomed.app.ui.PatientScaleScope(expId)
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val snackbar = remember { SnackbarHostState() }

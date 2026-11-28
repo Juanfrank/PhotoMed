@@ -64,6 +64,15 @@ class LabImage(val width: Int, val height: Int, val l: FloatArray, val a: FloatA
 object LineMeasure {
     /** Diámetro horizontal visible del iris (blanco a blanco) de un adulto, mm. */
     const val HVID_MM = 11.7f
+    /** Valores plausibles del diámetro del iris de un adulto (mm) para calibrar a un paciente. */
+    val HVID_RANGE = 10.2f..13.5f
+
+    /**
+     * Diámetro del iris del paciente en pantalla (calibrado en su expediente); null: la media adulta. Lo fija la
+     * pantalla del expediente abierto (visor, Comparar, cámara) antes de analizar sus fotos.
+     */
+    @Volatile var patientHvidMm: Float? = null
+    val hvidMm: Float get() = patientHvidMm ?: HVID_MM
     /** Distancia interpupilar media de un adulto, mm (respaldo si el iris no es fiable). */
     const val IPD_MM = 63f
 
@@ -79,7 +88,7 @@ object LineMeasure {
         val ipd = d(pR, pL).takeIf { it > 1e-4f } ?: return null
         if (mesh.size >= 478) {
             val iris = max(d(mesh[469], mesh[471]), d(mesh[474], mesh[476]))
-            if (iris / ipd in 0.14f..0.25f) return HVID_MM / iris to "iris"
+            if (iris / ipd in 0.14f..0.25f) return hvidMm / iris to if (patientHvidMm != null) "iris_paciente" else "iris"
         }
         return IPD_MM / ipd to "interpupilar"
     }
