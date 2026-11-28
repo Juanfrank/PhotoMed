@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- ARCHIVO GENERADO por tools/i18n/extract.py: no editar a mano. -->
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation,UnusedResources,Typos">
+    <string name="t_002321510619" formatted="false">%1$s a %2$s</string>
     <string name="t_003df45d60ec" formatted="false">Cabeza: girar más (%1$s° de 45°)</string>
     <string name="t_008d56f2bca1" formatted="false">Axilas</string>
     <string name="t_009f77491ae1" formatted="false">Terminar edición</string>
@@ -21,6 +22,7 @@
     <string name="t_03138cfb5765" formatted="false">Tercio inferior (ideal 33 %), %</string>
     <string name="t_0331735e67f0" formatted="false">Aún no hay expedientes</string>
     <string name="t_038af6ebd772" formatted="false">“antes” sin encuadre confirmado</string>
+    <string name="t_045d54cec137" formatted="false">Área, cm²</string>
     <string name="t_04718ba0af9f" formatted="false">¿Eliminar fotografía?</string>
     <string name="t_04ba8712add8" formatted="false">Se reproduce de ida y vuelta: al repetirse en bucle no se nota el salto.</string>
     <string name="t_04e82e5facef" formatted="false">Más líneas: surcos accesorios, más frente y bajo los ojos (más hallazgos, algunos falsos).</string>
@@ -137,6 +139,7 @@
     <string name="t_158457f1b14f" formatted="false">Paciente en decúbito prono, plantas hacia la cámara, talones arriba.</string>
     <string name="t_15866c0f8d7f" formatted="false">Centro de la zona, %</string>
     <string name="t_15a6d2360496" formatted="false">MediaPipe no se pudo iniciar (%1$s); se usa ML Kit</string>
+    <string name="t_15b0180f2f50" formatted="false">Informe PDF (clínico)</string>
     <string name="t_15cd998637d6" formatted="false">(Escala: distancia interpupilar de 63 mm; iris no fiable.)</string>
     <string name="t_1631c0359f81" formatted="false">Puntos anatómicos + contornos</string>
     <string name="t_16347a056990" formatted="false">falanges</string>
@@ -207,11 +210,13 @@
     <string name="t_21a686deba9a" formatted="false">Solo la selección: %1$s</string>
     <string name="t_21b89cc3390d" formatted="false">el tórax</string>
     <string name="t_21d72415f1cc" formatted="false">Cuadrado</string>
+    <string name="t_221a49c24599" formatted="false">ITA°</string>
     <string name="t_2287a8a894ae" formatted="false">euriprosopo (ancho)</string>
     <string name="t_2296ce22a0af" formatted="false">Docencia o publicación sin que se le pueda reconocer</string>
     <string name="t_229c45f5f211" formatted="false">AndroidX, Jetpack Compose, CameraX, ExifInterface (Apache 2.0), Coil (Apache 2.0), MediaPipe Tasks + modelos Face Landmarker, Selfie Multiclass e Iris Landmark (Apache 2.0), LiteRT (Apache 2.0), Google ML Kit (Términos de ML Kit)</string>
     <string name="t_22d70e41ace7" formatted="false">Editar protocolo</string>
     <string name="t_22f7fb923994" formatted="false">sin máscara de categorías</string>
+    <string name="t_23112d462ae2" formatted="false">Las fotos muestran cómo se ve la zona en cada visita; la valoración es de su médico.</string>
     <string name="t_232096b3c083" formatted="false">Borrar todo</string>
     <string name="t_2329c6542404" formatted="false">Overlay (fechas y rótulos)</string>
     <string name="t_23337146cf27" formatted="false">PhotoMed usa la cámara solo para tomar las fotografías clínicas del expediente. En esta versión de Android también necesita permiso para guardar en la galería.</string>
@@ -301,6 +306,7 @@
     <string name="t_31f32c027fd7" formatted="false">Estado</string>
     <string name="t_323466e141c0" formatted="false">Mirada: %1$s</string>
     <string name="t_324467fb374e" formatted="false">Labios relajados en contacto, comisuras sobre la línea horizontal.</string>
+    <string name="t_326f296f70dd" formatted="false">Informe PDF para el paciente</string>
     <string name="t_329b2bc0decb" formatted="false">Encuadrar de la línea de implantación a las cejas; tomar en reposo y en contracción.</string>
     <string name="t_32eb60561cba" formatted="false">Vista posterior: paciente sentado de espaldas; cámara detrás y algo por encima (≈ 35° hacia abajo); remolino de la coronilla en la marca, nuca y hombros abajo.</string>
     <string name="t_33480ab934e3" formatted="false">expresión %1$s / %2$s</string>
@@ -390,10 +396,12 @@
     <string name="t_414daa71537f" formatted="false">Detalles de la alineación</string>
     <string name="t_41a1167e32f3" formatted="false">Ancho de la cara, mm</string>
     <string name="t_41bb15079091" formatted="false">Ojo muy de cerca: sin la malla facial (no se ve la ceja), solo el contorno de los párpados y el iris con el modelo de ojo; sin medidas.</string>
+    <string name="t_41e01f546fda" formatted="false">fotos alineadas a la referencia</string>
     <string name="t_428b70d19f54" formatted="false">Ojo: medidas con la sección del ojo de la malla facial, párpados e iris afinados con el modelo de ojo (escala por el iris, 11,7 mm).</string>
     <string name="t_42a67e954344" formatted="false">¿Eliminar %1$d fotografías?</string>
     <string name="t_42c3b22a448e" formatted="false">Se borrarán los trazos confirmados de las fotos comparadas (también de sus metadatos) y se volverán a analizar.</string>
     <string name="t_42c7f6c305ac" formatted="false">Alto (entre los ojos → subnasal), mm</string>
+    <string name="t_42d22c9a6cdd" formatted="false">Generado: %1$s</string>
     <string name="t_42d286caf0ef" formatted="false">Ambas</string>
     <string name="t_42ecee036596" formatted="false">Referencia: %1$s · zoom %2$.1f×</string>
     <string name="t_4303bc361150" formatted="false">Compartir seleccionadas</string>
@@ -479,6 +487,8 @@
     <string name="t_52cb0c4bf02a" formatted="false">Cara relajada, labios juntos, mirada al frente</string>
     <string name="t_52f09c57b072" formatted="false">Arrugue la nariz, como ante un mal olor</string>
     <string name="t_5300f4fae710" formatted="false">Alineado: %1$s · contornos %2$d%%</string>
+    <string name="t_5399bc7a2fbf" formatted="false">Medidas (CSV)</string>
+    <string name="t_53c58bbb5c48" formatted="false">Trazos y medidas orientativos, no diagnósticos. No sustituyen la valoración clínica.</string>
     <string name="t_544b4eaef233" formatted="false">Paciente: %1$s</string>
     <string name="t_5464ada4f9fd" formatted="false">Más opciones de la cámara</string>
     <string name="t_54fe8c6364b5" formatted="false">Sin fotografías de esta zona</string>
@@ -548,6 +558,7 @@
     <string name="t_605b99e53169" formatted="false">Ancho, % del ancho</string>
     <string name="t_609a89b3ec6c" formatted="false">Registrado el %1$s · %2$s · texto v%3$s</string>
     <string name="t_60a536a1dd64" formatted="false">Ceja izquierda</string>
+    <string name="t_60e83aeabf4a" formatted="false">Trazabilidad</string>
     <string name="t_61059f4fb2dd" formatted="false">Tipo probable de ojera: %1$s</string>
     <string name="t_6121a7a5be48" formatted="false">%1$d fotos</string>
     <string name="t_615e70cb0a12" formatted="false">izquierda de la imagen</string>
@@ -582,6 +593,7 @@
     <string name="t_65a4b71cfa8f" formatted="false">Ocultar explicación</string>
     <string name="t_65a75818cc67" formatted="false">se traza y mide solo la parte visible</string>
     <string name="t_65a865e54207" formatted="false">Animación GIF</string>
+    <string name="t_65b85844ccaf" formatted="false">Informe de comparación fotográfica</string>
     <string name="t_65bc5dbb14bd" formatted="false">Fecha: reciente primero</string>
     <string name="t_65cb726cbb5d" formatted="false">El paciente autorizó por escrito la toma y el uso clínico de fotografías.</string>
     <string name="t_65d477e84c2d" formatted="false">Foto del %1$s</string>
@@ -625,6 +637,7 @@
     <string name="t_6cbca9120f3c" formatted="false">Indicaciones sobre gestos: pulsación larga, arrastrar, pellizcar…</string>
     <string name="t_6cfddcad5beb" formatted="false">Importar %1$d foto</string>
     <string name="t_6d1c2869e948" formatted="false">Leer: %1$s</string>
+    <string name="t_6d5123662820" formatted="false">sin cambios apreciables</string>
     <string name="t_6d6c525518c1" formatted="false">suba la cámara</string>
     <string name="t_6d797e76763c" formatted="false">la espalda</string>
     <string name="t_6dae4a587f52" formatted="false">Antes de empezar, revise cómo se tratan las fotografías y los datos de sus pacientes:</string>
@@ -653,6 +666,7 @@
     <string name="t_71e7919a9c6c" formatted="false">Cabeza: inclinar más hacia delante (nariz–mentón)</string>
     <string name="t_72167b873ba7" formatted="false">Grosor del brazo / su largo, %</string>
     <string name="t_7243410808b9" formatted="false">Frente</string>
+    <string name="t_72897329cff3" formatted="false">Grado (0–5)</string>
     <string name="t_735083a35c5c" formatted="false">patas de gallo</string>
     <string name="t_73676362f60a" formatted="false">Levante las cejas al máximo, como sorprendido</string>
     <string name="t_738a2619c3e1" formatted="false">Dibuje el surco…</string>
@@ -682,6 +696,7 @@
     <string name="t_784623e1f673" formatted="false">Tokens de color, tipografía, forma, elevación y movimiento de Juanfrank/MD (@material/web v0_192).</string>
     <string name="t_788b3c975f16" formatted="false">Auto</string>
     <string name="t_78cc94402413" formatted="false">Cuero cabelludo visible, %</string>
+    <string name="t_79251ac92752" formatted="false">Guardado en %1$s</string>
     <string name="t_792e9d1e2d15" formatted="false">Girar, espejo y recorte</string>
     <string name="t_796fea690252" formatted="false">Buscar por nombre o número</string>
     <string name="t_79734eb60ee3" formatted="false">Aplicar</string>
@@ -697,6 +712,7 @@
     <string name="t_7b171f703490" formatted="false">Mover a la derecha</string>
     <string name="t_7b1cc2277603" formatted="false">Máximo %1$d fotos: se quitó la primera elegida</string>
     <string name="t_7b57b8e6ff9c" formatted="false">Arriba a la derecha</string>
+    <string name="t_7b9b7104f60d" formatted="false">Profundidad, mm</string>
     <string name="t_7bd9ca0c7776" formatted="false">Bradford + gradación de piel</string>
     <string name="t_7c202a18e673" formatted="false">Labio superior</string>
     <string name="t_7c65fc302912" formatted="false">zoom %1$.1f× vs %2$.1f×</string>
@@ -790,6 +806,7 @@
     <string name="t_88e1b84740d7" formatted="false">, estable</string>
     <string name="t_88ebf21e03ca" formatted="false">Barbilla: subir %1$s°</string>
     <string name="t_890100058cee" formatted="false">puntos</string>
+    <string name="t_8919dc27cc0f" formatted="false">recorte común</string>
     <string name="t_891dbe279c2c" formatted="false">Puntos coincidentes (%)</string>
     <string name="t_891f467b3875" formatted="false">del recorrido</string>
     <string name="t_89a8ce292406" formatted="false">Cabeza inclinada: contorno, ojos, cejas y línea del pelo; no se pudo medir el cabeceo y las alturas de la frente van sin corregir.</string>
@@ -807,6 +824,7 @@
     <string name="t_8be5decf7efa" formatted="false">dedos, tobillos, talones y bordes de los pies</string>
     <string name="t_8bfbba394d06" formatted="false">" (%1$d ya estaban)"</string>
     <string name="t_8bfca062c8c0" formatted="false">Vibración y sonido de guía</string>
+    <string name="t_8c4f68ad6b93" formatted="false">PhotoMed %1$s · página %2$d</string>
     <string name="t_8c5c68006d39" formatted="false">Se necesitan dos fotografías</string>
     <string name="t_8cc90afa4e92" formatted="false">Restablecer zoom</string>
     <string name="t_8cd230afce43" formatted="false">Descubra %1$s (se ve ropa o no se ve la piel)</string>
@@ -987,6 +1005,7 @@
     <string name="t_adc6f02af7a7" formatted="false">Long.</string>
     <string name="t_adc9ba08bf8d" formatted="false">Trazar a mano</string>
     <string name="t_add1ad2589a8" formatted="false">Arrugas y surcos</string>
+    <string name="t_ade798a45953" formatted="false">Diferencia</string>
     <string name="t_ae07aa8d6aea" formatted="false">Buscando las manos…</string>
     <string name="t_ae1dc9eacb9a" formatted="false">Línea · medida</string>
     <string name="t_ae27c25805f5" formatted="false">Exp. %1$s</string>
@@ -1054,6 +1073,7 @@
     <string name="t_b86a1ff61e8d" formatted="false">Progresión entre %1$d fotos</string>
     <string name="t_b8930832daea" formatted="false">Altura de los pezones (hombros → caderas), %</string>
     <string name="t_b8c89cbb87d4" formatted="false">Texto corto (opcional)</string>
+    <string name="t_b8de92df739d" formatted="false">%1$s · %2$s</string>
     <string name="t_b90b02a0f5e6" formatted="false">Toma %1$d: zona desconocida «%2$s».</string>
     <string name="t_b914c1386093" formatted="false">Diferencia de luz entre mejillas: máx. %1$d %%</string>
     <string name="t_b915675fc12f" formatted="false">%1$d días</string>
@@ -1080,6 +1100,7 @@
     <string name="t_bcaf80d48ecb" formatted="false">“después” sin encuadre confirmado</string>
     <string name="t_bce5c3a07846" formatted="false">de la imagen</string>
     <string name="t_bd4fa49fd746" formatted="false">Acérquese</string>
+    <string name="t_bd8c8efd41d2" formatted="false">Magnitud</string>
     <string name="t_bdbdb16bc541" formatted="false">Proporción inferior / superior</string>
     <string name="t_be2bc2605e83" formatted="false">Perioral</string>
     <string name="t_be7830544e53" formatted="false">Balance de blancos: %1$s</string>
@@ -1178,6 +1199,7 @@
     <string name="t_cd4a69feafe3" formatted="false">Inclinación de las caderas, °</string>
     <string name="t_cd8adfd2d41c" formatted="false">Prof.</string>
     <string name="t_cdb63aa62f7a" formatted="false">Mirada al frente, plano de Frankfort horizontal, cabello recogido.</string>
+    <string name="t_cdd194f9c35d" formatted="false">Cambios entre %1$s y %2$s</string>
     <string name="t_cddc0432d04a" formatted="false">He leído y acepto los Términos y condiciones y la Política de privacidad.</string>
     <string name="t_ce22a6979fa4" formatted="false">Incluir hallazgos de la piel</string>
     <string name="t_ce287217f28f" formatted="false">Comparar %1$d fotos</string>
@@ -1252,6 +1274,7 @@
     <string name="t_d915261e4f86" formatted="false">región parietal</string>
     <string name="t_d925a831bffb" formatted="false">Quitar la toma %1$d</string>
     <string name="t_d957b9e4846b" formatted="false">Cierre los ojos con fuerza</string>
+    <string name="t_d9ac36e5226e" formatted="false">Su seguimiento fotográfico</string>
     <string name="t_d9ae8c89a729" formatted="false">Protocolo «%1$s» completado</string>
     <string name="t_d9ba65202e9e" formatted="false">Igualar color de piel</string>
     <string name="t_da10e62a882b" formatted="false">escápulas</string>
@@ -1274,6 +1297,7 @@
     <string name="t_dd0596b6970d" formatted="false">Brazo izquierdo</string>
     <string name="t_dd69e5ce28fa" formatted="false">Hora de captura</string>
     <string name="t_dd7352902998" formatted="false">Toque para añadir o quitar fotos. Compare 2 o más (máx. %1$d).</string>
+    <string name="t_ddaf57e3ffe9" formatted="false">se ve más marcada</string>
     <string name="t_ddd67b570087" formatted="false">Exposición (s)</string>
     <string name="t_ddd8a5be2381" formatted="false">Exigir la misma mirada</string>
     <string name="t_ddeabe16a35f" formatted="false">Superficie con hoyuelos, %</string>
@@ -1424,6 +1448,7 @@
     <string name="t_f6035f28511e" formatted="false">nariz y labios</string>
     <string name="t_f649a0b0ac5c" formatted="false">Borrar todas las anotaciones</string>
     <string name="t_f651e3627ef9" formatted="false">con referencia</string>
+    <string name="t_f68ca52f8654" formatted="false">se ve más suave</string>
     <string name="t_f68f0945f8f1" formatted="false">Le vamos a hacer unas fotos de «%1$s» para su historia clínica y para ver cómo evoluciona con el tratamiento. Se guardan en este dispositivo del centro, con sus datos, y no se comparten sin su permiso. Le diremos antes de cada foto y puede pedir parar en cualquier momento.</string>
     <string name="t_f6a2900ce741" formatted="false">Estos contornos se usarán como base al pulsar “Alinear automáticamente” (con “Usar contornos” activo).</string>
     <string name="t_f6b371d12903" formatted="false">mantenga el teléfono quieto</string>
@@ -1452,6 +1477,7 @@
     <string name="t_f988427901ff" formatted="false">Vuelva a alinear para aplicar los cambios.</string>
     <string name="t_f9a57bc18458" formatted="false">Encuadre la zona dentro de la guía</string>
     <string name="t_f9a5ca47037e" formatted="false">Restablecer 80 %</string>
+    <string name="t_fa24ecd2fe64" formatted="false">fotos sin alinear</string>
     <string name="t_fa50c3889d86" formatted="false">, elegida %1$d</string>
     <string name="t_fa53653fbe43" formatted="false">Izquierda</string>
     <string name="t_faed4b10b94a" formatted="false">Luz de la foto: %1$.0f %%</string>

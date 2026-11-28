@@ -1139,13 +1139,18 @@ fun CompareScreen(expId: String, initialZone: Zone?, onBack: () -> Unit, initial
                     onProgress = progress, side = ch.kind == ExportKind.SIDE, gif = ch.gif.takeIf { ch.kind.animated }, mp4 = ch.kind == ExportKind.MP4, watermark = ch.watermark,
                     gifTiming = ch.timing, crop = effectiveCrop(), labels = stampLabels(seq.map { it.takenAt }), order = order,
                     annots = exportAnnots, layers = if (ch.findings) diagram else diagram - com.photomed.app.align.SkinLesions.LAYERS.toSet(),
-                    annotAlpha = annotAlpha.value, orient = com.photomed.app.align.ImageEdit(viewRot, viewMirror), view = ch.view, ink = exportInk, coverEyes = ch.coverEyes)
+                    annotAlpha = annotAlpha.value, orient = com.photomed.app.align.ImageEdit(viewRot, viewMirror), view = ch.view, ink = exportInk, coverEyes = ch.coverEyes,
+                    document = ch.kind.takeIf { it.document },
+                    patientLine = e?.takeIf { !anonymize }?.let { x -> listOfNotNull(x.patientName, x.recordNumber.takeIf { it.isNotBlank() }?.let { tr("Exp. %1\$s", it) }).joinToString(" · ") },
+                    trace = listOfNotNull(if (shown.isNotEmpty()) tr("fotos alineadas a la referencia") else tr("fotos sin alinear"),
+                        if (shownColors.isNotEmpty()) tr("color igualado") else null, if (effectiveCrop() != null) tr("recorte común") else null))
                 if (r.eyesMissed > 0) scope.launch { snackbar.showSnackbar(tr("En %1\$d fotos no se encontró la cara: van sin banda en los ojos.", r.eyesMissed)) }
                 when {
                     r.files.isEmpty() -> tr("No se pudo exportar ninguna imagen")
                     toGallery && e != null -> {
                         val ok = CompareExport.saveToGallery(repo, e, r.files)
-                        tr("Guardadas %1\$d imágenes en la galería: %2\$s", ok, "PhotoMed/${e.id}/${com.photomed.app.data.PhotoRepository.EXPORT_DIR}") +
+                        if (ch.kind.document) tr("Guardado en %1\$s", "Documents/PhotoMed/${e.id}/${com.photomed.app.data.PhotoRepository.EXPORT_DIR}")
+                        else tr("Guardadas %1\$d imágenes en la galería: %2\$s", ok, "PhotoMed/${e.id}/${com.photomed.app.data.PhotoRepository.EXPORT_DIR}") +
                             if (r.failed > 0) " " + tr("(%1\$d no se pudieron leer)", r.failed) else ""
                     }
                     else -> { CompareExport.share(context, r.files, anonymize); null }

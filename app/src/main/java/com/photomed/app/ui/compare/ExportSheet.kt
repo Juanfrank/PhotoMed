@@ -64,9 +64,14 @@ enum class ExportKind(private val labelEs: String, val needsTwo: Boolean) {
     GRID(trn("Cuadrícula con fechas"), true),
     SIDE(trn("Lado a lado (una fila)"), true),
     GIF(trn("Animación GIF"), true),
-    MP4(trn("Vídeo MP4"), true);
+    MP4(trn("Vídeo MP4"), true),
+    REPORT(trn("Informe PDF (clínico)"), false),
+    REPORT_PATIENT(trn("Informe PDF para el paciente"), false),
+    CSV(trn("Medidas (CSV)"), false);
 
     val label: String get() = tr(labelEs)
+    /** Documento (PDF o CSV), no imagen. */
+    val document: Boolean get() = this == REPORT || this == REPORT_PATIENT || this == CSV
 
     /** Animación (GIF o MP4): mismo guion de ida y vuelta, en bucle sin salto. */
     val animated: Boolean get() = this == GIF || this == MP4

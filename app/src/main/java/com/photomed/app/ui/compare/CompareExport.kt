@@ -393,6 +393,12 @@ object CompareExport {
         ink: Map<String, List<com.photomed.app.align.InkStroke>> = emptyMap(),
         /** Banda ocular en las fotos en que se reconoce al paciente (ver [com.photomed.app.align.Deidentify]). */
         coverEyes: Boolean = false,
+        /** Informe PDF (clínico o para el paciente) o medidas en CSV (ver [com.photomed.app.export.Report]). */
+        document: ExportKind? = null,
+        /** Paciente y expediente para el encabezado del informe clínico (null: anonimizado). */
+        patientLine: String? = null,
+        /** Trazabilidad del informe (alineación, color, recorte). */
+        trace: List<String> = emptyList(),
     ): Result {
         dir.mkdirs()
         val files = mutableListOf<File>(); var failed = 0; var eyesMissed = 0
@@ -413,7 +419,7 @@ object CompareExport {
                 com.photomed.app.align.Deidentify.coverEyes(context, b0) ?: b0.also { eyesMissed++ } else b0
             val d = labels?.getOrNull(i) ?: formatDate(p.takenAt)
             val label = if (!view.overlay) "" else if (seq.size == 2) (if (i == 0) tr("Antes · %1\$s", d) else tr("Después · %1\$s", d)) else "${i + 1} · $d"
-            rendered += (if (grid || side || gif != null) Bitmap.createScaledBitmap(b, 540, 540 * b.height / b.width, true) else b) to label
+            rendered += (if (grid || side || gif != null || document != null) Bitmap.createScaledBitmap(b, 540, 540 * b.height / b.width, true) else b) to label
             if (individual) withContext(Dispatchers.IO) {
                 val name = if (anonymize) anonymizedName(p, i + 1, seq.minOf { it.takenAt }).removeSuffix(".jpg") + "_ajustada.jpg"
                 else p.displayName.removeSuffix(".jpg") + "_ajustada.jpg"
@@ -451,6 +457,27 @@ object CompareExport {
                 }
             }
         }
+        if (document != null && rendered.isNotEmpty()) withContext(Dispatchers.IO) {
+            val dates = seq.mapIndexed { i, p -> labels?.getOrNull(i) ?: formatDate(p.takenAt) }
+            val rows = com.photomed.app.export.Report.rows(seq.map { annots[it.key].orEmpty() }, layers)
+            if (document == ExportKind.CSV) {
+                files += File(dir, "PhotoMed_${zone}_medidas_$stamp.csv").also { it.writeText("\uFEFF" + com.photomed.app.export.Report.csv(dates, rows)) }
+            } else {
+                val patient = document == ExportKind.REPORT_PATIENT
+                val scale = visible.firstNotNullOfOrNull { it.metrics?.scale }
+                val content = com.photomed.app.export.Report.Content(
+                    title = if (patient) tr("Su seguimiento fotográfico") else tr("Informe de comparación fotográfica"),
+                    patient = patientLine,
+                    subtitle = tr("%1\$s · %2\$s", seq.first().zone.label, if (dates.size >= 2) tr("%1\$s a %2\$s", dates.first(), dates.last()) else dates.first()),
+                    images = shown.map { (b, _) -> b }.zip(order?.takeIf { it.size == dates.size }?.map { dates[it] } ?: dates),
+                    dates = dates, rows = if (patient) rows else rows,
+                    legend = layers.filter { l -> visible.any { it.layer == l } }.map { it.label to com.photomed.app.ui.camera.annotColor(it).toArgbInt() },
+                    trace = listOf(tr("Generado: %1\$s", formatDate(System.currentTimeMillis())), "PhotoMed " + com.photomed.app.BuildConfig.VERSION_NAME) +
+                        listOfNotNull(scale?.let { tr("escala: %1\$s", scaleLabel(it)) }) + trace,
+                    forPatient = patient)
+                files += File(dir, "PhotoMed_${zone}_${if (patient) "informe_paciente" else "informe"}_$stamp.pdf").also { com.photomed.app.export.Report.pdf(content, it) }
+            }
+        }
         onProgress(seq.size, seq.size)
         return Result(files, failed, eyesMissed)
     }
@@ -467,6 +494,9 @@ object CompareExport {
         else Intent(Intent.ACTION_SEND_MULTIPLE).apply { putParcelableArrayListExtra(Intent.EXTRA_STREAM, ArrayList(uris)) }
         val exts = files.map { it.extension.lowercase() }.toSet()
         intent.type = when {
+            exts == setOf("pdf") -> "application/pdf"
+            exts == setOf("csv") -> "text/csv"
+            "pdf" in exts || "csv" in exts -> "*/*"
             exts == setOf("mp4") -> "video/mp4"
             "mp4" in exts -> "*/*"
             exts == setOf("gif") -> "image/gif"
@@ -477,3 +507,5 @@ object CompareExport {
         context.startActivity(Intent.createChooser(intent, if (anonymize) tr("Compartir (anonimizada)") else tr("Compartir")))
     }
 }
+
+private fun androidx.compose.ui.graphics.Color.toArgbInt(): Int = android.graphics.Color.argb((alpha * 255).toInt(), (red * 255).toInt(), (green * 255).toInt(), (blue * 255).toInt())

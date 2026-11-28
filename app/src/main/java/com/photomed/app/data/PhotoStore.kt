@@ -102,10 +102,18 @@ class MediaStorePhotoStore(private val resolver: ContentResolver) : PhotoStore {
             put(MediaStore.MediaColumns.DATE_TAKEN, dateTaken)
             put(MediaStore.MediaColumns.IS_PENDING, 1)
         }
+        // informes (PDF) y medidas (CSV): en Documentos/PhotoMed, con la misma subcarpeta del álbum
+        val doc = displayName.endsWith(".pdf", true) || displayName.endsWith(".csv", true)
+        if (doc) {
+            values.put(MediaStore.MediaColumns.MIME_TYPE, if (displayName.endsWith(".pdf", true)) "application/pdf" else "text/csv")
+            values.put(MediaStore.MediaColumns.RELATIVE_PATH, "${Environment.DIRECTORY_DOCUMENTS}/${PhotoStore.ALBUM}/$folder/")
+            values.remove(MediaStore.MediaColumns.DATE_TAKEN)
+        }
         // los vídeos (MP4 exportados) van en la colección de vídeo, en la misma carpeta del álbum
         val video = displayName.endsWith(".mp4", true)
         if (video) values.put(MediaStore.MediaColumns.MIME_TYPE, "video/mp4")
-        val target = if (video) MediaStore.Video.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY) else collection
+        val target = if (video) MediaStore.Video.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY)
+            else if (doc) MediaStore.Files.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY) else collection
         val uri = resolver.insert(target, values) ?: error(tr("No se pudo crear el archivo en la galería"))
         try {
             resolver.openOutputStream(uri)!!.use { out -> source.inputStream().use { it.copyTo(out) } }
