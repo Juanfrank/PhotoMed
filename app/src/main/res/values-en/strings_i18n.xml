@@ -94,6 +94,7 @@
     <string name="t_107dd702208f" formatted="false">Share the error log</string>
     <string name="t_10fb09e807dd" formatted="false">Logo for exports</string>
     <string name="t_10fc6506de38" formatted="false">contours</string>
+    <string name="t_112c4deba876" formatted="false">Authorized purposes</string>
     <string name="t_112f220ba41d" formatted="false">Star</string>
     <string name="t_1137d6d292c6" formatted="false">Area: %1$s</string>
     <string name="t_117505051690" formatted="false">Width (at half depth)</string>
@@ -108,6 +109,7 @@
     <string name="t_12ffc9d18e93" formatted="false">Last 30 days</string>
     <string name="t_13316e5c5c1a" formatted="false">Adjusted photos (one per photo)</string>
     <string name="t_133875cc19a9" formatted="false">Head pitch, chin up + (°)</string>
+    <string name="t_1352e08dd646" formatted="false">Consent revoked. It stays in the history.</string>
     <string name="t_136acd91867a" formatted="false">No photos</string>
     <string name="t_1370f73e6d00" formatted="false">Canthal tilt, °</string>
     <string name="t_1382e9b3df58" formatted="false">neutral point</string>
@@ -133,6 +135,7 @@
     <string name="t_16347a056990" formatted="false">phalanges</string>
     <string name="t_16ac6c8f2cec" formatted="false">Remove from comparison</string>
     <string name="t_16ec46256140" formatted="false">Bridge width (root), mm</string>
+    <string name="t_1703a7e73c0a" formatted="false">Revoked on %1$s</string>
     <string name="t_1712c2549d77" formatted="false">" (%1$d were already in the patient record)"</string>
     <string name="t_176c0b643912" formatted="false">Symbol size</string>
     <string name="t_17ae71394b0b" formatted="false">Commercial license (paid)</string>
@@ -168,6 +171,7 @@
     <string name="t_1bed538322b1" formatted="false">Automatic (skin)</string>
     <string name="t_1bf47ad22d07" formatted="false">Choose</string>
     <string name="t_1c7402de2578" formatted="false">The file is not an image</string>
+    <string name="t_1c9343471f2d" formatted="false">Record consent</string>
     <string name="t_1d0b663fafa5" formatted="false">Collapse controls</string>
     <string name="t_1d31924463fb" formatted="false">Apply «%1$s» to…</string>
     <string name="t_1d7495e97c6e" formatted="false">View: image, diagram, annotations and overlay</string>
@@ -196,6 +200,7 @@
     <string name="t_21b89cc3390d" formatted="false">the chest</string>
     <string name="t_21d72415f1cc" formatted="false">Square</string>
     <string name="t_2287a8a894ae" formatted="false">euryprosopic (broad)</string>
+    <string name="t_2296ce22a0af" formatted="false">Teaching or publication without being recognizable</string>
     <string name="t_229c45f5f211" formatted="false">AndroidX, Jetpack Compose, CameraX, ExifInterface (Apache 2.0), Coil (Apache 2.0), MediaPipe Tasks + Face Landmarker, Selfie Multiclass and Iris Landmark models (Apache 2.0), LiteRT (Apache 2.0), Google ML Kit (ML Kit Terms)</string>
     <string name="t_22d70e41ace7" formatted="false">Edit protocol</string>
     <string name="t_22f7fb923994" formatted="false">no category mask</string>
@@ -261,6 +266,7 @@
     <string name="t_2d47bfed01f3" formatted="false">Palms toward the camera, fingers slightly apart, wrists at the top edge.</string>
     <string name="t_2d5672cde099" formatted="false">Manual vertical perspective</string>
     <string name="t_2e654369c5b4" formatted="false">Move closer</string>
+    <string name="t_2e7b9dcf6783" formatted="false">View consent</string>
     <string name="t_2e84adaa47a2" formatted="false">Create one patient record per patient. Their photos will be organized by area and will appear in the gallery, in an album with their name.</string>
     <string name="t_2eb0803dcb94" formatted="false">With pending shots</string>
     <string name="t_2eb6ad5c0c0b" formatted="false">Close-up of the right eye, gaze straight ahead; pupil on the crosshair, tail of the eyebrow and crow\'s feet within the framing (on the left); at rest and smiling.</string>
@@ -305,6 +311,7 @@
     <string name="t_3667cfc07112" formatted="false">Reddish line</string>
     <string name="t_36782846ff0b" formatted="false">Clear the log</string>
     <string name="t_3683101ec240" formatted="false">Face: look toward the left of the image</string>
+    <string name="t_3692643b389f" formatted="false">Revoke</string>
     <string name="t_36948895c919" formatted="false">More options to the right</string>
     <string name="t_36afc4605af8" formatted="false">Drawn by hand in a chosen area</string>
     <string name="t_36c31f9119b2" formatted="false">Glabellar lines</string>
@@ -437,6 +444,7 @@
     <string name="t_4f56621ff92c" formatted="false">" (detail: %1$s)"</string>
     <string name="t_4f97d5fdc00d" formatted="false">Color matched: %1$s</string>
     <string name="t_4fdf323adbdf" formatted="false">No preview</string>
+    <string name="t_4febcdc8978d" formatted="false">Sharing with other professionals caring for the patient</string>
     <string name="t_4ffadcf75917" formatted="false">Imported %1$d of %2$d</string>
     <string name="t_5001101ae06a" formatted="false">Reference from %1$s: %2$d points, %3$d contours and folds</string>
     <string name="t_5002b07aad4c" formatted="false">Open patient record</string>
@@ -463,10 +471,12 @@
     <string name="t_5553abd9e73a" formatted="false">Photo %1$d to import</string>
     <string name="t_5579247382df" formatted="false">Analyzing the outline and points…</string>
     <string name="t_559a37dfc248" formatted="false">Right leg</string>
+    <string name="t_55b8aaea1657" formatted="false">Signed on paper (clinic\'s form)</string>
     <string name="t_55d86c63e7ce" formatted="false">Width</string>
     <string name="t_55f4f3c1ddc6" formatted="false">Choose the color %1$s</string>
     <string name="t_55f7a4b0e3df" formatted="false">Camera above the left side (≈ 45° downward); left ear at the bottom on the mark, parting at the top following the curve, forehead toward the left of the frame.</string>
     <string name="t_560050b56b59" formatted="false">Accept and continue</string>
+    <string name="t_5618abef9e92" formatted="false">Signed on this device</string>
     <string name="t_564ba47b7bb1" formatted="false">right</string>
     <string name="t_568489c3d3c8" formatted="false">No logo</string>
     <string name="t_569e67fe790e" formatted="false">Layers in the image</string>
@@ -521,6 +531,7 @@
     <string name="t_5fd477a5d3fd" formatted="false">turn your head a little more (%1$s° of 45°)</string>
     <string name="t_604d94218886" formatted="false">Delete</string>
     <string name="t_605b99e53169" formatted="false">Width, % of width</string>
+    <string name="t_609a89b3ec6c" formatted="false">Recorded on %1$s · %2$s · text v%3$s</string>
     <string name="t_60a536a1dd64" formatted="false">Left brow</string>
     <string name="t_61059f4fb2dd" formatted="false">Probable dark circle type: %1$s</string>
     <string name="t_6121a7a5be48" formatted="false">%1$d photos</string>
@@ -608,6 +619,7 @@
     <string name="t_6e95ba71fd93" formatted="false">Left oblique 45°</string>
     <string name="t_6ed969485fa8" formatted="false">Pending</string>
     <string name="t_6ef984590179" formatted="false">Exit full screen</string>
+    <string name="t_6f20a4d1447d" formatted="false">How it was obtained</string>
     <string name="t_6f4d86ec4e09" formatted="false">part and frontal hairline</string>
     <string name="t_6f4e8d1f4ec7" formatted="false">Trace fold</string>
     <string name="t_6f525f808087" formatted="false">Name or record no.</string>
@@ -633,6 +645,7 @@
     <string name="t_73ed3ebbcae1" formatted="false">Saved to album %1$s</string>
     <string name="t_748144601740" formatted="false">PhotoMed uses the camera only to take the clinical photos for the patient record.</string>
     <string name="t_74a27a6df1d8" formatted="false">light blue</string>
+    <string name="t_750336ca3092" formatted="false">Clear signature</string>
     <string name="t_750b1c251620" formatted="false">Aligning %1$d/%2$d…</string>
     <string name="t_752896c47d93" formatted="false">Periocular</string>
     <string name="t_753b29ba91af" formatted="false">Push up your lower lip, tightening your chin</string>
@@ -710,6 +723,7 @@
     <string name="t_831f8c23aa69" formatted="false">Couldn\'t rename the photo</string>
     <string name="t_833441da859f" formatted="false">Photo cancelled: the face left the framing or the position. Hold still until it is saved.</string>
     <string name="t_8362953a2d53" formatted="false">%1$d photos in the reference framing</string>
+    <string name="t_836f2e997cc1" formatted="false">Photos of intimate areas (breasts, buttocks)</string>
     <string name="t_8373099b273d" formatted="false">%1$s: %2$d of %3$d layers visible</string>
     <string name="t_8381626a401d" formatted="false">Show the tips again</string>
     <string name="t_839fb4236da8" formatted="false">Above the left brow tail (lateral canthus), mm</string>
@@ -852,6 +866,7 @@
     <string name="t_9ad395e69156" formatted="false">Knees straight</string>
     <string name="t_9b14bad7b6df" formatted="false">↓ Lower the camera</string>
     <string name="t_9b6c44cdcc72" formatted="false">contours of everything visible (silhouette and edges)</string>
+    <string name="t_9b789c6e0860" formatted="false">Professional recording it</string>
     <string name="t_9b7b8cbacd98" formatted="false">Bottom right</string>
     <string name="t_9c0c1faf65ce" formatted="false">Irregular texture (cellulite)</string>
     <string name="t_9c2a3809fcaa" formatted="false">Collapse shot %1$d</string>
@@ -884,6 +899,7 @@
     <string name="t_a276b1754a3a" formatted="false">Tips</string>
     <string name="t_a29ca9561b17" formatted="false">Hair and skin have similar colors: only the segmentation counts.</string>
     <string name="t_a2d0bd0adfbe" formatted="false">lower the camera</string>
+    <string name="t_a2e389d04223" formatted="false">Change</string>
     <string name="t_a2eeab6cf8ab" formatted="false">Match · capturing</string>
     <string name="t_a31c8c44fee8" formatted="false">Navel</string>
     <string name="t_a3980dd32780" formatted="false">The name is required</string>
@@ -899,6 +915,7 @@
     <string name="t_a4fd3d637813" formatted="false">About and legal</string>
     <string name="t_a5021d114591" formatted="false">Largest diameter, mm</string>
     <string name="t_a515b9ac3524" formatted="false">Maximum smile</string>
+    <string name="t_a56bb18de343" formatted="false">Teaching or publication where the patient can be recognized</string>
     <string name="t_a5714f0e2414" formatted="false">Area · measurement</string>
     <string name="t_a5eb5d15060e" formatted="false">Compare</string>
     <string name="t_a5f8d8f332d0" formatted="false">Latest face photo</string>
@@ -930,6 +947,7 @@
     <string name="t_a9c0140505bf" formatted="false">same as the reference</string>
     <string name="t_a9f2783372f5" formatted="false">Mandibular width (approx. bigonial), mm</string>
     <string name="t_aa1fcb4c281c" formatted="false">Transition: %1$.1f s</string>
+    <string name="t_aa317f078bd6" formatted="false">Legal representative and relationship (if any)</string>
     <string name="t_aa5475e9659b" formatted="false">Delete the protocol «%1$s»?</string>
     <string name="t_aa5ce19eeacc" formatted="false">Assist</string>
     <string name="t_aaa4f82e010a" formatted="false">match %1$d %%</string>
@@ -957,6 +975,7 @@
     <string name="t_af0c6acfbfbd" formatted="false">Circle</string>
     <string name="t_af338f4a0f3a" formatted="false">The camera will show the contour and reference lines for %1$s.</string>
     <string name="t_af37107d526f" formatted="false">Bluish lines</string>
+    <string name="t_af46b1a89f27" formatted="false">Medical record and treatment follow-up</string>
     <string name="t_af8e8fedb9a1" formatted="false">There is another person in the photo: the largest face was analysed.</string>
     <string name="t_afb24bdf22f7" formatted="false">Date: oldest first</string>
     <string name="t_b09d1db47f11" formatted="false">Takes the photo automatically when the reference points match (held for ~0.4 s).</string>
@@ -1076,6 +1095,7 @@
     <string name="t_c4e1b24dbe73" formatted="false">Expression: part the lips as in the reference</string>
     <string name="t_c506d7dafb1a" formatted="false">Detector (hair and skin): %1$s</string>
     <string name="t_c514f2ce264f" formatted="false">Protocol “%1$s” imported: open it from a patient record</string>
+    <string name="t_c560deebb5d2" formatted="false">Verbal, with a witness</string>
     <string name="t_c5bfa99fbdbf" formatted="false">Chin: lower %1$s° (Frankfort)</string>
     <string name="t_c5c5ad829102" formatted="false">Depth measured on the relief (photometric stereo using the screen).</string>
     <string name="t_c5db52b4470d" formatted="false">Navel height (shoulders → hips), %</string>
@@ -1088,6 +1108,7 @@
     <string name="t_c6f99db6b552" formatted="false">Original</string>
     <string name="t_c7074cac2c94" formatted="false">Draw on the photo</string>
     <string name="t_c7158732f612" formatted="false">Gaze straight ahead</string>
+    <string name="t_c751b00670ca" formatted="false">Consent of %1$s</string>
     <string name="t_c766fa366bed" formatted="false">In all</string>
     <string name="t_c79155e38c96" formatted="false">Tense your neck, showing your lower teeth</string>
     <string name="t_c802c46db199" formatted="false">Retrace %1$s</string>
@@ -1155,6 +1176,7 @@
     <string name="t_d03dbd16cbea" formatted="false">Bottom</string>
     <string name="t_d05cc0b217ae" formatted="false">Renamed %1$d; %2$d could not be (photos from a previous installation or Android 9 or earlier storage).</string>
     <string name="t_d07b2f59af76" formatted="false">Previous photo overlaid</string>
+    <string name="t_d09ac0aa6343" formatted="false">Without the clinical purpose, the record will show no valid consent.</string>
     <string name="t_d11aacc843c5" formatted="false">nasalis (bunny lines)</string>
     <string name="t_d15a45406be6" formatted="false">Turn sideways to the camera</string>
     <string name="t_d15dda78e48b" formatted="false">Armpit distance / shoulder width, %</string>
@@ -1184,6 +1206,7 @@
     <string name="t_d57eb960ad9c" formatted="false">If the app closes due to an error, it is logged here (without photos or patient data).</string>
     <string name="t_d598fe776cd3" formatted="false">Nipple height difference, % of trunk</string>
     <string name="t_d6adbcd82421" formatted="false">Face height (nasion → chin), mm</string>
+    <string name="t_d712e343d9bd" formatted="false">Consent recorded. New photos carry it in their data.</string>
     <string name="t_d737047377da" formatted="false">MMM d, yyyy</string>
     <string name="t_d75f5f2e3837" formatted="false">Forearm thickness / its length, %</string>
     <string name="t_d77e6063de0a" formatted="false">Pucker the lips</string>
@@ -1319,6 +1342,7 @@
     <string name="t_edd238ac88c2" formatted="false">Level shoulders</string>
     <string name="t_eded9bee5f75" formatted="false">Facing the camera, head tilted forward (≈ 30°, chin toward the chest), camera at face height: frontal hairline on the mark, part on the midline; hair dry and combed back.</string>
     <string name="t_ee18e51f8a8f" formatted="false">%1$s · exposure %2$+.2f EV · temperature %3$+.1f · tint %4$+.1f</string>
+    <string name="t_ee461171ac09" formatted="false">Signature of the patient or representative</string>
     <string name="t_ee51647e18ca" formatted="false">Capture date: %1$s</string>
     <string name="t_eea99f7aadf4" formatted="false">Arrow</string>
     <string name="t_eeade0a4ea3e" formatted="false">Lock the app</string>
@@ -1348,9 +1372,11 @@
     <string name="t_f254437525ef" formatted="false">Knee angle, °</string>
     <string name="t_f2595f956b51" formatted="false">%1$d patient records were recovered from the gallery</string>
     <string name="t_f26850cccf7f" formatted="false">Expression</string>
+    <string name="t_f2734dc222a2" formatted="false">Witness</string>
     <string name="t_f29aa29ac074" formatted="false">complete</string>
     <string name="t_f2b08d1a6a9c" formatted="false">Width at 75 % (lower)</string>
     <string name="t_f2b48a5e249a" formatted="false">Logo</string>
+    <string name="t_f2f3b08f02b6" formatted="false">For the record only: the app doesn\'t block taking photos or exporting; it is noted in the record and in each photo\'s data.</string>
     <string name="t_f31bb8dfdd12" formatted="false">Tap a neutral reference in each photo (gray or white card, lab coat): corrects white balance and exposure without assuming anything about the skin. Most reliable if a card is photographed.</string>
     <string name="t_f34596659b79" formatted="false">Door closed; a chaperone if the patient wishes</string>
     <string name="t_f36f7c976f0c" formatted="false">Recover from the gallery</string>

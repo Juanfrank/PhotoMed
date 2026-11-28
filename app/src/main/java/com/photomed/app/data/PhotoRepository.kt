@@ -77,6 +77,19 @@ class PhotoRepository(
         writeMeta(exp.metaDir, patientName.trim(), recordNumber.trim(), notes.trim(), consent, exp.createdAt)
     }
 
+    /** Consentimiento registrado del expediente (null si solo se marcó el sí / no de versiones anteriores). */
+    fun consentOf(exp: Expediente): ConsentRecord? = Consent.read(exp.metaDir)
+
+    /**
+     * Registra (o revoca) el consentimiento: se añade al historial, la firma (PNG) queda en la carpeta privada y el
+     * sí / no del expediente pasa a ser «consentimiento vigente».
+     */
+    fun saveConsent(exp: Expediente, r: ConsentRecord, signaturePng: ByteArray? = null) {
+        signaturePng?.let { com.photomed.app.align.AtomicFile.writeBytes(File(exp.metaDir, Consent.SIGNATURE), it) }
+        Consent.write(exp.metaDir, r.copy(hasSignature = r.hasSignature || signaturePng != null))
+        writeMeta(exp.metaDir, exp.patientName, exp.recordNumber, exp.notes, r.active, exp.createdAt)
+    }
+
     /** El álbum del expediente lleva el nombre del paciente (creado antes de los álbumes seudónimos). */
     fun albumHasName(exp: Expediente): Boolean {
         val n = sanitize(exp.patientName)
@@ -226,7 +239,7 @@ class PhotoRepository(
         PhotoMetadata.write(
             capture,
             PhotoInfo(exp.patientName, exp.recordNumber, exp.id, zone.id, zone.labelEs, takenAt, exp.consent,
-                cameraPitch, roll, focalNorm, PhotoMetadata.exposureOf(capture) + conditions),
+                cameraPitch, roll, focalNorm, PhotoMetadata.exposureOf(capture) + Consent.conditions(consentOf(exp)) + conditions),
         )
         val name = "${zone.id}_${variant?.let { "${it}_" } ?: ""}${stampFormat.format(Date(takenAt))}.jpg"
         val uri = store.save(exp.id, name, capture, takenAt)

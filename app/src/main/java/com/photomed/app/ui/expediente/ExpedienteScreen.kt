@@ -116,6 +116,7 @@ fun ExpedienteScreen(
     var photos by remember { mutableStateOf<List<Photo>>(emptyList()) }
     var reload by remember { mutableIntStateOf(0) }
     var editing by remember { mutableStateOf(false) }
+    var consentOpen by remember { mutableStateOf(false) }
     var confirmDelete by remember { mutableStateOf(false) }
     // importación de fotos: selector del sistema → ángulo de cada foto → guardado en el expediente
     val context = androidx.compose.ui.platform.LocalContext.current
@@ -162,7 +163,7 @@ fun ExpedienteScreen(
     ExpedienteContent(
         exp = exp, photos = photos, snackbar = snackbar,
         onBack = onBack, onZone = onZone, onCompare = onCompare,
-        onEdit = { editing = true }, onDelete = { confirmDelete = true },
+        onEdit = { editing = true }, onDelete = { confirmDelete = true }, onConsent = { consentOpen = true },
         onSequence = onSequence,
         onProtocol = onProtocol, onEditProtocol = onEditProtocol, photoVersion = reload, onPhotosImported = { reload++ }, repo = repo,
         onImportProtocol = { protocolPicker.launch(arrayOf("application/json", "application/zip", "application/octet-stream", "*/*")) },
@@ -222,6 +223,18 @@ fun ExpedienteScreen(
             }
         )
     }
+    if (consentOpen && current != null) {
+        val record = remember(current, reload) { repo.consentOf(current) }
+        ConsentDialog(current, record, onDismiss = { consentOpen = false }) { r, png ->
+            consentOpen = false
+            scope.launch {
+                withContext(Dispatchers.IO) { repo.saveConsent(current, r, png) }
+                reload++
+                snackbar.showSnackbar(if (r.revokedAt != null) tr("Consentimiento revocado. Queda en el historial.")
+                    else tr("Consentimiento registrado. Las fotos nuevas lo llevan en sus datos."))
+            }
+        }
+    }
     if (confirmDelete && current != null) {
         ConfirmDialog(
             title = tr("¿Eliminar expediente?"),
@@ -262,6 +275,8 @@ fun ExpedienteContent(
     repo: com.photomed.app.data.PhotoRepository? = null,
     onImportProtocol: (() -> Unit)? = null,
     protocolsVersion: Int = 0,
+    /** Abrir el registro de consentimiento (finalidades, firma, revocación). */
+    onConsent: () -> Unit = {},
 ) {
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
     var menu by remember { mutableStateOf(false) }
@@ -352,7 +367,7 @@ fun ExpedienteContent(
             verticalArrangement = Arrangement.spacedBy(Md3Spacing.s3),
         ) {
             if (exp != null) {
-                item(span = { GridItemSpan(maxLineSpan) }) { SummaryCard(exp, photos.size, photos.minOfOrNull { it.takenAt }?.takeIf { it > 0L }) }
+                item(span = { GridItemSpan(maxLineSpan) }) { SummaryCard(exp, photos.size, photos.minOfOrNull { it.takenAt }?.takeIf { it > 0L }, onConsent) }
             }
             // iniciar una sesión: protocolos (los predefinidos incluidos), plegados si el expediente ya tiene fotos
             item(span = { GridItemSpan(maxLineSpan) }, key = "sesion") {
@@ -438,7 +453,7 @@ private fun TemplateNameDialog(onDismiss: () -> Unit, onSave: (String) -> Unit) 
 }
 
 @Composable
-private fun SummaryCard(exp: Expediente, count: Int, firstPhoto: Long?) {
+private fun SummaryCard(exp: Expediente, count: Int, firstPhoto: Long?, onConsent: () -> Unit = {}) {
     // una línea (número, fotos, consentimiento); al tocarla, las notas y el álbum
     var open by remember { mutableStateOf(false) }
     androidx.compose.material3.OutlinedCard(Modifier.fillMaxWidth().clickable(onClickLabel = if (open) tr("Ocultar detalles") else tr("Ver detalles")) { open = !open }) {
@@ -463,8 +478,13 @@ private fun SummaryCard(exp: Expediente, count: Int, firstPhoto: Long?) {
             if (exp.notes.isNotBlank()) Text(exp.notes, style = MaterialTheme.typography.bodySmall, maxLines = if (open) 20 else 1,
                 overflow = TextOverflow.Ellipsis, color = MaterialTheme.colorScheme.onSurfaceVariant)
             if (open) {
-                Text(if (exp.consent) tr("Consentimiento registrado") else tr("Consentimiento no registrado"), style = MaterialTheme.typography.bodySmall,
-                    color = if (exp.consent) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error)
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(if (exp.consent) tr("Consentimiento registrado") else tr("Consentimiento no registrado"), style = MaterialTheme.typography.bodySmall,
+                        color = if (exp.consent) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error, modifier = Modifier.weight(1f))
+                    androidx.compose.material3.TextButton(onClick = onConsent) {
+                        Text(if (exp.consent) tr("Ver consentimiento") else tr("Registrar consentimiento"))
+                    }
+                }
                 Text(tr("Álbum en la galería: %1\$s", "Pictures/PhotoMed/${exp.id}"), style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
