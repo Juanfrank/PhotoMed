@@ -201,6 +201,7 @@
     <string name="t_1d7ea196ebd2" formatted="false">Crop area</string>
     <string name="t_1d928203f8be" formatted="false">Match</string>
     <string name="t_1dc69ad5adbc" formatted="false">Horizontal iris diameter (white to white), measured in clinic. Without calibration the adult average, 11.7 mm, is used; each 0.5 mm of difference changes measurements by 4%.</string>
+    <string name="t_1de24b3f1352" formatted="false">Leg veins</string>
     <string name="t_1dff477ee9e9" formatted="false">Reference thumbnail for %1$s</string>
     <string name="t_1e0ff7ae5eab" formatted="false">Standard framing · capturing</string>
     <string name="t_1e4a2b79f969" formatted="false">Middle / lower third (ideal 1)</string>
@@ -467,6 +468,7 @@
     <string name="t_45965b380fd4" formatted="false">light ≥ %1$d %%</string>
     <string name="t_45cef7c7f58c" formatted="false">Automatic from contour proportions</string>
     <string name="t_45e9fb45d94f" formatted="false">Crop</string>
+    <string name="t_4656b2442191" formatted="false">Total body mapping</string>
     <string name="t_46d7bfff7a58" formatted="false">Apparent hair density: scalp visible through the hair (segmentation and color), not hairs per cm² (that requires trichoscopy). BASP, Norwood, Ludwig and Sinclair grades are indicative, for following the same patient with matching views (light, styling, dry hair); they are not a diagnosis.</string>
     <string name="t_46fcd20feebd" formatted="false">Lips / perioral</string>
     <string name="t_479985b5d985" formatted="false">Recorded treatments</string>

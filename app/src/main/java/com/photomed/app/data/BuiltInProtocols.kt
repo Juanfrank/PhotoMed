@@ -24,7 +24,15 @@ object BuiltInProtocols {
         trn("Ojos") to listOf(Zone.EYE_R, Zone.EYE_L, Zone.PERIOCULAR),
         trn("Tronco") to listOf(Zone.TORSO_FRONT, Zone.TORSO_SIDE, Zone.TORSO_SIDE_L, Zone.BACK),
         trn("Manos y pies") to listOf(Zone.HANDS_DORSAL, Zone.HANDS_PALMAR, Zone.FEET_DORSAL, Zone.FEET_PLANTAR),
+        // recomendación 31: mapeo corporal total (de la cabeza a los pies, delante, lados y detrás) y venoso de piernas
+        trn("Mapeo corporal total") to listOf(Zone.FACE_FRONTAL, Zone.NECK, Zone.TORSO_FRONT, Zone.TORSO_SIDE, Zone.TORSO_SIDE_L, Zone.BACK,
+            Zone.ARM_R, Zone.ARM_L, Zone.HANDS_DORSAL, Zone.HANDS_PALMAR, Zone.GLUTES, Zone.LEGS, Zone.FEET_DORSAL, Zone.FEET_PLANTAR),
+        trn("Venoso de piernas") to listOf(Zone.LEGS, Zone.GLUTES, Zone.FEET_DORSAL),
     )
+
+    /** Predefinidos añadidos después de la primera versión: se crean una vez en las instalaciones existentes. */
+    private const val SEEDED_V2 = "protocols_builtin_v2"
+    private const val FIRST_V2 = 7
 
     /** Protocolo de [zones] en orden, una foto por zona, con la coincidencia, la luz y el disparo por defecto. */
     fun of(name: String, zones: List<Zone>, id: String? = null): Protocol {
@@ -35,6 +43,13 @@ object BuiltInProtocols {
     /** Crea los predefinidos y migra las plantillas propias (una sola vez por instalación). */
     fun seed(context: Context) {
         val prefs = context.getSharedPreferences("photomed", Context.MODE_PRIVATE)
+        if (!prefs.getBoolean(SEEDED_V2, false)) {
+            ALL.forEachIndexed { i, (name, zones) ->
+                val id = "predefinido-${i + 1}"
+                if (i >= FIRST_V2 && Protocols.get(context, id) == null) Protocols.save(context, of(tr(name), zones, id))
+            }
+            prefs.edit().putBoolean(SEEDED_V2, true).apply()
+        }
         if (prefs.getBoolean(SEEDED, false)) return
         ALL.forEachIndexed { i, (name, zones) ->
             val id = "predefinido-${i + 1}"

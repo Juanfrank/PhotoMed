@@ -201,6 +201,7 @@
     <string name="t_1d7ea196ebd2" formatted="false">Área de recorte</string>
     <string name="t_1d928203f8be" formatted="false">Igualar</string>
     <string name="t_1dc69ad5adbc" formatted="false">Diámetro horizontal del iris (de blanco a blanco), medido en consulta. Sin calibrar se usa la media adulta, 11,7 mm; cada 0,5 mm de diferencia cambia las medidas un 4 %.</string>
+    <string name="t_1de24b3f1352" formatted="false">Venoso de piernas</string>
     <string name="t_1dff477ee9e9" formatted="false">Miniatura de la referencia de %1$s</string>
     <string name="t_1e0ff7ae5eab" formatted="false">Encuadre estándar · capturando</string>
     <string name="t_1e4a2b79f969" formatted="false">Tercio medio / inferior (ideal 1)</string>
@@ -467,6 +468,7 @@
     <string name="t_45965b380fd4" formatted="false">luz ≥ %1$d %%</string>
     <string name="t_45cef7c7f58c" formatted="false">Automática por proporciones de contornos</string>
     <string name="t_45e9fb45d94f" formatted="false">Recortar</string>
+    <string name="t_4656b2442191" formatted="false">Mapeo corporal total</string>
     <string name="t_46d7bfff7a58" formatted="false">Densidad capilar aparente: cuero cabelludo visible entre el pelo (segmentación y color), no pelos por cm² (eso es tricoscopia). Grados BASP, Norwood, Ludwig y Sinclair orientativos, para seguir al mismo paciente con tomas iguales (luz, peinado, cabello seco); no son un diagnóstico.</string>
     <string name="t_46fcd20feebd" formatted="false">Labios / peribucal</string>
     <string name="t_479985b5d985" formatted="false">Tratamientos registrados</string>
