@@ -21,7 +21,9 @@ enum class AnnotLayer(private val es: String) {
     SCALP_MAP(trn("Cuero cabelludo visible")), HAIR_PART(trn("Franja de la raya")),
     // hallazgos de la piel, orientativos (ver SkinLesions)
     // etiquetas descriptivas (lo que se ve, no un diagnóstico)
-    SPOTS(trn("Zonas más oscuras")), SPIDER_VEINS(trn("Trazos rojizos finos")), VARICES(trn("Trazos azulados")), CELLULITE(trn("Textura irregular"));
+    SPOTS(trn("Zonas más oscuras")), SPIDER_VEINS(trn("Trazos rojizos finos")), VARICES(trn("Trazos azulados")), CELLULITE(trn("Textura irregular")),
+    // tarjeta de calibración (escala en mm y gris de referencia; ver CalibrationCard)
+    CALIBRATION(trn("Tarjeta de calibración"));
 
     val label: String get() = tr(es)
 }
@@ -1176,17 +1178,24 @@ class PhotoAnnotator(private val context: Context) {
         val single = hands?.size == 1
         // la foto a más resolución: uñas de las manos (la placa mide pocos píxeles en la rejilla de la
         // segmentación), pezones y ombligo
-        val hiRes = zone.guide == com.photomed.app.data.GuideType.HANDS || zone.guide in TorsoMarks.GUIDES
-        val hi = if (hiRes) runCatching {
+        // (todas las zonas del cuerpo: también para buscar la tarjeta de calibración)
+        val hi = runCatching {
             val nw = minOf(bmp.width, NAIL_W); val nh = (nw * bmp.height / bmp.width.toFloat()).roundToInt().coerceAtLeast(1)
             val b = if (nw == bmp.width) bmp else Bitmap.createScaledBitmap(bmp, nw, nh, true)
             val px = IntArray(nw * nh).also { b.getPixels(it, 0, nw, 0, 0, nw, nh) }
             b.recycleIfCopy(bmp)
             ZoneCriteria.Hi(px, nw, nh)
-        }.getOrNull() else null
-        val scene = ZoneCriteria.Scene(pose, hands?.ifEmpty { null }, classes, bmp.height / bmp.width.toFloat(), single = single, hi = hi)
+        }.getOrNull()
+        // tarjeta de calibración en la foto (recomendaciones 31 y 42): escala en mm en su plano y gris de referencia
+        val card = hi?.let { h -> runCatching { CalibrationCard.detect(h.px, h.w, h.h) }.getOrNull() }
+        val mmPerUnit = card?.let { it.mmPerPx * hi.w }
+        val scene = ZoneCriteria.Scene(pose, hands?.ifEmpty { null }, classes, bmp.height / bmp.width.toFloat(), single = single, hi = hi, mmPerUnit = mmPerUnit)
         val diagram = BodyDiagram.lines(zone, scene)
-        return diagram + bodyLesions(bmp, zone, labels, scene)
+        val cardLine = card?.let { c -> AnnotLine(AnnotLayer.CALIBRATION, c.outline().map { Pt(it.x / hi.w, it.y / hi.w) }, closed = true,
+            metrics = LineMetrics(trn("Tarjeta de calibración"), scale = "tarjeta", features = listOf(
+                trn("Píxeles por mm en la foto, px") to (1f / (c.mmPerPx * hi.w) * bmp.width),
+                trn("Dominante del gris (+ amarilla, − azul)") to c.castB))) }
+        return diagram + listOfNotNull(cardLine) + bodyLesions(bmp, zone, labels, scene)
     }
 
     /** Hallazgos de la piel ([SkinLesions]) de una zona del cuerpo, a resolución media, en la piel de la segmentación. */

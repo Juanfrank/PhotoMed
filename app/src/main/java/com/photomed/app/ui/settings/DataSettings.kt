@@ -79,6 +79,23 @@ fun DataSettings() {
     ListItem(headlineContent = { Text(tr("Restaurar una copia")) },
         supportingContent = { Text(tr("Añade los expedientes y las fotos que falten; lo que ya está en el teléfono no se toca.")) },
         trailingContent = { TextButton(enabled = progress == null, onClick = { open.launch(arrayOf("*/*")) }) { Text(tr("Restaurar")) } })
+    ListItem(headlineContent = { Text(tr("Tarjeta de calibración")) },
+        supportingContent = { Text(tr("Imprímala y póngala junto a la zona del cuerpo, en el mismo plano: las fotos dan medidas en cm y el gris de referencia del color.")) },
+        trailingContent = { TextButton(onClick = {
+            scope.launch {
+                val f = withContext(Dispatchers.IO) { runCatching {
+                    File(File(context.cacheDir, "share").apply { mkdirs() }, "PhotoMed_tarjeta_calibracion.pdf").also { out ->
+                        out.outputStream().use { com.photomed.app.align.CalibrationCard.pdf(it, listOf(
+                            tr("Imprima al 100 % (sin «ajustar a la página») y compruebe que la barra mide 50 mm."),
+                            tr("Papel mate; si la plastifica, que sea mate. Recorte una tarjeta por consulta."),
+                            tr("Colóquela junto a la zona, en el mismo plano y entera en la foto; las medidas en cm valen en ese plano."))) }
+                    }
+                }.getOrNull() }
+                if (f != null) context.startActivity(android.content.Intent.createChooser(android.content.Intent(android.content.Intent.ACTION_SEND).apply {
+                    type = "application/pdf"; putExtra(android.content.Intent.EXTRA_STREAM, androidx.core.content.FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", f))
+                    addFlags(android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION) }, tr("Imprimir o guardar la tarjeta")))
+            }
+        }) { Text(tr("PDF")) } })
     progress?.let { LinearProgressIndicator({ it }, Modifier.fillMaxWidth().padding16()) }
     msg?.let { Text(it, Modifier.padding16(), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary) }
 

@@ -703,7 +703,7 @@ fun PhotoViewerScreen(expId: String, zone: Zone, initialName: String, onBack: ()
                         "HeadYaw" to trn("Giro de la cabeza (°)"), "HeadPitch" to trn("Cabeceo, barbilla arriba + (°)"), "Side" to trn("Lado (extremidad)"), "DistanceCm" to trn("Distancia estimada (cm)"), "Zoom" to trn("Zoom"), "Status" to trn("Estado"),
                         "Lens" to trn("Cámara"), "FlashMode" to trn("Flash pedido"), "FlashFired" to trn("Flash disparado"), "ISO" to trn("ISO"),
                         "ExposureS" to trn("Exposición (s)"), "FocalMm" to trn("Focal (mm)"), "WhiteBalance" to trn("Balance de blancos"),
-                        "WhiteBalanceMode" to trn("Balance de blancos pedido"), "AeAwbLock" to trn("Exposición bloqueada al disparar"),
+                        "WhiteBalanceMode" to trn("Balance de blancos pedido"), "AeAwbLock" to trn("Exposición bloqueada al disparar"), "Sharpness" to trn("Nitidez relativa (≥ 0,15)"),
                         "Consent" to trn("Consentimiento (finalidades)"), "ConsentVersion" to trn("Versión del consentimiento"), "ConsentMethod" to trn("Forma del consentimiento"),
                         "AppVersion" to trn("Versión de PhotoMed"))
                     c.forEach { (k, v) -> InfoRow(labels[k]?.let { tr(it) } ?: k, v) }

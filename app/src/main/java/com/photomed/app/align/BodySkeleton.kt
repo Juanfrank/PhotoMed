@@ -62,7 +62,12 @@ object BodySkeleton {
      * [pts]: los puntos de [BodyPoints.of] para esta escena (bordes de la piel y de los pies). [r]: radio de los
      * puntos de las articulaciones (unidades del ancho).
      */
-    fun lines(zone: Zone, s: ZoneCriteria.Scene, pts: Map<String, Pt>, r: Float = 0.008f): List<AnnotLine> {
+    fun lines(zone: Zone, s: ZoneCriteria.Scene, pts: Map<String, Pt>, r: Float = 0.008f): List<AnnotLine> =
+        linesRaw(zone, s, pts, r).let { l -> if (s.mmPerUnit == null) l
+            // medidas en cm: la escala es la de la tarjeta de calibración
+            else l.map { a -> a.metrics?.takeIf { m -> m.features.any { it.first.endsWith(", cm") } }?.let { a.copy(metrics = it.copy(scale = "tarjeta")) } ?: a } }
+
+    private fun linesRaw(zone: Zone, s: ZoneCriteria.Scene, pts: Map<String, Pt>, r: Float): List<AnnotLine> {
         val out = ArrayList<AnnotLine>()
         val p = s.pose
         fun joint(q: Pt?) { if (q != null) out += dot(AnnotLayer.BODY_AXES, q, r * 1.3f) }
@@ -97,6 +102,11 @@ object BodySkeleton {
             if (root != null && midJ != null && end != null) f += (if (isArm) trn("Ángulo del codo, °") else trn("Ángulo de la rodilla, °")) to angle(root, midJ, end)
             if (root != null && midJ != null && w1.isNotEmpty()) f += (if (isArm) trn("Grosor del brazo / su largo, %") else trn("Grosor del muslo / su largo, %")) to w1.average().toFloat() / d(root, midJ) * 100
             if (midJ != null && end != null && w2.isNotEmpty()) f += (if (isArm) trn("Grosor del antebrazo / su largo, %") else trn("Grosor de la pierna / su largo, %")) to w2.average().toFloat() / d(midJ, end) * 100
+            // con tarjeta de calibración: grosores visibles en cm
+            s.mmPerUnit?.let { k ->
+                if (w1.isNotEmpty()) f += (if (isArm) trn("Grosor del brazo visible, cm") else trn("Grosor del muslo visible, cm")) to w1.average().toFloat() * k / 10f
+                if (w2.isNotEmpty()) f += (if (isArm) trn("Grosor del antebrazo visible, cm") else trn("Grosor de la pierna visible, cm")) to w2.average().toFloat() * k / 10f
+            }
             val name = when { isArm && side == "d" -> trn("Brazo derecho"); isArm -> trn("Brazo izquierdo"); side == "d" -> trn("Pierna derecha"); else -> trn("Pierna izquierda") }
             out += AnnotLine(AnnotLayer.BODY_AXES, chain, closed = false, metrics = metrics(name, f))
             chain.forEach(::joint)
@@ -133,6 +143,12 @@ object BodySkeleton {
                 val hips = wAt.filterKeys { it >= 70 }.values.maxOrNull()
                 if (waist != null && chest != null) f += trn("Cintura / tórax (axilas), %") to waist / chest * 100
                 if (waist != null && hips != null) f += trn("Cintura / caderas (piel), %") to waist / hips * 100
+                // con tarjeta de calibración en el plano del cuerpo: anchos visibles en cm (no son perímetros)
+                s.mmPerUnit?.let { k ->
+                    chest?.let { f += trn("Ancho del tórax visible, cm") to it * k / 10f }
+                    waist?.let { f += trn("Ancho de la cintura visible, cm") to it * k / 10f }
+                    hips?.let { f += trn("Ancho de las caderas visible, cm") to it * k / 10f }
+                }
                 out += AnnotLine(AnnotLayer.BODY_AXES, listOf(top, bottom), false, metrics = metrics(trn("Tronco"), f))
                 joint(top); joint(bottom)
                 // referencias anatómicas (TorsoMarks): pezones, ombligo y axilas, medidos respecto de hombros y caderas

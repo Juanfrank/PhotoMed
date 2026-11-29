@@ -28,7 +28,7 @@ object LayerPalette {
         AnnotLayer.FOLDS, AnnotLayer.FOREHEAD, AnnotLayer.GLABELLA, AnnotLayer.CROWS_FEET, AnnotLayer.INFRAORBITAL, AnnotLayer.PERIORAL -> Family.LINES
         AnnotLayer.DARK_CIRCLES, AnnotLayer.EYE_BAGS, AnnotLayer.PAPADA -> Family.VOLUME
         AnnotLayer.HAIRLINE, AnnotLayer.SCALP_MAP, AnnotLayer.HAIR_PART -> Family.HAIR
-        AnnotLayer.BODY_AXES, AnnotLayer.FINGERS, AnnotLayer.NAILS, AnnotLayer.BODY_POINTS -> Family.BODY
+        AnnotLayer.BODY_AXES, AnnotLayer.FINGERS, AnnotLayer.NAILS, AnnotLayer.BODY_POINTS, AnnotLayer.CALIBRATION -> Family.BODY
         AnnotLayer.SPOTS, AnnotLayer.SPIDER_VEINS, AnnotLayer.VARICES, AnnotLayer.CELLULITE -> Family.FINDINGS
     }
 
@@ -44,7 +44,7 @@ object LayerPalette {
         // cabello
         AnnotLayer.HAIRLINE -> 0xFFFFD54F; AnnotLayer.SCALP_MAP -> 0xFFFF9E80; AnnotLayer.HAIR_PART -> 0xFF80D8FF
         // cuerpo
-        AnnotLayer.BODY_AXES -> 0xFFFFFFFF; AnnotLayer.FINGERS -> 0xFF80DEEA; AnnotLayer.NAILS -> 0xFFFFEB3B; AnnotLayer.BODY_POINTS -> 0xFFF48FFF
+        AnnotLayer.CALIBRATION -> 0xFFFFD180; AnnotLayer.BODY_AXES -> 0xFFFFFFFF; AnnotLayer.FINGERS -> 0xFF80DEEA; AnnotLayer.NAILS -> 0xFFFFEB3B; AnnotLayer.BODY_POINTS -> 0xFFF48FFF
         // hallazgos: verdes y un rojo suave (no de alarma)
         AnnotLayer.SPOTS -> 0xFFB2FF59; AnnotLayer.SPIDER_VEINS -> 0xFFFF8F86; AnnotLayer.VARICES -> 0xFF82B1FF; AnnotLayer.CELLULITE -> 0xFF69F0AE
     }).toInt()

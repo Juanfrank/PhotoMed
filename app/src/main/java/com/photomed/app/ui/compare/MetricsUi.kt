@@ -108,6 +108,7 @@ fun scaleLabel(s: String) = when (s) {
     "sensor de profundidad" -> tr("sensor de profundidad")
     "interpupilar" -> tr("interpupilar (63 mm)")
     "foto" -> tr("proporciones de la foto (sin mm)")
+    "tarjeta" -> tr("tarjeta de calibración (mm en su plano)")
     "iris_paciente" -> tr("iris del paciente (%1\$s mm)", String.format(Locale.getDefault(), "%.1f", com.photomed.app.align.LineMeasure.hvidMm))
     else -> tr("iris (11,7 mm)")
 }

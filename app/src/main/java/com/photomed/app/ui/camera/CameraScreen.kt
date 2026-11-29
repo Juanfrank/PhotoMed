@@ -913,7 +913,13 @@ private fun CameraContent(expId: String, zone: Zone, onBack: () -> Unit, sequenc
             files.filter { it !== best }.forEach { it.delete() }
             val depthMm = depthJob?.await()
             // la línea del pelo se mide después de guardar (en segundo plano, sin omitirla nunca)
-            val conds = if (depthMm == null) conditions else conditions + ("DepthSensorCm" to "%.1f".format(java.util.Locale.US, depthMm / 10))
+            // nitidez de la foto elegida (recomendación 43): si está claramente borrosa, se avisa y no se guarda sola
+            val sharp = withContext(Dispatchers.Default) { runCatching {
+                ImageOps.load34(context, android.net.Uri.fromFile(best), 720).let { b -> com.photomed.app.align.CaptureQuality.blurRatio(b).also { b.recycle() } }
+            }.getOrNull() }
+            val blurry = sharp != null && com.photomed.app.align.CaptureQuality.blurry(sharp)
+            val conds = (if (depthMm == null) conditions else conditions + ("DepthSensorCm" to "%.1f".format(java.util.Locale.US, depthMm / 10))) +
+                listOfNotNull(sharp?.let { "Sharpness" to "%.2f".format(java.util.Locale.US, it) })
             // Se guarda en el ámbito de la app: termina aunque se cierre la cámara.
             AppScope.launch {
                 val result = runCatching {
@@ -936,7 +942,8 @@ private fun CameraContent(expId: String, zone: Zone, onBack: () -> Unit, sequenc
                         lastSaved = it
                         reload++
                         lastNear = conditions["Status"] == MatchStatus.CLOSE.name
-                        lastMatch = conditions["Status"] == MatchStatus.MATCH.name
+                        lastMatch = conditions["Status"] == MatchStatus.MATCH.name && !blurry
+                        if (blurry) scope.launch { snackbar.showSnackbar(tr("Foto poco nítida (movida o desenfocada): conviene repetirla.")) }
                         // se muestra la foto para guardarla o repetirla
                         reviewName = it.displayName
                     }.onFailure {

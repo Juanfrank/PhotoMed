@@ -56,7 +56,9 @@ object ZoneCriteria {
                 /** Puntos del rostro (zona del ojo: para saber si se ve la cara entera en lugar de un ojo). */
                 val face: Map<String, Pt> = emptyMap(),
                 /** La foto a más resolución (visor y Comparar): uñas de las manos, pezones y ombligo. */
-                val hi: Hi? = null)
+                val hi: Hi? = null,
+                /** Milímetros por unidad (ancho de la foto) si hay tarjeta de calibración en la foto ([CalibrationCard]). */
+                val mmPerUnit: Float? = null)
 
     /** Imagen ARGB [w]×[h] (más resolución que la de [Classes]). */
     class Hi(val px: IntArray, val w: Int, val h: Int)
