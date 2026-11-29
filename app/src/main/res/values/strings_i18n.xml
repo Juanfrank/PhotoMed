@@ -18,6 +18,7 @@
     <string name="t_024ea0aed6da" formatted="false">Ajuste manual de las fotos posteriores: %1$+.1f°</string>
     <string name="t_026a60916568" formatted="false">Versión del consentimiento</string>
     <string name="t_029aecb470a9" formatted="false">Compartir resultados sin datos del paciente</string>
+    <string name="t_029f567da991" formatted="false">Repetibilidad de las medidas</string>
     <string name="t_02a16c0db8dc" formatted="false">Cara: mirar a la derecha de la imagen</string>
     <string name="t_02de0ba40288" formatted="false">ombligo</string>
     <string name="t_03138cfb5765" formatted="false">Tercio inferior (ideal 33 %), %</string>
@@ -159,6 +160,7 @@
     <string name="t_16ec46256140" formatted="false">Ancho del puente (raíz), mm</string>
     <string name="t_1703a7e73c0a" formatted="false">Revocado el %1$s</string>
     <string name="t_1712c2549d77" formatted="false">" (%1$d ya estaban en el expediente)"</string>
+    <string name="t_171f65e7290f" formatted="false">Para fotos repetidas de la misma toma (mismo día, sin tratamiento entre ellas): cuánto varía cada medida al repetir la foto. Un coeficiente de variación bajo indica medidas estables.</string>
     <string name="t_173a10b4cdb1" formatted="false">Glogau %1$s</string>
     <string name="t_176c0b643912" formatted="false">Tamaño del símbolo</string>
     <string name="t_17ae71394b0b" formatted="false">Licencia comercial (de pago)</string>
@@ -187,6 +189,7 @@
     <string name="t_19f2880751fd" formatted="false">párpados, ceja y pliegues laterales</string>
     <string name="t_1a127c0d6159" formatted="false">Ángulos</string>
     <string name="t_1a1970365e03" formatted="false">%1$d puntos (%2$s)</string>
+    <string name="t_1ab37b7844b5" formatted="false">No hay medidas en al menos 3 fotos (active las capas con medidas).</string>
     <string name="t_1ac260c89ac2" formatted="false">Analizando %1$d/%2$d…</string>
     <string name="t_1b077769f9df" formatted="false">Derecha</string>
     <string name="t_1b835417feab" formatted="false">Mapa de lesiones</string>
@@ -571,6 +574,7 @@
     <string name="t_5464ada4f9fd" formatted="false">Más opciones de la cámara</string>
     <string name="t_54e45a9bdf50" formatted="false">Ficha dermatológica</string>
     <string name="t_54fe8c6364b5" formatted="false">Sin fotografías de esta zona</string>
+    <string name="t_55047a5d6797" formatted="false">media %1$s · DE %2$s · CV %3$s</string>
     <string name="t_551734e527ec" formatted="false">No se pudo cambiar: %1$s</string>
     <string name="t_5553abd9e73a" formatted="false">Foto %1$d a importar</string>
     <string name="t_5579247382df" formatted="false">Analizando el contorno y los puntos…</string>
@@ -1558,6 +1562,7 @@
     <string name="t_e8dbdbb390f6" formatted="false">Arriba</string>
     <string name="t_e8f77fe9b2a0" formatted="false">Distancia: %1$s cm → %2$s cm</string>
     <string name="t_e8fe7fbede72" formatted="false">No se encontraron arrugas ni surcos medibles en esta foto (piel lisa, poca resolución de la cara o luz muy plana).</string>
+    <string name="t_e9066ceeaf3d" formatted="false">Repetibilidad (%1$d fotos)</string>
     <string name="t_e93f50f136b5" formatted="false">Orden de la cuadrícula y lado a lado</string>
     <string name="t_e95de47186f8" formatted="false">Tórax / mamas</string>
     <string name="t_e9720e5c3a18" formatted="false">Se borrarán los trazos confirmados de esta foto (también de sus metadatos), con sus ediciones y surcos añadidos, y se volverá a analizar.</string>

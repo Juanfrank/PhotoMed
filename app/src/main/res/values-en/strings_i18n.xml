@@ -18,6 +18,7 @@
     <string name="t_024ea0aed6da" formatted="false">Manual adjustment of later photos: %1$+.1f°</string>
     <string name="t_026a60916568" formatted="false">Consent version</string>
     <string name="t_029aecb470a9" formatted="false">Share results without patient data</string>
+    <string name="t_029f567da991" formatted="false">Measurement repeatability</string>
     <string name="t_02a16c0db8dc" formatted="false">Face: look toward the right of the image</string>
     <string name="t_02de0ba40288" formatted="false">navel</string>
     <string name="t_03138cfb5765" formatted="false">Lower third (ideal 33 %), %</string>
@@ -159,6 +160,7 @@
     <string name="t_16ec46256140" formatted="false">Bridge width (root), mm</string>
     <string name="t_1703a7e73c0a" formatted="false">Revoked on %1$s</string>
     <string name="t_1712c2549d77" formatted="false">" (%1$d were already in the patient record)"</string>
+    <string name="t_171f65e7290f" formatted="false">For repeated photos of the same shot (same day, no treatment in between): how much each measurement varies when the photo is retaken. A low coefficient of variation means stable measurements.</string>
     <string name="t_173a10b4cdb1" formatted="false">Glogau %1$s</string>
     <string name="t_176c0b643912" formatted="false">Symbol size</string>
     <string name="t_17ae71394b0b" formatted="false">Commercial license (paid)</string>
@@ -187,6 +189,7 @@
     <string name="t_19f2880751fd" formatted="false">eyelids, brow and lateral creases</string>
     <string name="t_1a127c0d6159" formatted="false">Views</string>
     <string name="t_1a1970365e03" formatted="false">%1$d landmarks (%2$s)</string>
+    <string name="t_1ab37b7844b5" formatted="false">No measurement appears in at least 3 photos (turn on the layers with measurements).</string>
     <string name="t_1ac260c89ac2" formatted="false">Analyzing %1$d/%2$d…</string>
     <string name="t_1b077769f9df" formatted="false">Right</string>
     <string name="t_1b835417feab" formatted="false">Lesion map</string>
@@ -571,6 +574,7 @@
     <string name="t_5464ada4f9fd" formatted="false">More camera options</string>
     <string name="t_54e45a9bdf50" formatted="false">Dermatology record</string>
     <string name="t_54fe8c6364b5" formatted="false">No photos of this area</string>
+    <string name="t_55047a5d6797" formatted="false">mean %1$s · SD %2$s · CV %3$s</string>
     <string name="t_551734e527ec" formatted="false">Could not switch: %1$s</string>
     <string name="t_5553abd9e73a" formatted="false">Photo %1$d to import</string>
     <string name="t_5579247382df" formatted="false">Analyzing the outline and points…</string>
@@ -1558,6 +1562,7 @@
     <string name="t_e8dbdbb390f6" formatted="false">Top</string>
     <string name="t_e8f77fe9b2a0" formatted="false">Distance: %1$s cm → %2$s cm</string>
     <string name="t_e8fe7fbede72" formatted="false">No measurable wrinkles or folds were found in this photo (smooth skin, low face resolution or very flat lighting).</string>
+    <string name="t_e9066ceeaf3d" formatted="false">Repeatability (%1$d photos)</string>
     <string name="t_e93f50f136b5" formatted="false">Grid and side-by-side order</string>
     <string name="t_e95de47186f8" formatted="false">Chest / breasts</string>
     <string name="t_e9720e5c3a18" formatted="false">The confirmed traces of this photo (also in its metadata), including their edits and added folds, will be deleted and the photo will be analyzed again.</string>

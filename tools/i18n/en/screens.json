@@ -744,5 +744,10 @@
   "Nueva observación": "New observation",
   "Diámetro medido, mm": "Measured diameter, mm",
   "Anotar": "Note",
-  "Retirar": "Retire"
+  "Retirar": "Retire",
+  "Repetibilidad de las medidas": "Measurement repeatability",
+  "Repetibilidad (%1$d fotos)": "Repeatability (%1$d photos)",
+  "Para fotos repetidas de la misma toma (mismo día, sin tratamiento entre ellas): cuánto varía cada medida al repetir la foto. Un coeficiente de variación bajo indica medidas estables.": "For repeated photos of the same shot (same day, no treatment in between): how much each measurement varies when the photo is retaken. A low coefficient of variation means stable measurements.",
+  "No hay medidas en al menos 3 fotos (active las capas con medidas).": "No measurement appears in at least 3 photos (turn on the layers with measurements).",
+  "media %1$s · DE %2$s · CV %3$s": "mean %1$s · SD %2$s · CV %3$s"
 }

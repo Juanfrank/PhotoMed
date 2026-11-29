@@ -62,3 +62,14 @@ class ReportTest {
         assertEquals("sin cambios apreciables", Report.plain(rows))
     }
 }
+
+class RepeatabilityTest {
+    @Test
+    fun meanSdAndCv() {
+        val r = com.photomed.app.export.Report.repeatability(listOf(
+            com.photomed.app.export.Report.Row("Surco", "Longitud, mm", listOf(30f, 31f, 29f)),
+            com.photomed.app.export.Report.Row("Surco", "Ancho, mm", listOf(2f, null, 2.2f))))
+        assertEquals(1, r.size)
+        assertEquals(30.0, r[0].mean, 1e-6); assertEquals(1.0, r[0].sd, 1e-6); assertEquals(3.333, r[0].cv!!, 1e-3)
+    }
+}

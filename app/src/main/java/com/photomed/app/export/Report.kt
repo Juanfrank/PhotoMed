@@ -47,6 +47,20 @@ object Report {
         }
     }
 
+    /** Repetibilidad de una medida (recomendación 38): media, desviación típica y coeficiente de variación (%). */
+    data class Repeat(val name: String, val label: String, val n: Int, val mean: Double, val sd: Double) {
+        val cv: Double? get() = if (kotlin.math.abs(mean) < 1e-9) null else sd / kotlin.math.abs(mean) * 100
+    }
+
+    /** Para cada medida con al menos 3 valores (fotos repetidas de la misma toma). */
+    fun repeatability(rows: List<Row>): List<Repeat> = rows.mapNotNull { r ->
+        val v = r.values.filterNotNull().map { it.toDouble() }
+        if (v.size < 3) null else {
+            val m = v.average(); val sd = kotlin.math.sqrt(v.sumOf { (it - m) * (it - m) } / (v.size - 1))
+            Repeat(r.name, r.label, v.size, m, sd)
+        }
+    }
+
     private fun num(v: Float?) = v?.let { String.format(Locale.US, "%.2f", it) } ?: ""
 
     /** CSV (separador «;», decimales con punto) con las medidas: una columna por fecha y la diferencia. */

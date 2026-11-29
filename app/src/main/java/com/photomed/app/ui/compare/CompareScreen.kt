@@ -200,6 +200,8 @@ fun CompareScreen(expId: String, initialZone: Zone?, onBack: () -> Unit, initial
     var yawIssue by remember { mutableStateOf<String?>(null) }
     // modo presentación al paciente (recomendación 33)
     var presenting by remember { mutableStateOf(false) }
+    // repetibilidad de las medidas entre fotos repetidas (recomendación 38)
+    var repeatOpen by remember { mutableStateOf(false) }
     var hairlineInfo by remember { mutableStateOf<String?>(null) }
     var nearCaptured by remember { mutableStateOf(false) }
     var exportSheet by remember { mutableStateOf(false) }
@@ -494,6 +496,12 @@ fun CompareScreen(expId: String, initialZone: Zone?, onBack: () -> Unit, initial
                                 leadingIcon = { Icon(Icons.Default.IosShare, null) },
                                 enabled = seq != null,
                                 onClick = { menu = false; exportSheet = true },
+                            )
+                            DropdownMenuItem(
+                                text = { Text(tr("Repetibilidad de las medidas")) },
+                                leadingIcon = { Icon(Icons.Default.Slideshow, null) },
+                                enabled = (seq?.size ?: 0) >= 3,
+                                onClick = { menu = false; repeatOpen = true },
                             )
                             DropdownMenuItem(
                                 text = { Text(tr("Presentar al paciente")) },
@@ -1123,6 +1131,26 @@ fun CompareScreen(expId: String, initialZone: Zone?, onBack: () -> Unit, initial
             onCancel = { cropEditing = false }) { r -> manualCrop = r; cropEditing = false }
     }
 
+    if (repeatOpen && seq != null) {
+        val layersNow = if (showLayers) layersState.value else emptySet()
+        val rep = remember(seq) { com.photomed.app.export.Report.repeatability(com.photomed.app.export.Report.rows(seq.map { annotsNow[it.key].orEmpty() }, layersNow)) }
+        androidx.compose.material3.AlertDialog(onDismissRequest = { repeatOpen = false },
+            title = { Text(tr("Repetibilidad (%1\$d fotos)", seq.size)) },
+            text = {
+                androidx.compose.foundation.layout.Column(Modifier.verticalScroll(androidx.compose.foundation.rememberScrollState())) {
+                    Text(tr("Para fotos repetidas de la misma toma (mismo día, sin tratamiento entre ellas): cuánto varía cada medida al repetir la foto. Un coeficiente de variación bajo indica medidas estables."),
+                        style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    if (rep.isEmpty()) Text(tr("No hay medidas en al menos 3 fotos (active las capas con medidas)."), Modifier.padding(top = 8.dp))
+                    rep.forEach { x ->
+                        Text(trData(x.name) + " · " + tr(x.label), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 6.dp))
+                        Text(tr("media %1\$s · DE %2\$s · CV %3\$s", String.format(java.util.Locale.getDefault(), "%.2f", x.mean),
+                            String.format(java.util.Locale.getDefault(), "%.2f", x.sd), x.cv?.let { String.format(java.util.Locale.getDefault(), "%.1f %%", it) } ?: "—"),
+                            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                }
+            },
+            confirmButton = { androidx.compose.material3.TextButton(onClick = { repeatOpen = false }) { Text(tr("Cerrar")) } })
+    }
     if (presenting && seq != null) {
         val shown = seq.mapNotNull { p -> resultOf(p)?.let { p.key to it } }.toMap()
         // las fotos como se ven (alineación, recorte, color y orientación), sin trazos ni medidas
