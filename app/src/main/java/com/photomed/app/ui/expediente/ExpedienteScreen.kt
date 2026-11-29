@@ -118,9 +118,16 @@ fun ExpedienteScreen(
     var editing by remember { mutableStateOf(false) }
     var consentOpen by remember { mutableStateOf(false) }
     var scaleOpen by remember { mutableStateOf(false) }
+    // tratamientos (recomendación 25): lista y el que se edita (Treatment(at = 0) = nuevo)
+    var treatments by remember { mutableStateOf<List<com.photomed.app.data.Treatment>>(emptyList()) }
+    var editingTreatment by remember { mutableStateOf<com.photomed.app.data.Treatment?>(null) }
+    // mapa de inyección del tratamiento en edición (recomendación 34)
+    var pointsFor by remember { mutableStateOf<com.photomed.app.data.Treatment?>(null) }
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val notifPermission = androidx.activity.compose.rememberLauncherForActivityResult(
+        androidx.activity.result.contract.ActivityResultContracts.RequestPermission()) { }
     var confirmDelete by remember { mutableStateOf(false) }
     // importación de fotos: selector del sistema → ángulo de cada foto → guardado en el expediente
-    val context = androidx.compose.ui.platform.LocalContext.current
     var importItems by remember { mutableStateOf<List<com.photomed.app.data.ImportItem>?>(null) }
     var importBusy by remember { mutableStateOf<String?>(null) }
     val picker = androidx.activity.compose.rememberLauncherForActivityResult(
@@ -149,6 +156,7 @@ fun ExpedienteScreen(
     LaunchedEffect(reload) {
         val (e, list) = withContext(Dispatchers.IO) {
             val e = repo.getExpediente(expId)
+            treatments = e?.let { repo.treatments(it) }.orEmpty()
             e to e?.let { repo.photos(it) }.orEmpty()
         }
         exp = e; photos = list
@@ -165,6 +173,7 @@ fun ExpedienteScreen(
         exp = exp, photos = photos, snackbar = snackbar,
         onBack = onBack, onZone = onZone, onCompare = onCompare,
         onEdit = { editing = true }, onDelete = { confirmDelete = true }, onConsent = { consentOpen = true }, onScale = { scaleOpen = true },
+        treatments = treatments, onTreatment = { editingTreatment = it ?: com.photomed.app.data.Treatment(at = 0L, product = "") },
         onSequence = onSequence,
         onProtocol = onProtocol, onEditProtocol = onEditProtocol, photoVersion = reload, onPhotosImported = { reload++ }, repo = repo,
         onImportProtocol = { protocolPicker.launch(arrayOf("application/json", "application/zip", "application/octet-stream", "*/*")) },
@@ -193,6 +202,7 @@ fun ExpedienteScreen(
             }
         }
     }
+    pointsFor?.let { t -> InjectionMapOverlay(t) { updated -> pointsFor = null; editingTreatment = updated } }
     }
     importBusy?.let { msg ->
         androidx.compose.ui.window.Dialog(onDismissRequest = {}) {
@@ -223,6 +233,25 @@ fun ExpedienteScreen(
                 }
             }
         )
+    }
+    editingTreatment?.let { t0 ->
+        val cur = current ?: return@let
+        val isNew = t0.at == 0L
+        TreatmentDialog(if (isNew) null else t0, treatments.map { it.product }.distinct(), onDismiss = { editingTreatment = null },
+            onEditPoints = { t -> pointsFor = t; editingTreatment = null },
+            onDelete = if (isNew) null else ({
+                editingTreatment = null
+                scope.launch { withContext(Dispatchers.IO) { repo.deleteTreatment(cur, t0.id) }; reload++ }
+            })) { t ->
+            editingTreatment = null
+            scope.launch {
+                withContext(Dispatchers.IO) { repo.saveTreatment(cur, t); com.photomed.app.data.ControlReminder.scheduleAll(context, repo) }
+                if (t.controlAt != null && android.os.Build.VERSION.SDK_INT >= 33)
+                    notifPermission.launch(android.Manifest.permission.POST_NOTIFICATIONS)
+                reload++
+                snackbar.showSnackbar(t.controlAt?.let { tr("Tratamiento guardado · control el %1\$s", formatDate(it)) } ?: tr("Tratamiento guardado"))
+            }
+        }
     }
     if (scaleOpen && current != null) {
         ScaleDialog(current.hvidMm, onDismiss = { scaleOpen = false }) { mm ->
@@ -290,6 +319,9 @@ fun ExpedienteContent(
     onConsent: () -> Unit = {},
     /** Calibrar la escala del paciente (diámetro del iris). */
     onScale: () -> Unit = {},
+    treatments: List<com.photomed.app.data.Treatment> = emptyList(),
+    /** Registrar (null) o editar un tratamiento. */
+    onTreatment: (com.photomed.app.data.Treatment?) -> Unit = {},
 ) {
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
     var menu by remember { mutableStateOf(false) }
@@ -381,6 +413,7 @@ fun ExpedienteContent(
         ) {
             if (exp != null) {
                 item(span = { GridItemSpan(maxLineSpan) }) { SummaryCard(exp, photos.size, photos.minOfOrNull { it.takenAt }?.takeIf { it > 0L }, onConsent, onScale) }
+                item(span = { GridItemSpan(maxLineSpan) }, key = "tratamientos") { TreatmentsCard(treatments, onAdd = { onTreatment(null) }, onOpen = { onTreatment(it) }) }
             }
             // iniciar una sesión: protocolos (los predefinidos incluidos), plegados si el expediente ya tiene fotos
             item(span = { GridItemSpan(maxLineSpan) }, key = "sesion") {

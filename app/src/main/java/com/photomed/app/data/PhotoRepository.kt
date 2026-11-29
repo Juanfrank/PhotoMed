@@ -89,6 +89,29 @@ class PhotoRepository(
         runCatching { AuditLog.append(dir, action, target, details) }
     }
 
+    fun treatments(exp: Expediente): List<Treatment> = Treatments.read(exp.metaDir)
+    fun treatments(expId: String): List<Treatment> = Treatments.read(File(metaRoot, expId))
+
+    /** Añade o reemplaza (mismo id) un tratamiento; queda en la auditoría. */
+    fun saveTreatment(exp: Expediente, t: Treatment) {
+        val list = treatments(exp)
+        val existed = list.any { it.id == t.id }
+        Treatments.write(exp.metaDir, list.filterNot { it.id == t.id } + t)
+        audit(exp.metaDir, AuditLog.TREATMENT, t.id, mapOf("accion" to if (existed) "editado" else "registrado", "producto" to t.product,
+            "dosis" to "${t.dose} ${t.unit}".trim(), "lote" to t.lot, "fecha" to t.at.toString()))
+    }
+
+    fun deleteTreatment(exp: Expediente, id: String) {
+        Treatments.write(exp.metaDir, treatments(exp).filterNot { it.id == id })
+        audit(exp.metaDir, AuditLog.TREATMENT, id, mapOf("accion" to "borrado"))
+    }
+
+    /** Controles programados de todos los expedientes (para recordarlos y reprogramarlos al reiniciar). */
+    fun upcomingControls(after: Long = 0L): List<Pair<String, Treatment>> =
+        (metaRoot.listFiles() ?: emptyArray()).filter { it.isDirectory }.flatMap { d ->
+            Treatments.read(d).filter { (it.controlAt ?: 0L) > after }.map { d.name to it }
+        }.sortedBy { it.second.controlAt }
+
     /** Diámetro del iris calibrado del expediente [id] (lee solo su expediente.json), o null. */
     fun hvidOf(id: String): Float? = runCatching {
         JSONObject(File(File(metaRoot, id), META).readText()).optDouble("hvidMm", Double.NaN).toFloat().takeIf { !it.isNaN() }

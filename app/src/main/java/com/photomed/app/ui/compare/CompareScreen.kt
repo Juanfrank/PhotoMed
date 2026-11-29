@@ -161,6 +161,8 @@ private enum class Mode(private val labelEs: String, private val shortEs: String
 fun CompareScreen(expId: String, initialZone: Zone?, onBack: () -> Unit, initialSelection: List<String> = emptyList()) {
     val repo = LocalRepository.current
     com.photomed.app.ui.PatientScaleScope(expId)
+    // tratamientos del expediente: las fechas se rotulan «día N» tras el último (recomendación 25)
+    val treatments = remember(expId) { runCatching { repo.treatments(expId) }.getOrDefault(emptyList()) }
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val snackbar = remember { SnackbarHostState() }
@@ -634,7 +636,7 @@ fun CompareScreen(expId: String, initialZone: Zone?, onBack: () -> Unit, initial
                             seq.all { com.photomed.app.align.ConfirmedTraces.of(context, it.uri.toString()) != null }
                     }
                 }
-                val stamps = stampLabels(seq.map { it.takenAt })
+                val stamps = stampLabels(seq, treatments)
                 MetricsPanel(seq.mapIndexed { i, p -> stamps[i] to annots[p.key].orEmpty() }, layersState.value,
                     onClose = { metricsSheet = false }, loading = seq.any { annots[it.key] == null },
                     note = panelNote,
@@ -681,7 +683,7 @@ fun CompareScreen(expId: String, initialZone: Zone?, onBack: () -> Unit, initial
                         color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyLarge)
                 } else {
                     // fecha; con hora y minuto solo en las fotos que comparten día con otra
-                    val stamps = stampLabels(seq.map { it.takenAt })
+                    val stamps = stampLabels(seq, treatments)
                     // orden de presentación de la cuadrícula y lado a lado (índices de seq)
                     val shownOrder = displayOrder(seqKeys, gridOrder, manualOrder).mapNotNull { k -> seq.indexOfFirst { it.key == k }.takeIf { it >= 0 } }
                     fun label(i: Int): String {
@@ -912,7 +914,7 @@ fun CompareScreen(expId: String, initialZone: Zone?, onBack: () -> Unit, initial
                 contentPadding = PaddingValues(horizontal = Md3Spacing.marginCompact, vertical = Md3Spacing.s2),
                 horizontalArrangement = Arrangement.spacedBy(Md3Spacing.s2),
             ) {
-                val stripStamps = stampLabels(visible.map { it.takenAt }).let { l -> visible.indices.associate { visible[it].key to l[it] } }
+                val stripStamps = stampLabels(visible, treatments).let { l -> visible.indices.associate { visible[it].key to l[it] } }
                 items(visible, key = { it.key }) { p ->
                     val isSel = p.key in selected
                     val order = seqKeys.indexOf(p.key).takeIf { it >= 0 }?.let { it + 1 }
@@ -1125,7 +1127,7 @@ fun CompareScreen(expId: String, initialZone: Zone?, onBack: () -> Unit, initial
         val shown = seq.mapNotNull { p -> resultOf(p)?.let { p.key to it } }.toMap()
         // las fotos como se ven (alineación, recorte, color y orientación), sin trazos ni medidas
         val imgs by androidx.compose.runtime.produceState<List<Pair<android.graphics.Bitmap, String>>?>(null, seq) {
-            val labels = stampLabels(seq.map { it.takenAt })
+            val labels = stampLabels(seq, treatments)
             value = seq.mapIndexedNotNull { i, p ->
                 runCatching { CompareExport.render(context, p, shown[p.key], shownColors[p.key], width = 1080, crop = effectiveCrop(),
                     orient = com.photomed.app.align.ImageEdit(viewRot, viewMirror), view = ViewLayers(diagram = false, notes = false, overlay = false)) }
@@ -1148,7 +1150,7 @@ fun CompareScreen(expId: String, initialZone: Zone?, onBack: () -> Unit, initial
             onDismiss = { exportSheet = false },
             // vista previa del GIF: las fotos ajustadas (alineación, recorte, color) en tamaño reducido
             loadPreview = { pv ->
-                val labels = stampLabels(seq.map { it.takenAt })
+                val labels = stampLabels(seq, treatments)
                 seq.mapIndexed { i, p ->
                     val d = labels[i]
                     CompareExport.render(context, p, shown[p.key], shownColors[p.key], width = 300, crop = effectiveCrop(),
@@ -1166,10 +1168,10 @@ fun CompareScreen(expId: String, initialZone: Zone?, onBack: () -> Unit, initial
                 val r = CompareExport.build(context, repo, seq, shown, shownColors,
                     individual = ch.kind == ExportKind.INDIVIDUAL, grid = ch.kind == ExportKind.GRID, anonymize = anonymize, dir = dir,
                     onProgress = progress, side = ch.kind == ExportKind.SIDE, gif = ch.gif.takeIf { ch.kind.animated }, mp4 = ch.kind == ExportKind.MP4, watermark = ch.watermark,
-                    gifTiming = ch.timing, crop = effectiveCrop(), labels = stampLabels(seq.map { it.takenAt }), order = order,
+                    gifTiming = ch.timing, crop = effectiveCrop(), labels = stampLabels(seq, treatments), order = order,
                     annots = exportAnnots, layers = if (ch.findings) diagram else diagram - com.photomed.app.align.SkinLesions.LAYERS.toSet(),
                     annotAlpha = annotAlpha.value, orient = com.photomed.app.align.ImageEdit(viewRot, viewMirror), view = ch.view, ink = exportInk, coverEyes = ch.coverEyes,
-                    document = ch.kind.takeIf { it.document },
+                    document = ch.kind.takeIf { it.document }, treatments = treatments,
                     patientLine = e?.takeIf { !anonymize }?.let { x -> listOfNotNull(x.patientName, x.recordNumber.takeIf { it.isNotBlank() }?.let { tr("Exp. %1\$s", it) }).joinToString(" · ") },
                     trace = listOfNotNull(if (shown.isNotEmpty()) tr("fotos alineadas a la referencia") else tr("fotos sin alinear"),
                         if (shownColors.isNotEmpty()) tr("color igualado") else null, if (effectiveCrop() != null) tr("recorte común") else null) +

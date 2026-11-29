@@ -118,6 +118,19 @@ fun stampLabels(times: List<Long>): List<String> {
     }
 }
 
+/**
+ * Fechas con el día desde el último tratamiento anterior de esa zona (recomendación 25): «12 mar · día 14 (Toxina)»;
+ * «día 0» el mismo día. Sin tratamientos, como [stampLabels].
+ */
+fun stampLabels(photos: List<com.photomed.app.data.Photo>, treatments: List<com.photomed.app.data.Treatment>): List<String> =
+    stampLabels(photos.map { it.takenAt }).mapIndexed { i, base ->
+        val p = photos[i]
+        com.photomed.app.data.Treatments.lastBefore(treatments, p.takenAt, p.zone)?.let { t ->
+            val n = com.photomed.app.data.Treatments.dayN(t, p.takenAt)
+            if (n < 0) base else "$base · " + tr("día %1\$d (%2\$s)", n, t.product)
+        } ?: base
+    }
+
 /** Orden de las fotos en la cuadrícula y lado a lado (solo presentación: no cambia la referencia). */
 enum class GridOrder(private val labelEs: String) {
     OLDEST_FIRST(trn("Fecha: antigua primero")), NEWEST_FIRST(trn("Fecha: reciente primero")), MANUAL(trn("Manual (arrastrar)"));

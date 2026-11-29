@@ -85,6 +85,8 @@ object Report {
         /** Trazabilidad: versión de la app, escala, alineación y color. */
         val trace: List<String>,
         val forPatient: Boolean,
+        /** Tratamientos registrados entre las fechas (recomendación 25 y 34), una línea cada uno. */
+        val treatments: List<String> = emptyList(),
     )
 
     /** Destino de las páginas (el PDF; en las pruebas, mapas de bits). */
@@ -156,6 +158,11 @@ object Report {
                 cv.drawText(name, x + 11f, y + 9f, small); x += w
             }
             y += 18f
+        }
+        if (c.treatments.isNotEmpty()) {
+            para(tr("Tratamientos registrados"), bold)
+            c.treatments.forEach { para("• $it", text, 2f) }
+            y += 6f
         }
         if (c.forPatient) {
             val groups = c.rows.groupBy { it.name }.mapNotNull { (n, r) -> plain(r)?.let { n to it } }

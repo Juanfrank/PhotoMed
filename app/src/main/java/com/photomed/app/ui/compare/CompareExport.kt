@@ -399,6 +399,8 @@ object CompareExport {
         patientLine: String? = null,
         /** Trazabilidad del informe (alineación, color, recorte). */
         trace: List<String> = emptyList(),
+        /** Tratamientos del expediente (los de la zona hasta la última foto entran en el informe). */
+        treatments: List<com.photomed.app.data.Treatment> = emptyList(),
     ): Result {
         dir.mkdirs()
         val files = mutableListOf<File>(); var failed = 0; var eyesMissed = 0
@@ -474,12 +476,25 @@ object CompareExport {
                     legend = layers.filter { l -> visible.any { it.layer == l } }.map { it.label to com.photomed.app.ui.camera.annotColor(it).toArgbInt() },
                     trace = listOf(tr("Generado: %1\$s", formatDate(System.currentTimeMillis())), "PhotoMed " + com.photomed.app.BuildConfig.VERSION_NAME) +
                         listOfNotNull(scale?.let { tr("escala: %1\$s", scaleLabel(it)) }) + trace,
-                    forPatient = patient)
+                    forPatient = patient,
+                    treatments = treatmentLines(treatments, seq, patient))
                 files += File(dir, "PhotoMed_${zone}_${if (patient) "informe_paciente" else "informe"}_$stamp.pdf").also { com.photomed.app.export.Report.pdf(content, it) }
             }
         }
         onProgress(seq.size, seq.size)
         return Result(files, failed, eyesMissed)
+    }
+
+    /** Tratamientos de la zona hasta la última foto, una línea por tratamiento (el del paciente, sin lote ni puntos). */
+    fun treatmentLines(list: List<com.photomed.app.data.Treatment>, seq: List<Photo>, patient: Boolean): List<String> {
+        val zone = seq.firstOrNull()?.zone ?: return emptyList()
+        val end = seq.maxOf { it.takenAt } + 43_200_000L
+        return list.filter { it.at <= end && (it.zones.isEmpty() || zone in it.zones) }.sortedBy { it.at }.map { t ->
+            listOfNotNull(formatDate(t.at), t.product, "${t.dose} ${t.unit}".trim().takeIf { it.isNotEmpty() },
+                t.lot.takeIf { !patient && it.isNotBlank() }?.let { tr("lote %1\$s", it) },
+                t.points.takeIf { !patient && it.isNotEmpty() }?.let { com.photomed.app.ui.expediente.injectionSummary(t) },
+                t.scales.takeIf { !patient && it.isNotEmpty() }?.entries?.joinToString(", ") { "${it.key} ${it.value}" }).joinToString(" · ")
+        }
     }
 
     /** Guarda los archivos en la galería (subálbum Exportadas del expediente). */
