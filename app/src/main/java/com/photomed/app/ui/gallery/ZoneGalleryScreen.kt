@@ -118,6 +118,8 @@ fun ZoneGalleryScreen(
     }
     BackHandler(enabled = selecting) { selection = emptyList() }
 
+    var confirmed by remember { mutableStateOf(emptySet<String>()) }
+    var treatments by remember { mutableStateOf(emptyList<com.photomed.app.data.Treatment>()) }
     LaunchedEffect(expId, zone, reload) {
         // Lectura en IO con variables locales; el estado de Compose se actualiza en el hilo principal.
         val (e, list) = withContext(Dispatchers.IO) {
@@ -125,6 +127,12 @@ fun ZoneGalleryScreen(
             e to e?.let { repo.photos(it, zone) }.orEmpty().reversed()
         }
         exp = e; photos = list
+        // insignias (recomendación 35): trazos confirmados y día desde el tratamiento
+        val (conf, tr0) = withContext(Dispatchers.IO) {
+            list.filter { com.photomed.app.align.ConfirmedTraces.confirmedLocally(context, it.uri.toString()) }.map { it.key }.toSet() to
+                runCatching { repo.treatments(expId) }.getOrDefault(emptyList())
+        }
+        confirmed = conf; treatments = tr0
         // Quitar de la selección las fotos que ya no existen.
         val keys = photos.orEmpty().map { it.key }.toSet()
         selection = selection.filter { it in keys }
@@ -222,7 +230,10 @@ fun ZoneGalleryScreen(
             byDay.forEach { (_, dayPhotos) ->
                 item(span = { GridItemSpan(maxLineSpan) }) {
                     val days = TimeUnit.MILLISECONDS.toDays(dayPhotos.first().takenAt - first)
-                    SectionHeader(formatDayHeader(dayPhotos.first().takenAt) + if (days > 0) tr(" · día %1\$d", days) else tr(" · basal"))
+                    val t0 = dayPhotos.first().takenAt
+                    val tx = com.photomed.app.data.Treatments.lastBefore(treatments, t0, zone)
+                    SectionHeader(formatDayHeader(t0) + (tx?.let { tr(" · día %1\$d tras %2\$s", com.photomed.app.data.Treatments.dayN(it, t0), it.product) }
+                        ?: if (days > 0) tr(" · día %1\$d", days) else tr(" · basal")))
                 }
                 items(dayPhotos, key = { it.key }) { photo ->
                     val isSel = photo.key in selection
@@ -249,6 +260,8 @@ fun ZoneGalleryScreen(
                             color = Color.White, style = MaterialTheme.typography.labelSmall,
                             modifier = Modifier.align(Alignment.BottomStart).padding(4.dp)
                                 .background(Color(0xAA000000), MaterialTheme.shapes.extraSmall).padding(horizontal = 4.dp, vertical = 1.dp))
+                        if (photo.key in confirmed) Icon(Icons.Filled.CheckCircle, tr("Trazos confirmados"), tint = Color.White,
+                            modifier = Modifier.align(Alignment.TopEnd).padding(4.dp).size(18.dp).background(Color(0x99000000), CircleShape))
                         if (selecting) {
                             Icon(
                                 if (isSel) Icons.Filled.CheckCircle else Icons.Outlined.Circle, null,

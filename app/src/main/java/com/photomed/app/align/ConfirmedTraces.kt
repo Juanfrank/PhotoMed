@@ -184,6 +184,9 @@ object ConfirmedTraces {
     private fun key(uri: String) = MessageDigest.getInstance("SHA-1").digest(uri.toByteArray()).joinToString("") { "%02x".format(it) }
     private fun file(context: Context, uri: String) = File(dir(context), key(uri) + ".json")
 
+    /** Hay trazos confirmados en la copia de la app (comprobación rápida, sin leer la foto): para las insignias. */
+    fun confirmedLocally(context: Context, uri: String): Boolean = file(context, uri).exists()
+
     /** Tamaño máximo del JSON en el XMP (un bloque APP1 de JPEG admite ~64 kB). */
     const val XMP_MAX = 48_000
 

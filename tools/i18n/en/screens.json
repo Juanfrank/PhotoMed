@@ -667,5 +667,10 @@
   "Sin ella no se puede restaurar: no hay forma de recuperarla.": "Without it the backup can't be restored: there is no way to recover it.",
   "Contraseña (mín. %1$d caracteres)": "Password (min. %1$d characters)",
   "Repetir la contraseña": "Repeat the password",
-  "Datos y copias de seguridad": "Data and backups"
+  "Datos y copias de seguridad": "Data and backups",
+  "Ordenar: %1$s": "Sort: %1$s",
+  "1 toma pendiente": "1 pending shot",
+  "%1$d tomas pendientes": "%1$d pending shots",
+  " · día %1$d tras %2$s": " · day %1$d after %2$s",
+  "Trazos confirmados": "Confirmed traces"
 }

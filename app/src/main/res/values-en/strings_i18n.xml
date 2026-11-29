@@ -729,6 +729,7 @@
     <string name="t_72167b873ba7" formatted="false">Upper-arm thickness / its length, %</string>
     <string name="t_7243410808b9" formatted="false">Forehead</string>
     <string name="t_72897329cff3" formatted="false">Grade (0–5)</string>
+    <string name="t_728a9c36eeb5" formatted="false">Sort: %1$s</string>
     <string name="t_735083a35c5c" formatted="false">crow\'s feet</string>
     <string name="t_73676362f60a" formatted="false">Raise your eyebrows as high as you can, as if surprised</string>
     <string name="t_738a2619c3e1" formatted="false">Draw the fold…</string>
@@ -938,6 +939,7 @@
     <string name="t_920799aabec1" formatted="false">Failed: %1$s</string>
     <string name="t_9272bf0b27dd" formatted="false">hips, gluteal folds and thighs</string>
     <string name="t_92b6ccb678fa" formatted="false">Central forehead / interpupillary</string>
+    <string name="t_92bbacecbadf" formatted="false">1 pending shot</string>
     <string name="t_93006046bd18" formatted="false">Create</string>
     <string name="t_9324907d3d1a" formatted="false">mesoprosopic (medium)</string>
     <string name="t_9329529253cb" formatted="false">After · %1$s</string>
@@ -1013,6 +1015,7 @@
     <string name="t_a0e566cc4969" formatted="false">Rename</string>
     <string name="t_a0eacbeb1067" formatted="false">Could not align: %1$s</string>
     <string name="t_a10ca89ecc37" formatted="false">Albums without the patient\'s name</string>
+    <string name="t_a1201e4fc6a9" formatted="false">Confirmed traces</string>
     <string name="t_a1e2bf1981b7" formatted="false">Upper third (hair → brows), mm</string>
     <string name="t_a1e56a034b63" formatted="false">nasal base</string>
     <string name="t_a1e9db9161f2" formatted="false">Width at 50 % (middle)</string>
@@ -1368,6 +1371,7 @@
     <string name="t_d57eb960ad9c" formatted="false">If the app closes due to an error, it is logged here (without photos or patient data).</string>
     <string name="t_d598fe776cd3" formatted="false">Nipple height difference, % of trunk</string>
     <string name="t_d5c3f269482e" formatted="false">%1$d below threshold (aligned in Compare)</string>
+    <string name="t_d61b26a44d3f" formatted="false">" · day %1$d after %2$s"</string>
     <string name="t_d6adbcd82421" formatted="false">Face height (nasion → chin), mm</string>
     <string name="t_d6f96b1aded2" formatted="false">Move</string>
     <string name="t_d70a41158d8d" formatted="false">Straighten your head</string>
@@ -1573,6 +1577,7 @@
     <string name="t_f52b75fee096" formatted="false">1 photo</string>
     <string name="t_f52e34a016c5" formatted="false">Mark injection points</string>
     <string name="t_f56d196357fb" formatted="false">Area</string>
+    <string name="t_f570a9f1e47c" formatted="false">%1$d pending shots</string>
     <string name="t_f5de73640de0" formatted="false">Add at least one shot</string>
     <string name="t_f6035f28511e" formatted="false">nose and lips</string>
     <string name="t_f649a0b0ac5c" formatted="false">Clear all annotations</string>

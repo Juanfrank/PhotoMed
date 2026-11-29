@@ -729,6 +729,7 @@
     <string name="t_72167b873ba7" formatted="false">Grosor del brazo / su largo, %</string>
     <string name="t_7243410808b9" formatted="false">Frente</string>
     <string name="t_72897329cff3" formatted="false">Grado (0–5)</string>
+    <string name="t_728a9c36eeb5" formatted="false">Ordenar: %1$s</string>
     <string name="t_735083a35c5c" formatted="false">patas de gallo</string>
     <string name="t_73676362f60a" formatted="false">Levante las cejas al máximo, como sorprendido</string>
     <string name="t_738a2619c3e1" formatted="false">Dibuje el surco…</string>
@@ -938,6 +939,7 @@
     <string name="t_920799aabec1" formatted="false">No se pudo: %1$s</string>
     <string name="t_9272bf0b27dd" formatted="false">caderas, pliegues glúteos y muslos</string>
     <string name="t_92b6ccb678fa" formatted="false">Frente central / interpupilar</string>
+    <string name="t_92bbacecbadf" formatted="false">1 toma pendiente</string>
     <string name="t_93006046bd18" formatted="false">Crear</string>
     <string name="t_9324907d3d1a" formatted="false">mesoprosopo (medio)</string>
     <string name="t_9329529253cb" formatted="false">Después · %1$s</string>
@@ -1013,6 +1015,7 @@
     <string name="t_a0e566cc4969" formatted="false">Renombrar</string>
     <string name="t_a0eacbeb1067" formatted="false">No se pudo alinear: %1$s</string>
     <string name="t_a10ca89ecc37" formatted="false">Álbumes sin el nombre del paciente</string>
+    <string name="t_a1201e4fc6a9" formatted="false">Trazos confirmados</string>
     <string name="t_a1e2bf1981b7" formatted="false">Tercio superior (pelo → cejas), mm</string>
     <string name="t_a1e56a034b63" formatted="false">base nasal</string>
     <string name="t_a1e9db9161f2" formatted="false">Ancho al 50 % (medio)</string>
@@ -1368,6 +1371,7 @@
     <string name="t_d57eb960ad9c" formatted="false">Si la app se cierra por un error, queda registrado aquí (sin fotos ni datos del paciente).</string>
     <string name="t_d598fe776cd3" formatted="false">Diferencia de altura de los pezones, % del tronco</string>
     <string name="t_d5c3f269482e" formatted="false">%1$d bajo el umbral (se alinean en Comparar)</string>
+    <string name="t_d61b26a44d3f" formatted="false">" · día %1$d tras %2$s"</string>
     <string name="t_d6adbcd82421" formatted="false">Altura facial (nasion → mentón), mm</string>
     <string name="t_d6f96b1aded2" formatted="false">Mover</string>
     <string name="t_d70a41158d8d" formatted="false">Enderece la cabeza</string>
@@ -1573,6 +1577,7 @@
     <string name="t_f52b75fee096" formatted="false">1 foto</string>
     <string name="t_f52e34a016c5" formatted="false">Marcar puntos de inyección</string>
     <string name="t_f56d196357fb" formatted="false">Zona</string>
+    <string name="t_f570a9f1e47c" formatted="false">%1$d tomas pendientes</string>
     <string name="t_f5de73640de0" formatted="false">Añada al menos una toma</string>
     <string name="t_f6035f28511e" formatted="false">nariz y labios</string>
     <string name="t_f649a0b0ac5c" formatted="false">Borrar todas las anotaciones</string>

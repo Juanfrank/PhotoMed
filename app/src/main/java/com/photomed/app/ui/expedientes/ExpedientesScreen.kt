@@ -7,6 +7,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.border
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.semantics
 import android.Manifest
@@ -321,7 +322,21 @@ fun ExpedientesTable(list: List<Expediente>, summaries: Map<String, com.photomed
                 modifier = mod.clickable(onClickLabel = tr("Ordenar por %1\$s", s.label)) { if (sort == s) asc = !asc else { sort = s; asc = s == ExpSort.NAME } }
                     .padding(vertical = 6.dp))
         }
-        androidx.compose.foundation.layout.Row(Modifier.fillMaxWidth().padding(start = Md3Spacing.marginCompact, end = 8.dp, top = 4.dp),
+        // teléfono (< 600 dp): filas compactas con el orden en un menú (recomendación 35); tableta: tabla con columnas
+        val compact = androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp < 600
+        if (compact) androidx.compose.foundation.layout.Row(Modifier.fillMaxWidth().padding(horizontal = Md3Spacing.marginCompact),
+            verticalAlignment = Alignment.CenterVertically) {
+            var sortMenu by remember { mutableStateOf(false) }
+            Box {
+                androidx.compose.material3.TextButton(onClick = { sortMenu = true }) {
+                    Text(tr("Ordenar: %1\$s", sort.label) + if (asc) " ▲" else " ▼", style = MaterialTheme.typography.labelLarge)
+                }
+                androidx.compose.material3.DropdownMenu(sortMenu, { sortMenu = false }) {
+                    ExpSort.entries.forEach { o -> androidx.compose.material3.DropdownMenuItem(text = { Text(o.label) }, onClick = {
+                        if (sort == o) asc = !asc else { sort = o; asc = o == ExpSort.NAME }; sortMenu = false }) }
+                }
+            }
+        } else androidx.compose.foundation.layout.Row(Modifier.fillMaxWidth().padding(start = Md3Spacing.marginCompact, end = 8.dp, top = 4.dp),
             verticalAlignment = Alignment.CenterVertically) {
             androidx.compose.foundation.layout.Spacer(Modifier.width(52.dp))
             head(ExpSort.NAME, Modifier.weight(1f), TextAlign.Start)
@@ -357,11 +372,26 @@ fun ExpedientesTable(list: List<Expediente>, summaries: Map<String, com.photomed
                         else Avatar(exp.patientName)
                     }
                     androidx.compose.foundation.layout.Spacer(Modifier.width(8.dp))
-                    Column(Modifier.weight(1f)) {
+                    if (compact) Column(Modifier.weight(1f)) {
+                        Text(exp.patientName.ifBlank { tr("(sin nombre)") }, style = MaterialTheme.typography.bodyLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(listOfNotNull(exp.recordNumber.takeIf { it.isNotBlank() }?.let { tr("Exp. %1\$s", it) },
+                            if (n == 1) tr("1 foto") else tr("%1\$d fotos", n), last?.let { formatDate(it) }).joinToString(" · "),
+                            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        val pend = s?.pendingShots ?: 0
+                        val tags = listOfNotNull(
+                            (if (pend == 1) tr("1 toma pendiente") else tr("%1\$d tomas pendientes", pend)).takeIf { pend > 0 }?.let { it to MaterialTheme.colorScheme.tertiary },
+                            tr("sin consentimiento").takeIf { !exp.consent }?.let { it to MaterialTheme.colorScheme.error })
+                        if (tags.isNotEmpty()) androidx.compose.foundation.layout.Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.padding(top = 2.dp)) {
+                            tags.forEach { (t, c) -> Text(t, style = MaterialTheme.typography.labelSmall, color = c,
+                                modifier = Modifier.border(1.dp, c.copy(alpha = 0.5f), MaterialTheme.shapes.extraSmall).padding(horizontal = 6.dp, vertical = 1.dp)) }
+                        }
+                    }
+                    if (!compact) Column(Modifier.weight(1f)) {
                         Text(exp.patientName.ifBlank { tr("(sin nombre)") }, style = MaterialTheme.typography.bodyMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
                         Text(listOfNotNull(exp.recordNumber.takeIf { it.isNotBlank() }?.let { tr("Exp. %1\$s", it) }, if (!exp.consent) tr("sin consentimiento") else null)
                             .joinToString(" · "), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2)
                     }
+                    if (!compact) {
                     Text("$n", style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.End, modifier = Modifier.width(40.dp))
                     Text(s?.angles?.toString() ?: "…", style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.End, modifier = Modifier.width(52.dp))
                     Text(last?.let { formatDate(it) } ?: "—", style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.End, maxLines = 2,
@@ -371,6 +401,7 @@ fun ExpedientesTable(list: List<Expediente>, summaries: Map<String, com.photomed
                         style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.End, maxLines = 2,
                         color = if (pend > 0) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.width(66.dp))
+                    }
                 }
                 HorizontalDivider(Modifier.padding(start = 64.dp), color = MaterialTheme.colorScheme.outlineVariant)
             }
