@@ -34,6 +34,22 @@ object BuiltInProtocols {
     private const val SEEDED_V2 = "protocols_builtin_v2"
     private const val FIRST_V2 = 7
 
+    private const val SEEDED_V3 = "protocols_builtin_v3"
+    const val CELLULITE_ID = "predefinido-celulitis"
+
+    /**
+     * Celulitis en reposo y en contracción (recomendación 44): la misma zona dos veces, relajada y contraída (o con
+     * pellizco suave), con la misma luz rasante; documenta la textura, no la gradúa.
+     */
+    fun cellulite(): Protocol = Protocol(id = CELLULITE_ID, name = tr("Celulitis: reposo y contracción"), steps = listOf(
+        ProtocolDefaults.step(Zone.GLUTES, threshold = LiveMatch.DEFAULT_THRESHOLD).copy(label = tr("Glúteos en reposo")),
+        ProtocolDefaults.step(Zone.GLUTES, threshold = LiveMatch.DEFAULT_THRESHOLD).copy(label = tr("Glúteos contraídos"),
+            instructions = tr("Pida que apriete los glúteos (o un pellizco suave), misma distancia y luz.")),
+        ProtocolDefaults.step(Zone.LEGS, threshold = LiveMatch.DEFAULT_THRESHOLD).copy(label = tr("Muslos en reposo")),
+        ProtocolDefaults.step(Zone.LEGS, threshold = LiveMatch.DEFAULT_THRESHOLD).copy(label = tr("Muslos contraídos"),
+            instructions = tr("Pida que contraiga los muslos (o un pellizco suave), misma distancia y luz.")),
+    ))
+
     /** Protocolo de [zones] en orden, una foto por zona, con la coincidencia, la luz y el disparo por defecto. */
     fun of(name: String, zones: List<Zone>, id: String? = null): Protocol {
         val steps = zones.map { ProtocolDefaults.step(it, threshold = LiveMatch.DEFAULT_THRESHOLD) }
@@ -49,6 +65,10 @@ object BuiltInProtocols {
                 if (i >= FIRST_V2 && Protocols.get(context, id) == null) Protocols.save(context, of(tr(name), zones, id))
             }
             prefs.edit().putBoolean(SEEDED_V2, true).apply()
+        }
+        if (!prefs.getBoolean(SEEDED_V3, false)) {
+            if (Protocols.get(context, CELLULITE_ID) == null) Protocols.save(context, cellulite())
+            prefs.edit().putBoolean(SEEDED_V3, true).apply()
         }
         if (prefs.getBoolean(SEEDED, false)) return
         ALL.forEachIndexed { i, (name, zones) ->

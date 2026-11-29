@@ -101,6 +101,12 @@ class PhotoRepository(
     /** Anota en la auditoría de [id] (para operaciones fuera del repositorio: copias, cambio de almacenamiento). */
     fun auditOf(id: String, action: String, details: Map<String, String> = emptyMap()) = audit(metaDirOf(id), action, id, details)
 
+    fun skinRecord(exp: Expediente): SkinRecord = SkinRecord.read(exp.metaDir)
+    fun saveSkinRecord(exp: Expediente, r: SkinRecord) {
+        SkinRecord.write(exp.metaDir, r.copy(updatedAt = System.currentTimeMillis()))
+        audit(exp.metaDir, AuditLog.SKIN_RECORD, exp.id)
+    }
+
     fun treatments(exp: Expediente): List<Treatment> = Treatments.read(exp.metaDir)
     fun treatments(expId: String): List<Treatment> = Treatments.read(File(metaRoot, expId))
 

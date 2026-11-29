@@ -119,6 +119,9 @@ fun ExpedienteScreen(
     var editing by remember { mutableStateOf(false) }
     var consentOpen by remember { mutableStateOf(false) }
     var scaleOpen by remember { mutableStateOf(false) }
+    // ficha dermatológica (recomendación 44)
+    var skin by remember { mutableStateOf(com.photomed.app.data.SkinRecord()) }
+    var skinOpen by remember { mutableStateOf(false) }
     // tratamientos (recomendación 25): lista y el que se edita (Treatment(at = 0) = nuevo)
     var treatments by remember { mutableStateOf<List<com.photomed.app.data.Treatment>>(emptyList()) }
     var editingTreatment by remember { mutableStateOf<com.photomed.app.data.Treatment?>(null) }
@@ -158,6 +161,7 @@ fun ExpedienteScreen(
         val (e, list) = withContext(Dispatchers.IO) {
             val e = repo.getExpediente(expId)
             treatments = e?.let { repo.treatments(it) }.orEmpty()
+            skin = e?.let { repo.skinRecord(it) } ?: com.photomed.app.data.SkinRecord()
             e to e?.let { repo.photos(it) }.orEmpty()
         }
         exp = e; photos = list
@@ -173,7 +177,7 @@ fun ExpedienteScreen(
     ExpedienteContent(
         exp = exp, photos = photos, snackbar = snackbar,
         onBack = onBack, onZone = onZone, onCompare = onCompare,
-        onEdit = { editing = true }, onDelete = { confirmDelete = true }, onConsent = { consentOpen = true }, onScale = { scaleOpen = true },
+        onEdit = { editing = true }, onDelete = { confirmDelete = true }, onConsent = { consentOpen = true }, onScale = { scaleOpen = true }, skin = skin, onSkin = { skinOpen = true },
         onPatientExport = {
             val e = exp
             if (e != null) scope.launch {
@@ -269,6 +273,12 @@ fun ExpedienteScreen(
             }
         }
     }
+    if (skinOpen && current != null) {
+        SkinRecordDialog(skin, onDismiss = { skinOpen = false }) { rec ->
+            skinOpen = false
+            scope.launch { withContext(Dispatchers.IO) { repo.saveSkinRecord(current, rec) }; reload++ }
+        }
+    }
     if (scaleOpen && current != null) {
         ScaleDialog(current.hvidMm, onDismiss = { scaleOpen = false }) { mm ->
             scaleOpen = false
@@ -335,6 +345,8 @@ fun ExpedienteContent(
     onConsent: () -> Unit = {},
     /** Calibrar la escala del paciente (diámetro del iris). */
     onScale: () -> Unit = {},
+    skin: com.photomed.app.data.SkinRecord = com.photomed.app.data.SkinRecord(),
+    onSkin: () -> Unit = {},
     treatments: List<com.photomed.app.data.Treatment> = emptyList(),
     /** Registrar (null) o editar un tratamiento. */
     onTreatment: (com.photomed.app.data.Treatment?) -> Unit = {},
@@ -435,7 +447,7 @@ fun ExpedienteContent(
             verticalArrangement = Arrangement.spacedBy(Md3Spacing.s3),
         ) {
             if (exp != null) {
-                item(span = { GridItemSpan(maxLineSpan) }) { SummaryCard(exp, photos.size, photos.minOfOrNull { it.takenAt }?.takeIf { it > 0L }, onConsent, onScale) }
+                item(span = { GridItemSpan(maxLineSpan) }) { SummaryCard(exp, photos.size, photos.minOfOrNull { it.takenAt }?.takeIf { it > 0L }, onConsent, onScale, skin, onSkin) }
                 item(span = { GridItemSpan(maxLineSpan) }, key = "tratamientos") { TreatmentsCard(treatments, onAdd = { onTreatment(null) }, onOpen = { onTreatment(it) }) }
             }
             // iniciar una sesión: protocolos (los predefinidos incluidos), plegados si el expediente ya tiene fotos
@@ -522,7 +534,8 @@ private fun TemplateNameDialog(onDismiss: () -> Unit, onSave: (String) -> Unit) 
 }
 
 @Composable
-private fun SummaryCard(exp: Expediente, count: Int, firstPhoto: Long?, onConsent: () -> Unit = {}, onScale: () -> Unit = {}) {
+private fun SummaryCard(exp: Expediente, count: Int, firstPhoto: Long?, onConsent: () -> Unit = {}, onScale: () -> Unit = {},
+                        skin: com.photomed.app.data.SkinRecord = com.photomed.app.data.SkinRecord(), onSkin: () -> Unit = {}) {
     // una línea (número, fotos, consentimiento); al tocarla, las notas y el álbum
     var open by remember { mutableStateOf(false) }
     androidx.compose.material3.OutlinedCard(Modifier.fillMaxWidth().clickable(onClickLabel = if (open) tr("Ocultar detalles") else tr("Ver detalles")) { open = !open }) {
@@ -553,6 +566,11 @@ private fun SummaryCard(exp: Expediente, count: Int, firstPhoto: Long?, onConsen
                     androidx.compose.material3.TextButton(onClick = onConsent) {
                         Text(if (exp.consent) tr("Ver consentimiento") else tr("Registrar consentimiento"))
                     }
+                }
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(if (skin.empty) tr("Ficha dermatológica sin rellenar") else tr("Ficha: %1\$s", skin.summary()), style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f))
+                    androidx.compose.material3.TextButton(onClick = onSkin) { Text(if (skin.empty) tr("Rellenar") else tr("Editar")) }
                 }
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(exp.hvidMm?.let { tr("Escala: iris del paciente, %1\$s mm", String.format(java.util.Locale.getDefault(), "%.1f", it)) }

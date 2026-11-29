@@ -62,6 +62,9 @@ fun TreatmentsCard(list: List<Treatment>, onAdd: () -> Unit, onOpen: (Treatment)
     }
 }
 
+/** Satisfacción que indica el propio paciente (1 nada … 5 mucho), recomendación 44. */
+val SATISFACTION = com.photomed.app.i18n.trn("Satisfacción del paciente")
+
 /** Días de control habituales tras el tratamiento. */
 val CONTROL_DAYS = listOf(7, 14, 30, 90)
 
@@ -136,9 +139,9 @@ fun TreatmentDialog(initial: Treatment?, previousProducts: List<String>, onDismi
 @Composable
 fun ScalesEditor(scales: Map<String, String>, onChange: (Map<String, String>) -> Unit) {
     Text(tr("Escalas (valoración del profesional)"), style = MaterialTheme.typography.titleSmall)
-    listOf("GAIS", "WSRS").forEach { name ->
+    listOf("GAIS", "WSRS", SATISFACTION).forEach { name ->
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(name, Modifier.padding(end = 8.dp), style = MaterialTheme.typography.bodyMedium)
+            Text(tr(name), Modifier.padding(end = 8.dp), style = MaterialTheme.typography.bodyMedium)
             // fila simple: un FlowRow dentro de una Row entra en bucle de medida en los diálogos (medida intrínseca)
             Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 (1..5).forEach { v ->
@@ -148,7 +151,7 @@ fun ScalesEditor(scales: Map<String, String>, onChange: (Map<String, String>) ->
         }
     }
     var other by remember { mutableStateOf("") }; var otherVal by remember { mutableStateOf("") }
-    scales.filterKeys { it != "GAIS" && it != "WSRS" }.forEach { (k, v) ->
+    scales.filterKeys { it != "GAIS" && it != "WSRS" && it != SATISFACTION }.forEach { (k, v) ->
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text("$k: $v", Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
             TextButton(onClick = { onChange(scales - k) }) { Text(tr("Quitar")) }
@@ -160,4 +163,39 @@ fun ScalesEditor(scales: Map<String, String>, onChange: (Map<String, String>) ->
         TextButton(onClick = { onChange(scales + (other.trim() to otherVal.trim())); other = ""; otherVal = "" },
             enabled = other.isNotBlank() && otherVal.isNotBlank()) { Text(tr("Añadir")) }
     }
+}
+
+/** Ficha dermatológica (recomendación 44): la anota el profesional. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun SkinRecordDialog(initial: com.photomed.app.data.SkinRecord, onDismiss: () -> Unit, onSave: (com.photomed.app.data.SkinRecord) -> Unit) {
+    var r by remember { mutableStateOf(initial) }
+    AlertDialog(onDismissRequest = onDismiss,
+        title = { Text(tr("Ficha dermatológica")) },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(tr("Fototipo (Fitzpatrick)"), style = MaterialTheme.typography.titleSmall)
+                Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    (1..6).forEach { v -> FilterChip(r.phototype == v, { r = r.copy(phototype = if (r.phototype == v) null else v) },
+                        label = { Text(com.photomed.app.data.SkinRecord.ROMAN[v]) }) }
+                }
+                Text(tr("Envejecimiento (Glogau)"), style = MaterialTheme.typography.titleSmall)
+                Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    (1..4).forEach { v -> FilterChip(r.glogau == v, { r = r.copy(glogau = if (r.glogau == v) null else v) },
+                        label = { Text(com.photomed.app.data.SkinRecord.ROMAN[v]) }) }
+                }
+                Text(tr("Tipo de piel"), style = MaterialTheme.typography.titleSmall)
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    com.photomed.app.data.SkinRecord.SKIN_TYPES.forEach { t -> FilterChip(r.skinType == t, { r = r.copy(skinType = if (r.skinType == t) "" else t) }, label = { Text(tr(t)) }) }
+                }
+                Text(tr("Precauciones"), style = MaterialTheme.typography.titleSmall)
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    com.photomed.app.data.SkinRecord.FLAGS.forEach { f -> FilterChip(f in r.flags, { r = r.copy(flags = if (f in r.flags) r.flags - f else r.flags + f) }, label = { Text(tr(f)) }) }
+                }
+                OutlinedTextField(r.allergies, { r = r.copy(allergies = it.take(200)) }, Modifier.fillMaxWidth(), label = { Text(tr("Alergias")) })
+                OutlinedTextField(r.notes, { r = r.copy(notes = it.take(500)) }, Modifier.fillMaxWidth(), label = { Text(tr("Notas")) })
+            }
+        },
+        confirmButton = { TextButton(onClick = { onSave(r) }) { Text(tr("Guardar")) } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(tr("Cancelar")) } })
 }

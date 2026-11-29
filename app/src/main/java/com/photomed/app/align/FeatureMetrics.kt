@@ -1,5 +1,7 @@
 package com.photomed.app.align
 
+import kotlin.math.abs
+
 import com.photomed.app.i18n.tr
 import com.photomed.app.i18n.trn
 import kotlin.math.atan2
@@ -196,6 +198,17 @@ object FeatureMetrics {
             guide("bigonial", big * mm, mesh[172], mesh[397], trn("Ancho mandibular (bigonial aprox.), mm"))
             value(trn("Ancho mandibular (bigonial aprox.), mm"), big * mm)
             if (faceW > 1e-5f) value(trn("Bigonial / bicigomático, %"), big / faceW * 100f)
+            // simetría (recomendación 44): distancia a la línea media de pares de puntos (canto externo, ceja, pómulo,
+            // comisura, ángulo mandibular); medida geométrica de la imagen, no una valoración
+            val mid = a.u(mesh[168])
+            val pairs = listOf(33 to 263, 105 to 334, 234 to 454, 61 to 291, 172 to 397)
+            val asym = pairs.map { (r, l) ->
+                val dr = abs(a.u(mesh[r]) - mid); val dl = abs(a.u(mesh[l]) - mid)
+                abs(dr - dl) / ((dr + dl) / 2f).coerceAtLeast(1e-5f) * 100f
+            }
+            value(trn("Asimetría media respecto de la línea media, %"), asym.average().toFloat())
+            value(trn("Diferencia de altura de las comisuras, mm"), abs(a.v(mesh[61]) - a.v(mesh[291])) * mm)
+            value(trn("Diferencia de altura de las cejas, mm"), abs(a.v(mesh[105]) - a.v(mesh[334])) * mm)
         }
         build(trn("Contorno facial"), scale)
     }

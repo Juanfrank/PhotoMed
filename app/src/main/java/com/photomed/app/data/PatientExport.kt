@@ -36,6 +36,7 @@ object PatientExport {
                     consent.purposes.forEach { appendLine("  - " + it.label) }
                 }
                 appendLine()
+                SkinRecord.read(exp.metaDir).takeIf { !it.empty }?.let { appendLine(tr("Ficha: %1\$s", it.summary())); appendLine() }
                 appendLine(tr("Tratamientos:"))
                 if (treatments.isEmpty()) appendLine("  " + tr("ninguno registrado"))
                 treatments.forEach { t -> appendLine("  - " + listOf(df.format(Date(t.at)), t.product, "${t.dose} ${t.unit}".trim(), t.zones.joinToString(", ") { it.label })
@@ -44,7 +45,7 @@ object PatientExport {
                 appendLine(tr("El archivo auditoria.jsonl recoge cada operación sobre sus datos (fecha, acción), encadenada para detectar cambios."))
             }
             put("LEAME.txt", summary.toByteArray())
-            listOf(Consent.FILE, Consent.SIGNATURE, Treatments.FILE, AuditLog.FILE).forEach { f ->
+            listOf(Consent.FILE, Consent.SIGNATURE, Treatments.FILE, SkinRecord.FILE, AuditLog.FILE).forEach { f ->
                 File(exp.metaDir, f).takeIf { it.exists() }?.let { put("registros/$f", it.readBytes()) }
             }
         }
