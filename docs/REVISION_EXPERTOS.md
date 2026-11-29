@@ -448,7 +448,10 @@ Pendiente de implementar: aún no se ha empezado ninguna.
 ### Estado de la implementación
 - **Pequeñas:** todas hechas (versión 2.67).
 - **Medianas:** todas hechas. En la versión 2.68: 1, 5, 6, 12, 15, 16, 20 y 23. En la versión 2.69: 17, 19, 22, 24, 26, 27, 28, 29, 30 y 33.
-- **Grandes:** 36 decidida (vía «no dispositivo», ver docs/USO_PREVISTO.md); el resto en curso.
+- **Grandes (versión 2.70):**
+  - **Hechas:** 36 (vía «no dispositivo», docs/USO_PREVISTO.md), 25, 34, 32, 39, 37 (marcas manuales), 44.
+  - **En parte:** 35 (lista compacta e insignias; sin rediseño de la tabla de medidas ni de la barra de anotación), 31, 42 y 43 (tarjeta de calibración propia, cm en el cuerpo, gris de referencia, nitidez; sin cartas de color comerciales, fondo ni lente tele), 38 (herramienta de repetibilidad; el estudio necesita voluntarios), 45 (guion en docs/USABILIDAD.md; la prueba necesita usuarios).
+  - **Pendientes:** 40 (perfiles y roles) y 41 (DICOM/FHIR): esperan a que haya una clínica con varios usuarios o un hospital concreto.
 
 **Límites conocidos de las medianas:**
 - **17.** El consentimiento se guarda en la carpeta privada del expediente y en los datos de cada foto nueva, no en el XMP de las fotos anteriores.

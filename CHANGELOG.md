@@ -2,6 +2,30 @@
 
 Registro de cambios de cada versión, de la más reciente a la más antigua.
 
+## 2.70 — 29 de noviembre de 2026
+
+Recomendaciones grandes del panel de expertos (ver docs/REVISION_EXPERTOS.md):
+
+- **Uso previsto** (36): PhotoMed queda como herramienta de documentación fotográfica, fuera del software médico. Se
+  apagan los grados de arrugas y capilares, el «tipo probable» de ojeras, la profundidad estimada por sombreado, las
+  escalas calculadas y los hallazgos de la piel (el código se conserva tras un interruptor). Uso previsto en los
+  términos y en docs/USO_PREVISTO.md.
+- **Tratamientos** (25, 34): producto, dosis, lote, zonas, notas y control a 7, 14, 30 o 90 días, con aviso sin datos
+  del paciente; puntos de inyección con su dosis sobre el dibujo de la zona; escalas que anota el profesional (GAIS,
+  WSRS, satisfacción del paciente). Comparar, la galería y el informe muestran «día N tras el tratamiento».
+- **Copias y entrega al paciente** (32): copia de seguridad cifrada con contraseña (AES-256) de todos los expedientes;
+  restaurar añade lo que falta. «Entregar sus datos al paciente»: un ZIP con sus fotos y registros.
+- **Modo clínico** (39): las fotos pasan de la galería a la carpeta privada de PhotoMed (cifrada por Android con el
+  bloqueo del teléfono), comprobando cada archivo antes de borrar el original.
+- **Pantallas** (35): lista de expedientes compacta en el teléfono; insignias de trazos confirmados en la galería.
+- **Cuerpo** (31, 42, 43): tarjeta de calibración imprimible; si aparece en la foto, anchos y grosores visibles en cm y
+  dominante de color. Protocolos de mapeo corporal total y venoso de piernas. Aviso de foto poco nítida.
+- **Lesiones** (37): registro manual con número fijo sobre el dibujo de la zona y observaciones fechadas.
+- **Ficha y simetría** (44): ficha dermatológica (fototipo, Glogau, tipo de piel, precauciones, alergias); simetría
+  facial de frente; protocolo de celulitis en reposo y contracción.
+- **Repetibilidad** (38): media, desviación típica y CV de cada medida entre fotos repetidas, en Comparar.
+- Guion de prueba de usabilidad (45) en docs/USABILIDAD.md.
+
 ## 2.69 — 28 de noviembre de 2026
 
 Recomendaciones medianas del panel de expertos, segunda tanda (ver docs/REVISION_EXPERTOS.md):
