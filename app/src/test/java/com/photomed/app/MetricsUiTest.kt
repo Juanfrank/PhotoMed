@@ -28,6 +28,10 @@ class MetricsUiTest {
     @get:Rule
     val compose = createAndroidComposeRule<ComponentActivity>()
 
+    // muestra el grado y el tipo: módulo de interpretación (apagado en la compilación publicada, ver IntendedUseTest)
+    @org.junit.Before fun on() { com.photomed.app.align.IntendedUse.interpretation = true }
+    @org.junit.After fun off() { com.photomed.app.align.IntendedUse.interpretation = BuildConfig.CLINICAL_INTERPRETATION }
+
     private fun line(name: String, len: Float, depth: Float, grade: Int) = AnnotLine(AnnotLayer.FOLDS, listOf(Pt(0.1f, 0.1f), Pt(0.2f, 0.2f)), false,
         metrics = LineMetrics(name, lengthMm = len, widthMm = 3f, contrastL = 15f, depthMm = depth, grade = grade))
     private val ojera = AnnotLine(AnnotLayer.DARK_CIRCLES, listOf(Pt(0f, 0f), Pt(0.1f, 0f), Pt(0.1f, 0.1f)), true, filled = true,

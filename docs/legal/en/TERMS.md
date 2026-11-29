@@ -28,6 +28,13 @@ Clinical decisions are the sole responsibility of the professional. Image alignm
 is an automatic calculation that may be inaccurate; verify it before drawing conclusions or
 using the images in reports, publications or promotional material.
 
+**Intended use.** To document with standardized photographs the appearance of a body area before, during
+and after an aesthetic procedure, and to store, organize and compare them and measure distances, areas and
+color **in the image**. PhotoMed does **not** grade or classify wrinkles, hair loss, cellulite or other conditions,
+does **not** detect skin lesions, does **not** estimate severity or risk and does **not** propose or adjust
+treatments. Any clinical scales recorded are those entered by the professional, not a calculation by the app.
+It must not be used to diagnose, screen for or monitor diseases.
+
 ## 4. User obligations
 
 You undertake to:

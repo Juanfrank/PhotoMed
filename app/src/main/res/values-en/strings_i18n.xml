@@ -488,6 +488,7 @@
     <string name="t_4ffadcf75917" formatted="false">Imported %1$d of %2$d</string>
     <string name="t_5001101ae06a" formatted="false">Reference from %1$s: %2$d points, %3$d contours and folds</string>
     <string name="t_5002b07aad4c" formatted="false">Open patient record</string>
+    <string name="t_5012ae9497dd" formatted="false">Scalp visible between the hairs in the image (segmentation and color), not hairs per cm². It is for comparing identical shots of the same patient (light, hairstyle, dry hair); the assessment is the professional\'s.</string>
     <string name="t_5017da185ac2" formatted="false">keep only the patient in the frame (the largest face is used)</string>
     <string name="t_503368ce9def" formatted="false">Iris (mm)</string>
     <string name="t_50482af326c7" formatted="false">Patient standing, feet parallel and apart; camera directly above the dorsum.</string>

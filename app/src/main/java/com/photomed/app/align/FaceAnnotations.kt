@@ -936,7 +936,7 @@ object FaceCrop {
         val lines = FaceAnnotations.fromMesh(m, labels, lum(b), LabImage.fromArgb(px, b.width, b.height), ex, info, priors,
             added.map { l -> l.map { c.toCrop(it) } }, hairVScale)
         // hallazgos de la piel (manchas, arañitas) en la piel de la cara, sin ojos, cejas ni labios; escala por el iris
-        val lesions = if (labels == null || extras?.onlyAdded == true) emptyList() else runCatching {
+        val lesions = if (labels == null || extras?.onlyAdded == true || !IntendedUse.interpretation) emptyList() else runCatching {
             val skin = skinOf(labels, b.width, b.height, FaceLabels.FACE_SKIN)
             SkinLesions.detect(px, b.width, b.height, skin, setOf(SkinLesions.Kind.SPOTS, SkinLesions.Kind.SPIDER),
                 LineMeasure.scale(m)?.first, lines.filter { it.closed && (it.layer == AnnotLayer.EYES || it.layer == AnnotLayer.LIPS) }.map { it.points })
@@ -962,7 +962,7 @@ class PhotoAnnotator(private val context: Context) {
                         /** Foto cuya memoria de líneas se guarda (para las fotos posteriores); null = no guardar. */
                         memoryUri: String? = null): Pair<List<AnnotLine>, String?> =
         if (!enabled) emptyList<AnnotLine>() to tr("Análisis no disponible")
-        else analyzeSplit(bmp, zone, extras, user, priors, memoryUri)
+        else analyzeSplit(bmp, zone, extras, user, priors, memoryUri).let { (l, why) -> IntendedUse.lines(l) to why }
 
     /** Lo que dan los modelos nativos para una cara: malla con su recorte y segmentación, o puntos de ML Kit. */
     private class NativeFace(val mesh: List<Pt>? = null, val crop: FaceCrop.Crop? = null, val cropBmp: Bitmap? = null,
@@ -1190,7 +1190,7 @@ class PhotoAnnotator(private val context: Context) {
     }
 
     /** Hallazgos de la piel ([SkinLesions]) de una zona del cuerpo, a resolución media, en la piel de la segmentación. */
-    private fun bodyLesions(bmp: Bitmap, zone: Zone, labels: FaceLabels?, scene: ZoneCriteria.Scene? = null): List<AnnotLine> = runCatching {
+    private fun bodyLesions(bmp: Bitmap, zone: Zone, labels: FaceLabels?, scene: ZoneCriteria.Scene? = null): List<AnnotLine> = if (!IntendedUse.interpretation) emptyList() else runCatching {
         // ombligo, areolas y axilas no son hallados de la piel: se excluyen (con el ancho del tronco como escala)
         val marks = if (scene != null && zone.guide in TorsoMarks.GUIDES) runCatching { BodyPoints.of(zone, scene) }.getOrDefault(emptyMap()) else emptyMap()
         val sw = listOfNotNull(scene?.pose?.get(Landmarks.SHOULDER_L), scene?.pose?.get(Landmarks.SHOULDER_R)).takeIf { it.size == 2 }
@@ -1368,9 +1368,11 @@ class PhotoAnnotator(private val context: Context) {
         /** Ancho de la imagen en la que se buscan las uñas de las manos, los pezones y el ombligo. */
         const val NAIL_W = 1400
 
-        val HAIR_NOTE: String get() = tr("Densidad capilar aparente: cuero cabelludo visible entre el pelo (segmentación y color), " +
+        val HAIR_NOTE: String get() = if (IntendedUse.interpretation) tr("Densidad capilar aparente: cuero cabelludo visible entre el pelo (segmentación y color), " +
             "no pelos por cm² (eso es tricoscopia). Grados BASP, Norwood, Ludwig y Sinclair orientativos, para seguir al mismo " +
             "paciente con tomas iguales (luz, peinado, cabello seco); no son un diagnóstico.")
+            else tr("Cuero cabelludo visible entre el pelo en la imagen (segmentación y color), no pelos por cm². Sirve para " +
+                "comparar tomas iguales del mismo paciente (luz, peinado, cabello seco); la valoración es del profesional.")
 
         /** Líneas de un resultado de [HairDensity] (contorno con las medidas, celdas y raya). */
         fun hairLinesOf(r: HairDensity.Result, view: HairDensity.View): List<AnnotLine> {

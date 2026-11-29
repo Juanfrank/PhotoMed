@@ -108,7 +108,7 @@ data class StoredTrace(val layer: AnnotLayer, val points: List<Pt>, val closed: 
  */
 data class TraceSet(val baseAspect: Float, val traces: List<StoredTrace>, val removed: List<StoredTrace> = emptyList(),
                     val confirmedAt: Long = System.currentTimeMillis()) {
-    fun lines(e: ImageEdit, frame: TraceFrame): List<AnnotLine> = traces.map { t ->
+    fun lines(e: ImageEdit, frame: TraceFrame): List<AnnotLine> = traces.filter { IntendedUse.interpretation || it.layer !in IntendedUse.INTERPRETIVE_LAYERS }.map { t ->
         AnnotLine(t.layer, TraceMap.toView(e, baseAspect, frame, t.points), t.closed, t.estimated, t.filled, t.metrics,
             t.guides.map { g -> TraceMap.toView(e, baseAspect, frame, listOf(g.a, g.b)).let { (a, b) -> g.copy(a = a, b = b) } })
     }
@@ -132,7 +132,9 @@ object TraceJson {
         if (m.features.isNotEmpty()) put("features", JSONArray().apply { m.features.filter { it.second.isFinite() }.forEach { (k, v) -> put(JSONArray().put(k).put((v * 1000f).roundToInt() / 1000.0)) } })
     }
 
-    fun metricsOf(o: JSONObject): LineMetrics {
+    fun metricsOf(o: JSONObject): LineMetrics = IntendedUse.metrics(rawMetricsOf(o))!!
+
+    private fun rawMetricsOf(o: JSONObject): LineMetrics {
         fun f(k: String) = if (o.has(k)) o.getDouble(k).toFloat() else null
         return LineMetrics(o.getString("name"), f("len"), f("width"), f("contrast"), f("depth"),
             if (o.has("grade")) o.getInt("grade") else null, f("area"), f("dL"), f("dE"), f("ita"), f("itaRef"),

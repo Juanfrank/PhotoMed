@@ -17,6 +17,8 @@ android {
         targetSdk = 35
         versionCode = 69
         versionName = "2.69"
+        // uso previsto: documentación fotográfica, sin interpretación clínica (ver docs/USO_PREVISTO.md)
+        buildConfigField("boolean", "CLINICAL_INTERPRETATION", "false")
     }
 
     // ML Kit incluye bibliotecas nativas por arquitectura: un APK por ABI para instalación directa

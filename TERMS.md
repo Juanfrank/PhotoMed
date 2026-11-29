@@ -26,6 +26,13 @@ aproximadas. Las decisiones clínicas son responsabilidad exclusiva del profesio
 imágenes es un cálculo automático que puede ser inexacto; verifíquela antes de sacar conclusiones o
 usar las imágenes en informes, publicaciones o material promocional.
 
+**Uso previsto.** Documentar con fotografías estandarizadas el aspecto de una zona del cuerpo antes, durante
+y después de un procedimiento estético, guardarlas, ordenarlas, compararlas y medir distancias, áreas y
+color **en la imagen**. PhotoMed **no** gradúa ni clasifica arrugas, alopecia, celulitis u otras condiciones,
+**no** detecta lesiones de la piel, **no** estima la gravedad ni el riesgo y **no** propone ni ajusta
+tratamientos. Las escalas clínicas que se registren son las que anota el profesional, no un cálculo de la app.
+No debe usarse para diagnosticar, cribar ni vigilar enfermedades.
+
 ## 4. Obligaciones del usuario
 
 Usted se compromete a:

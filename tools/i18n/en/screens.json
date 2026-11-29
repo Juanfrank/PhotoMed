@@ -580,5 +580,6 @@
   "Mire hacia %1$s": "Look to %1$s",
   "Presentar al paciente": "Present to the patient",
   "Mantenga pulsado para salir": "Press and hold to exit",
-  "Antes y después: deslice para comparar": "Before and after: slide to compare"
+  "Antes y después: deslice para comparar": "Before and after: slide to compare",
+  "Cuero cabelludo visible entre el pelo en la imagen (segmentación y color), no pelos por cm². Sirve para comparar tomas iguales del mismo paciente (luz, peinado, cabello seco); la valoración es del profesional.": "Scalp visible between the hairs in the image (segmentation and color), not hairs per cm². It is for comparing identical shots of the same patient (light, hairstyle, dry hair); the assessment is the professional's."
 }

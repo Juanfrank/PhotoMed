@@ -448,7 +448,7 @@ Pendiente de implementar: aún no se ha empezado ninguna.
 ### Estado de la implementación
 - **Pequeñas:** todas hechas (versión 2.67).
 - **Medianas:** todas hechas. En la versión 2.68: 1, 5, 6, 12, 15, 16, 20 y 23. En la versión 2.69: 17, 19, 22, 24, 26, 27, 28, 29, 30 y 33.
-- **Grandes:** pendientes de decisión.
+- **Grandes:** 36 decidida (vía «no dispositivo», ver docs/USO_PREVISTO.md); el resto en curso.
 
 **Límites conocidos de las medianas:**
 - **17.** El consentimiento se guarda en la carpeta privada del expediente y en los datos de cada foto nueva, no en el XMP de las fotos anteriores.

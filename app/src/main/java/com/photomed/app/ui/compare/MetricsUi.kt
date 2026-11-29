@@ -83,15 +83,17 @@ fun metricRows(m: LineMetrics): List<Pair<String, String>> =
     ) else listOf(
         trn("Longitud") to "${f1(m.lengthMm)} mm",
         trn("Ancho (a media profundidad)") to "${f1(m.widthMm)} mm",
-        (if (m.depthSource == "relieve") trn("Profundidad (relieve medido)") else trn("Profundidad estimada (sombreado)")) to "${f2(m.depthMm)} mm",
+    ) + listOfNotNull(
+        ((if (m.depthSource == "relieve") trn("Profundidad (relieve medido)") else trn("Profundidad estimada (sombreado)")) to "${f2(m.depthMm)} mm")
+            .takeIf { com.photomed.app.align.IntendedUse.interpretation || m.depthMm != null },
         trn("Contraste ΔL*") to f1(m.contrastL),
-        trn("Grado orientativo (0–5)") to (m.grade?.let { "$it · ${gradeLabel(it)}" } ?: "—"),
+        (trn("Grado orientativo (0–5)") to (m.grade?.let { "$it · ${gradeLabel(it)}" } ?: "—")).takeIf { com.photomed.app.align.IntendedUse.interpretation },
         trn("Escala") to scaleLabel(m.scale),
     ) + listOfNotNull(m.note?.let { trn("Nota") to trData(it) })
 
 /** Valor de una medida de rasgo con su unidad (la de la etiqueta tras la coma). */
 fun featureValue(label: String, v: Float): String {
-    if (label == com.photomed.app.align.FeatureMetrics.FACIAL_INDEX)
+    if (label == com.photomed.app.align.FeatureMetrics.FACIAL_INDEX && com.photomed.app.align.IntendedUse.interpretation)
         return "${f1(v)} · ${com.photomed.app.align.FeatureMetrics.facialType(v).substringBefore(" (")}"
     val unit = label.substringAfterLast(",", "").trim()
     return when (unit) {
@@ -415,28 +417,33 @@ private fun MetricsBody(columns: List<Pair<String, List<AnnotLine>>>, layers: Se
         if (group != 2) {
             // arrugas, surcos y ojeras: las cifras se desplazan en horizontal y la columna de eliminar queda
             // fija a la derecha (antes iba al final de la fila y quedaba fuera de la pantalla)
-            val cols = if (area) AREA_COLS.take(4) else LINE_COLS
+            val allCols = if (area) AREA_COLS.take(4) else LINE_COLS
+            // sin interpretación clínica (uso previsto): sin grado ni profundidad estimada; la del relieve sí
+            val hasDepth = rows.any { (_, v) -> v.second.any { it?.depthMm != null } }
+            val idx = allCols.indices.filter { i -> area || com.photomed.app.align.IntendedUse.interpretation || i == 0 || i == 1 || i == 3 || (i == 2 && hasDepth) }
+            val cols = idx.map { allCols[it] }
             val specs = ArrayList<RowSpec>()
             if (single) {
                 specs += RowSpec(listOf(if (area) tr("Zona") else tr("Línea")) + cols, header = true)
                 rows.forEach { (name, v) ->
                     val m = v.second[0]
-                    specs += RowSpec(listOf(label(name, v)) + (if (area) areaVals(m) else lineVals(m)).take(cols.size).mapIndexed { i, x -> fmt(i, x, area) },
+                    val all = if (area) areaVals(m) else lineVals(m)
+                    specs += RowSpec(listOf(label(name, v)) + idx.map { i -> fmt(i, all[i], area) },
                         line = v.first, deleteName = name)
                 }
             } else {
                 val head = columns.map { it.first.replace(", ", "\n") }
                 specs += RowSpec(listOf(if (area) tr("Zona · medida") else tr("Línea · medida")) + head + "Δ", header = true)
                 rows.forEach { (name, v) ->
-                    cols.forEachIndexed { i, c ->
+                    idx.forEachIndexed { k, i -> val c = allCols[i]
                         val vals = v.second.map { m -> (if (area) areaVals(m) else lineVals(m))[i] }
                         val first = vals.firstOrNull { it != null }; val last = vals.lastOrNull { it != null }
                         val delta = if (first != null && last != null && vals.count { it != null } >= 2) last - first else null
-                        specs += RowSpec(listOf(if (i == 0) "${label(name, v)}\n${c.replace("\n", " ")}" else "   ${c.replace("\n", " ")}") +
-                            vals.map { fmt(i, it, area) } + signed(delta, if (!area && i == 2) 2 else 1), line = if (i == 0) v.first else null,
-                            deleteName = if (i == 0) name else null,
-                            deletePhotos = if (i == 0) columns.mapIndexedNotNull { ci, col -> if (v.second[ci] != null) ci to col.first else null } else emptyList(),
-                            divider = i == cols.size - 1, measure = if (area) null else i)
+                        specs += RowSpec(listOf(if (k == 0) "${label(name, v)}\n${c.replace("\n", " ")}" else "   ${c.replace("\n", " ")}") +
+                            vals.map { fmt(i, it, area) } + signed(delta, if (!area && i == 2) 2 else 1), line = if (k == 0) v.first else null,
+                            deleteName = if (k == 0) name else null,
+                            deletePhotos = if (k == 0) columns.mapIndexedNotNull { ci, col -> if (v.second[ci] != null) ci to col.first else null } else emptyList(),
+                            divider = k == idx.size - 1, measure = if (area) null else i)
                     }
                 }
             }
