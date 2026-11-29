@@ -85,16 +85,20 @@ fun InjectionMapOverlay(t: Treatment, onDone: (Treatment) -> Unit) {
                 Canvas(Modifier.fillMaxSize()) {
                     points.filter { it.zone == z }.forEachIndexed { i, p ->
                         val c = Offset(p.x * size.width, p.y * size.height)
-                        drawCircle(Color.Black.copy(alpha = 0.6f), 9.dp.toPx(), c)
-                        drawCircle(Color(0xFFFFD54F), 6.dp.toPx(), c)
-                        drawCircle(Color.White, 6.dp.toPx(), c, style = Stroke(1.5.dp.toPx()))
-                        drawContext.canvas.nativeCanvas.drawText("${i + 1}${if (p.dose.isNotBlank()) " · ${p.dose}" else ""}",
-                            c.x + 10.dp.toPx(), c.y - 8.dp.toPx(), android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
-                                color = android.graphics.Color.WHITE; textSize = 12.dp.toPx(); setShadowLayer(3f, 0f, 0f, android.graphics.Color.BLACK) })
+                        drawCircle(Color.Black.copy(alpha = 0.6f), 11.dp.toPx(), c)
+                        drawCircle(Color(0xFFFFD54F), 8.dp.toPx(), c)
+                        drawCircle(Color.White, 8.dp.toPx(), c, style = Stroke(1.5.dp.toPx()))
+                        // solo el número (la dosis, en la leyenda de abajo: las etiquetas se pisaban)
+                        drawContext.canvas.nativeCanvas.drawText("${i + 1}", c.x, c.y + 4.dp.toPx(), android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
+                            color = android.graphics.Color.BLACK; textSize = 11.dp.toPx(); textAlign = android.graphics.Paint.Align.CENTER; isFakeBoldText = true })
                     }
                 }
             }
         }
+        // leyenda: número y dosis de cada punto de la zona
+        z?.let { zz -> points.filter { it.zone == zz }.takeIf { it.isNotEmpty() }?.let { ps ->
+            Text(ps.mapIndexed { i, p -> "${i + 1}: " + p.dose.ifBlank { "—" } }.joinToString("   "), style = MaterialTheme.typography.bodyMedium)
+        } }
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(tr("%1\$d puntos", points.size), Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
             Button(onClick = { onDone(t.copy(points = points)) }) { Text(tr("Listo")) }

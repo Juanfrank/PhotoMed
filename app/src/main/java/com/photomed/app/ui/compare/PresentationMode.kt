@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.material3.CircularProgressIndicator
@@ -113,7 +114,9 @@ private fun BeforeAfter(before: Pair<Bitmap, String>, after: Pair<Bitmap, String
         val w = maxWidth
         Image(after.first.asImageBitmap(), after.second, Modifier.fillMaxSize(), contentScale = ContentScale.Fit)
         Box(Modifier.fillMaxHeight().width(w * split).clipToBounds()) {
-            Image(before.first.asImageBitmap(), before.second, Modifier.width(w).fillMaxHeight(), contentScale = ContentScale.Fit, alignment = Alignment.Center)
+            // a todo el ancho (no el de la cortina): las dos fotos coinciden píxel a píxel
+            Image(before.first.asImageBitmap(), before.second, Modifier.wrapContentWidth(Alignment.Start, unbounded = true).width(w).fillMaxHeight(),
+                contentScale = ContentScale.Fit, alignment = Alignment.Center)
         }
         Box(Modifier.offset(x = w * split - 1.dp).width(2.dp).fillMaxHeight().background(Color.White))
         PresentLabel(before.second, Modifier.align(Alignment.BottomStart))

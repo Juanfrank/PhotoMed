@@ -103,9 +103,16 @@ fun TreatmentDialog(initial: Treatment?, previousProducts: List<String>, onDismi
                     OutlinedTextField(unit, { unit = it.take(10) }, Modifier.weight(1f), singleLine = true, label = { Text(tr("Unidad")) })
                 }
                 OutlinedTextField(lot, { lot = it.take(40) }, Modifier.fillMaxWidth(), singleLine = true, label = { Text(tr("Lote")) })
-                Text(tr("Zonas tratadas"), style = MaterialTheme.typography.titleSmall)
+                Text(tr("Zonas tratadas") + if (zones.isNotEmpty()) ": " + zones.joinToString(", ") { it.label } else "", style = MaterialTheme.typography.titleSmall)
+                // por categoría: la lista entera ocupaba casi todo el diálogo
+                var cat by remember { mutableStateOf(zones.firstOrNull()?.category ?: ZoneCategory.FACIAL) }
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    listOf(ZoneCategory.FACIAL, ZoneCategory.CAPILAR, ZoneCategory.CORPORAL).forEach { c ->
+                        androidx.compose.material3.InputChip(cat == c, { cat = c }, label = { Text(c.label) })
+                    }
+                }
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Zone.entries.filter { it.category != ZoneCategory.FREE }.forEach { z ->
+                    Zone.entries.filter { it.category == cat }.forEach { z ->
                         FilterChip(z in zones, { zones = if (z in zones) zones - z else zones + z }, label = { Text(z.label) })
                     }
                 }
@@ -175,7 +182,7 @@ fun SkinRecordDialog(initial: com.photomed.app.data.SkinRecord, onDismiss: () ->
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text(tr("Fototipo (Fitzpatrick)"), style = MaterialTheme.typography.titleSmall)
-                Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                     (1..6).forEach { v -> FilterChip(r.phototype == v, { r = r.copy(phototype = if (r.phototype == v) null else v) },
                         label = { Text(com.photomed.app.data.SkinRecord.ROMAN[v]) }) }
                 }

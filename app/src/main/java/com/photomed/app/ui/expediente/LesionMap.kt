@@ -93,7 +93,8 @@ fun LesionMapOverlay(initial: List<Lesion>, onDone: (List<Lesion>, String) -> Un
         Text(tr("Mapa de lesiones"), style = MaterialTheme.typography.titleLarge)
         Text(tr("Toque para marcar una lesión nueva; toque un número para ver o anotar su evolución. Registro del profesional: la app no detecta ni compara lesiones."),
             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        val rowState = androidx.compose.foundation.lazy.rememberLazyListState(initialFirstVisibleItemIndex = zones.indexOf(zone).coerceAtLeast(0))
+        LazyRow(state = rowState, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             items(zones) { z -> val n = lesions.count { it.zone == z && it.removedAt == null }
                 FilterChip(z == zone, { zone = z }, label = { Text(z.label + if (n > 0) " ($n)" else "") }) }
         }

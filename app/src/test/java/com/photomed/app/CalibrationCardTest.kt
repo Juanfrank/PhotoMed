@@ -50,6 +50,11 @@ class CalibrationCardTest {
     }
 
     @Test
+    fun cardImageForDocs() {
+        System.getenv("CARD_PNG")?.let { d -> java.io.File(d, "tarjeta_calibracion.png").outputStream().use { CalibrationCard.render(10f).compress(Bitmap.CompressFormat.PNG, 100, it) } }
+    }
+
+    @Test
     fun noCardNoResult() {
         val (px, wh) = scene(4f, 0f, warm = false)
         // tapar la tarjeta: solo piel
