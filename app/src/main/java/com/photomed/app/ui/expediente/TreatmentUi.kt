@@ -72,7 +72,7 @@ val CONTROL_DAYS = listOf(7, 14, 30, 90)
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun TreatmentDialog(initial: Treatment?, previousProducts: List<String>, onDismiss: () -> Unit, onDelete: (() -> Unit)?,
-                    onEditPoints: ((Treatment) -> Unit)? = null, onSave: (Treatment) -> Unit) {
+                    onSave: (Treatment) -> Unit) {
     var at by remember { mutableStateOf(initial?.at ?: System.currentTimeMillis()) }
     var product by remember { mutableStateOf(initial?.product ?: "") }
     var dose by remember { mutableStateOf(initial?.dose ?: "") }
@@ -123,9 +123,10 @@ fun TreatmentDialog(initial: Treatment?, previousProducts: List<String>, onDismi
                 }
                 ScalesEditor(scales) { scales = it }
                 OutlinedTextField(notes, { notes = it.take(500) }, Modifier.fillMaxWidth(), label = { Text(tr("Notas")) })
-                if (onEditPoints != null) TextButton(onClick = { onEditPoints(current()) }, enabled = product.isNotBlank() && zones.isNotEmpty()) {
-                    Text(if (initial?.points.isNullOrEmpty()) tr("Marcar puntos de inyección") else tr("Puntos de inyección (%1\$d)", initial!!.points.size))
-                }
+                // los puntos se marcan sobre la foto (modo anotación), no en un menú aparte
+                Text(if (initial?.points.isNullOrEmpty()) tr("Puntos de inyección: márquelos en la foto (modo anotación, herramienta «Punto de inyección»).")
+                    else tr("Puntos de inyección: %1\$s", injectionSummary(initial!!)),
+                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         },
         confirmButton = { TextButton(onClick = { onSave(current()) }, enabled = product.isNotBlank()) { Text(tr("Guardar")) } },

@@ -82,6 +82,27 @@ object InkRenderer {
         when (kind) {
             "dot" -> c.drawOval(if (pts.size >= 2) r else RectF(cx - rx * 0.6f, cy - ry * 0.6f, cx + rx * 0.6f, cy + ry * 0.6f), Paint(p).apply { style = Paint.Style.FILL })
             "circle" -> c.drawOval(r, p)
+            // punto de inyección: jeringa con la punta de la aguja en el sitio marcado (cuerpo hacia arriba a la derecha)
+            SYRINGE -> {
+                val len = maxOf(rx, ry) * 2.2f; val t = len * 0.13f
+                c.save(); c.translate(pts.first().x, pts.first().y); c.rotate(135f)
+                val fill = Paint(p).apply { style = Paint.Style.FILL; xfermode = null }
+                c.drawLine(0f, 0f, -len * 0.35f, 0f, p)                                   // aguja
+                c.drawRect(-len * 0.85f, -t, -len * 0.35f, t, p)                          // cuerpo
+                c.drawRect(-len * 0.80f, -t * 0.55f, -len * 0.55f, t * 0.55f, fill)       // contenido
+                c.drawLine(-len, 0f, -len * 0.85f, 0f, p)                                  // émbolo
+                c.drawLine(-len, -t * 1.2f, -len, t * 1.2f, p)
+                c.drawLine(-len * 0.85f, -t * 1.6f, -len * 0.85f, t * 1.6f, p)              // aletas
+                c.restore()
+            }
+            // lesión: diana con cuatro muescas (no se confunde con el círculo de las anotaciones)
+            LESION_MARK -> {
+                c.drawOval(r, p)
+                val tick = maxOf(rx, ry) * 0.45f
+                c.drawLine(cx, r.top - tick, cx, r.top + tick * 0.4f, p); c.drawLine(cx, r.bottom - tick * 0.4f, cx, r.bottom + tick, p)
+                c.drawLine(r.left - tick, cy, r.left + tick * 0.4f, cy, p); c.drawLine(r.right - tick * 0.4f, cy, r.right + tick, cy, p)
+                c.drawCircle(cx, cy, p.strokeWidth * 0.9f, Paint(p).apply { style = Paint.Style.FILL; xfermode = null })
+            }
             "square" -> c.drawRect(r, p)
             "triangle" -> c.drawPath(Path().apply { moveTo(cx, r.top); lineTo(r.right, r.bottom); lineTo(r.left, r.bottom); close() }, p)
             "x" -> { c.drawLine(r.left, r.top, r.right, r.bottom, p); c.drawLine(r.left, r.bottom, r.right, r.top, p) }
@@ -98,6 +119,8 @@ object InkRenderer {
     }
 
     const val POLYLINE = "polyline"
+    /** Símbolos de las marcas clínicas (modo anotación): inyección y lesión. */
+    const val SYRINGE = "jeringa"; const val LESION_MARK = "lesion"
 
     /** Ángulo interno (°, 0–180) en [v] entre los segmentos v→a y v→b (en px: la vista conserva los ángulos). */
     fun angleAt(a: PointF, v: PointF, b: PointF): Float? {

@@ -128,8 +128,6 @@ fun ExpedienteScreen(
     // tratamientos (recomendación 25): lista y el que se edita (Treatment(at = 0) = nuevo)
     var treatments by remember { mutableStateOf<List<com.photomed.app.data.Treatment>>(emptyList()) }
     var editingTreatment by remember { mutableStateOf<com.photomed.app.data.Treatment?>(null) }
-    // mapa de inyección del tratamiento en edición (recomendación 34)
-    var pointsFor by remember { mutableStateOf<com.photomed.app.data.Treatment?>(null) }
     val context = androidx.compose.ui.platform.LocalContext.current
     val notifPermission = androidx.activity.compose.rememberLauncherForActivityResult(
         androidx.activity.result.contract.ActivityResultContracts.RequestPermission()) { }
@@ -226,10 +224,8 @@ fun ExpedienteScreen(
             }
         }
     }
-    pointsFor?.let { t -> InjectionMapOverlay(t) { updated -> pointsFor = null; editingTreatment = updated } }
-    if (lesionMap) exp?.let { cur -> LesionMapOverlay(lesions) { list, what ->
-        lesionMap = false
-        if (list != lesions) scope.launch { withContext(Dispatchers.IO) { repo.saveLesions(cur, list, what) }; reload++ }
+    if (lesionMap) exp?.let { cur -> LesionListDialog(lesions, onDismiss = { lesionMap = false }) { l ->
+        scope.launch { withContext(Dispatchers.IO) { repo.saveLesions(cur, lesions.map { if (it.number == l.number) it.copy(removedAt = System.currentTimeMillis()) else it }, "${l.code} retirada") }; reload++ }
     } }
     }
     importBusy?.let { msg ->
@@ -266,7 +262,6 @@ fun ExpedienteScreen(
         val cur = current ?: return@let
         val isNew = t0.at == 0L
         TreatmentDialog(if (isNew) null else t0, treatments.map { it.product }.distinct(), onDismiss = { editingTreatment = null },
-            onEditPoints = { t -> pointsFor = t; editingTreatment = null },
             onDelete = if (isNew) null else ({
                 editingTreatment = null
                 scope.launch { withContext(Dispatchers.IO) { repo.deleteTreatment(cur, t0.id) }; reload++ }

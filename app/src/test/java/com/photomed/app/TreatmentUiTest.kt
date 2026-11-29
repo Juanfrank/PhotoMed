@@ -10,7 +10,6 @@ import androidx.compose.ui.test.performTouchInput
 import com.photomed.app.data.InjectionPoint
 import com.photomed.app.data.Treatment
 import com.photomed.app.data.Zone
-import com.photomed.app.ui.expediente.InjectionMapOverlay
 import com.photomed.app.ui.expediente.TreatmentsCard
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -40,15 +39,6 @@ class TreatmentUiTest {
         assertTrue(added)
     }
 
-    @Test
-    fun tapOnAPointRemovesIt() {
-        var done: Treatment? = null
-        val t = Treatment(at = 1L, product = "Toxina", zones = setOf(Zone.FOREHEAD), points = listOf(InjectionPoint(Zone.FOREHEAD, 0.5f, 0.5f, "4 U")))
-        compose.setContent { InjectionMapOverlay(t) { done = it } }
-        compose.onNodeWithContentDescription("Dibujo de Frente y glabela con 1 puntos").performTouchInput { click(center) }
-        compose.onNodeWithText("Listo").performClick()
-        assertEquals(0, done!!.points.size)
-    }
 }
 
 @RunWith(RobolectricTestRunner::class)
@@ -57,15 +47,32 @@ class LesionMapTest {
     @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
 
     @Test
-    fun lesionsKeepNumbersAndRetiredOnesAreHidden() {
-        val list = listOf(com.photomed.app.data.Lesion(1, Zone.BACK, 0.5f, 0.5f, "lunar", 1L,
-            listOf(com.photomed.app.data.LesionObservation(1L, "4"))), com.photomed.app.data.Lesion(2, Zone.BACK, 0.2f, 0.2f, "", 2L, removedAt = 3L))
-        assertEquals(3, com.photomed.app.data.Lesions.nextNumber(list))
-        var out: List<com.photomed.app.data.Lesion>? = null
-        compose.setContent { com.photomed.app.ui.expediente.LesionMapOverlay(list) { l, _ -> out = l } }
-        compose.onNodeWithContentDescription("Dibujo de Espalda con 1 lesiones").assertExists()
-        compose.onNodeWithText("Listo").performClick()
-        assertEquals(list, out)
+    fun marksOnAPhotoFeedTheRecords() {
+        val tmp = java.nio.file.Files.createTempDirectory("marcas").toFile()
+        val r = com.photomed.app.data.PhotoRepository(java.io.File(tmp, "p"), com.photomed.app.data.FilePhotoStore(java.io.File(tmp, "g")))
+        val e = r.createExpediente("Ana", "1", "", consent = true)
+        val t = Treatment(at = 1_700_000_000_000L, product = "Toxina", zones = setOf(Zone.FOREHEAD))
+        r.saveTreatment(e, t)
+        val ph = com.photomed.app.data.Photo(android.net.Uri.parse("file:///f.jpg"), "tercio_superior_x.jpg", Zone.FOREHEAD, 1_700_000_100_000L)
+        fun ink(vararg s: com.photomed.app.align.InkStroke) = com.photomed.app.align.InkSet(1.33f, s.toList())
+        val inj = com.photomed.app.align.InkStroke(0, 0.004f, listOf(com.photomed.app.align.Pt(0.4f, 0.3f)), kind = com.photomed.app.align.InkStroke.SYMBOL,
+            shape = com.photomed.app.align.InkRenderer.SYRINGE, mark = com.photomed.app.align.InkStroke.INJECTION, ref = t.id, value = "4 U")
+        val les = com.photomed.app.align.InkStroke(0, 0.004f, listOf(com.photomed.app.align.Pt(0.6f, 0.5f)), kind = com.photomed.app.align.InkStroke.SYMBOL,
+            shape = com.photomed.app.align.InkRenderer.LESION_MARK, text = "L1 · 3 mm", mark = com.photomed.app.align.InkStroke.LESION, ref = "1", value = "3")
+        com.photomed.app.data.MarkSync.sync(r, e, ph, ink(inj, les))
+        assertEquals("4 U", r.treatments(e).single().points.single().dose)
+        val l1 = r.lesions(e).single()
+        assertEquals(1, l1.number); assertEquals("3", l1.observations.single().diameterMm)
+        // otra vez lo mismo: no cambia nada; borrar las marcas las quita de los registros (la lesión queda, sin esa observación)
+        com.photomed.app.data.MarkSync.sync(r, e, ph, ink(inj, les))
+        assertEquals(1, r.treatments(e).single().points.size)
+        com.photomed.app.data.MarkSync.sync(r, e, ph, ink())
+        assertTrue(r.treatments(e).single().points.isEmpty())
+        assertTrue(r.lesions(e).single().observations.isEmpty())
+        // las marcas se guardan con la foto (ida y vuelta del JSON)
+        val back = com.photomed.app.align.Annotations.read(com.photomed.app.align.Annotations.write(ink(inj, les)))!!
+        assertEquals(listOf("4 U", "3"), back.strokes.map { it.value })
+        assertEquals(listOf(com.photomed.app.align.InkStroke.INJECTION, com.photomed.app.align.InkStroke.LESION), back.strokes.map { it.mark })
     }
 
     @Test

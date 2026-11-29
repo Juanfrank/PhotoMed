@@ -14,6 +14,13 @@ import com.photomed.app.ui.theme.PhotoMedTheme
 import org.junit.Rule
 import org.junit.Test
 import java.io.File
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
+import androidx.compose.ui.graphics.nativeCanvas
+import androidx.compose.ui.unit.dp
 
 /** Capturas de lo nuevo en 2.69–2.70 (se copian a build/reports/nuevas). */
 class NewScreensShotTest {
@@ -38,10 +45,29 @@ class NewScreensShotTest {
             treatments = listOf(filler, tox), lesions = lesions,
             skin = com.photomed.app.data.SkinRecord(phototype = 3, glogau = 2, skinType = "mixta"))
     }
-    @Test fun mapaInyeccion() = shot("mapa_inyeccion") { com.photomed.app.ui.expediente.InjectionMapOverlay(tox) {} }
-    @Test fun mapaLesiones() = shot("mapa_lesiones") { com.photomed.app.ui.expediente.LesionMapOverlay(lesions) { _, _ -> } }
+    /** Modo anotación con las marcas clínicas: foto (relleno de piel), marcas dibujadas, barra de herramientas y opciones. */
+    private fun anotacion(tool: com.photomed.app.ui.gallery.InkTool) = shot(if (tool == com.photomed.app.ui.gallery.InkTool.INJECTION) "anotacion_inyeccion" else "anotacion_lesion") {
+        val strokes = listOf(0.38f to 0.30f, 0.5f to 0.28f, 0.62f to 0.30f).map { (x, y) ->
+            com.photomed.app.align.InkStroke(0xFFFFD54F.toInt(), 0.004f, listOf(com.photomed.app.align.Pt(x, y)), kind = com.photomed.app.align.InkStroke.SYMBOL,
+                shape = com.photomed.app.align.InkRenderer.SYRINGE, text = "4 U", side = "auto", size = 0.045f, mark = com.photomed.app.align.InkStroke.INJECTION)
+        } + com.photomed.app.align.InkStroke(0xFFFF9E80.toInt(), 0.004f, listOf(com.photomed.app.align.Pt(0.3f, 0.75f)), kind = com.photomed.app.align.InkStroke.SYMBOL,
+            shape = com.photomed.app.align.InkRenderer.LESION_MARK, text = "L1 · 4 mm", side = "auto", size = 0.045f, mark = com.photomed.app.align.InkStroke.LESION)
+        androidx.compose.foundation.layout.Box(androidx.compose.ui.Modifier.fillMaxSize().background(androidx.compose.ui.graphics.Color.Black)) {
+            androidx.compose.foundation.Canvas(androidx.compose.ui.Modifier.fillMaxSize().background(androidx.compose.ui.graphics.Color(0xFFC9967A))) {
+                drawIntoCanvas { c -> com.photomed.app.align.InkRenderer.draw(c.nativeCanvas, strokes, size.width, { p -> android.graphics.PointF(p.x * size.width, p.y * size.width) }, density) }
+            }
+            com.photomed.app.ui.gallery.InkRail(com.photomed.app.ui.gallery.InkStyle(tool = tool), {}, true, {}, {}, {},
+                androidx.compose.ui.Modifier.align(androidx.compose.ui.Alignment.CenterEnd).padding(8.dp))
+            com.photomed.app.ui.gallery.InkOptions(com.photomed.app.ui.gallery.InkStyle(tool = tool, markValue = if (tool == com.photomed.app.ui.gallery.InkTool.INJECTION) "4 U" else ""), {},
+                androidx.compose.ui.Modifier.align(androidx.compose.ui.Alignment.BottomCenter).fillMaxWidth(),
+                marks = com.photomed.app.ui.gallery.MarkChoices(listOf(tox.id to "Toxina botulínica A · 1 nov 2025", filler.id to "Ácido hialurónico · 18 sept 2025"),
+                    listOf(1 to "nevus", 2 to ""), 3))
+        }
+    }
+    @Test fun anotacionInyeccion() = anotacion(com.photomed.app.ui.gallery.InkTool.INJECTION)
+    @Test fun anotacionLesion() = anotacion(com.photomed.app.ui.gallery.InkTool.LESION)
     @Test fun registrarTratamiento() = shot("registrar_tratamiento") {
-        com.photomed.app.ui.expediente.TreatmentDialog(tox, listOf("Toxina botulínica A"), {}, {}, onEditPoints = {}) {}
+        com.photomed.app.ui.expediente.TreatmentDialog(tox, listOf("Toxina botulínica A"), {}, {}) {}
     }
     @Test fun fichaDermatologica() = shot("ficha_dermatologica") {
         com.photomed.app.ui.expediente.SkinRecordDialog(com.photomed.app.data.SkinRecord(phototype = 3, glogau = 2, skinType = "mixta",
@@ -57,3 +83,4 @@ class NewScreensShotTest {
         com.photomed.app.ui.compare.PresentationMode(listOf(a to "Antes · 2 sep", b to "Después · día 14 (Toxina)")) {}
     }
 }
+

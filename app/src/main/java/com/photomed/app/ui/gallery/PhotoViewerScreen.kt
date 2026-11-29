@@ -48,6 +48,7 @@ import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Fullscreen
 import androidx.compose.material.icons.filled.FullscreenExit
 import androidx.compose.material.icons.filled.Draw
+import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.EditCalendar
 import androidx.compose.material.icons.filled.CompareArrows
 import androidx.compose.material.icons.filled.Replay
@@ -163,6 +164,7 @@ fun PhotoViewerScreen(expId: String, zone: Zone, initialName: String, onBack: ()
     // fuera del modo (otra herramienta, otra foto o sin anotar): el borrador se descarta
     LaunchedEffect(polyMode) { if (!polyMode) polyDraft = emptyList() }
     var inkVersion by remember { mutableIntStateOf(0) }
+    var markChoices by remember { mutableStateOf<MarkChoices?>(null) }
     val inkUndo = remember { androidx.compose.runtime.mutableStateMapOf<String, List<com.photomed.app.align.InkSet>>() }
     var metricsSheet by remember { mutableStateOf(false) }
     // horizontal o tableta apaisada: la tabla de medidas va a la derecha de la foto
@@ -198,6 +200,25 @@ fun PhotoViewerScreen(expId: String, zone: Zone, initialName: String, onBack: ()
     // tras cambiar la fecha, la lista se reordena: se vuelve a la misma foto
     LaunchedEffect(list) { list.indexOfFirst { it.displayName == trackName }.takeIf { it >= 0 && it != pager.currentPage }?.let { pager.scrollToPage(it) } }
     val current = list[pager.currentPage.coerceIn(0, list.lastIndex)]
+    // marcas clínicas del modo anotación: opciones (tratamientos de la zona y lesiones) y registros al día tras cada cambio
+    LaunchedEffect(inking, current.uri, inkVersion) {
+        if (!inking) return@LaunchedEffect
+        markChoices = withContext(Dispatchers.IO) { runCatching {
+            val e = repo.getExpediente(expId) ?: return@runCatching null
+            val ts = repo.treatments(e).filter { it.zones.isEmpty() || current.zone in it.zones }
+            val first = com.photomed.app.data.Treatments.lastBefore(ts, current.takenAt, current.zone)
+            val les = repo.lesions(e)
+            MarkChoices((listOfNotNull(first) + ts.sortedByDescending { it.at }.filter { it != first }).map { it.id to "${it.product} · ${com.photomed.app.ui.formatDate(it.at)}" },
+                les.filter { it.removedAt == null }.map { it.number to it.label }, com.photomed.app.data.Lesions.nextNumber(les))
+        }.getOrNull() }
+    }
+    LaunchedEffect(inkVersion) {
+        if (inkVersion == 0) return@LaunchedEffect
+        val ph = current
+        withContext(Dispatchers.IO) { runCatching {
+            repo.getExpediente(expId)?.let { e -> com.photomed.app.data.MarkSync.sync(repo, e, ph, com.photomed.app.align.Annotations.of(context, ph.uri.toString())) }
+        }.onFailure { com.photomed.app.CrashLog.write("Registrar las marcas de la foto", it) } }
+    }
     var retrying by remember { mutableStateOf(false) }
     // fotos cuyo borrado espera la confirmación del sistema: al aceptarla se completa y se limpian sus datos
     var pendingDelete by remember { mutableStateOf<List<Photo>>(emptyList()) }
@@ -284,6 +305,24 @@ fun PhotoViewerScreen(expId: String, zone: Zone, initialName: String, onBack: ()
                             if (dragged) listOf(orig.first(), orig.last()) else listOf(orig.last()),
                             kind = com.photomed.app.align.InkStroke.SYMBOL, shape = st.symbol, text = st.text.trim().ifEmpty { null },
                             side = if (st.side == "auto") "auto" else sideInOriginal(st.side, e), size = wOrig * 6f))
+                    }
+                    // marcas clínicas (un toque): jeringa con la dosis o lesión con su número; van a los registros del expediente
+                    InkTool.INJECTION, InkTool.LESION -> {
+                        val p0 = orig.last(); val ch = markChoices
+                        val inj = st.tool == InkTool.INJECTION
+                        val ref = if (inj) st.markRef.ifBlank { ch?.treatments?.firstOrNull()?.first.orEmpty() }
+                            else st.markRef.takeIf { it.isNotBlank() && it != com.photomed.app.data.MarkSync.NEW_LESION }
+                                ?: (maxOf(ch?.nextLesion ?: 1, (old.strokes.filter { it.mark == com.photomed.app.align.InkStroke.LESION }
+                                    .mapNotNull { it.ref?.toIntOrNull() }.maxOrNull() ?: 0) + 1)).toString()
+                        val v = st.markValue.trim()
+                        val size = 0.045f
+                        old.copy(strokes = old.strokes + com.photomed.app.align.InkStroke(if (inj) 0xFFFFD54F.toInt() else 0xFFFF9E80.toInt(), 0.004f, listOf(p0),
+                            kind = com.photomed.app.align.InkStroke.SYMBOL,
+                            shape = if (inj) com.photomed.app.align.InkRenderer.SYRINGE else com.photomed.app.align.InkRenderer.LESION_MARK,
+                            text = if (inj) v.ifEmpty { null } else "L$ref" + if (v.isNotEmpty()) " · $v mm" else "",
+                            side = "auto", size = size,
+                            mark = if (inj) com.photomed.app.align.InkStroke.INJECTION else com.photomed.app.align.InkStroke.LESION,
+                            ref = ref.ifEmpty { null }, value = v.ifEmpty { null }))
                     }
                     InkTool.SELECT -> old
                     InkTool.ERASE_PAINT -> if (old.strokes.isEmpty()) old else old.copy(strokes = old.strokes + com.photomed.app.align.InkStroke(0, wOrig, orig, erase = true))
@@ -381,7 +420,7 @@ fun PhotoViewerScreen(expId: String, zone: Zone, initialName: String, onBack: ()
                         Icon(Icons.Default.CompareArrows, tr("Comparar"))
                     }
                     IconButton(onClick = { inking = !inking; if (inking) { tracing = false; metricsSheet = false; viewLayers.value = viewLayers.value.copy(notes = true) } }) {
-                        Icon(Icons.Default.Draw, if (inking) tr("Terminar de anotar") else tr("Anotar sobre la foto"))
+                        Icon(Icons.Default.Edit, if (inking) tr("Terminar de anotar") else tr("Anotar sobre la foto"))
                     }
                     IconButton(onClick = { fullscreen = true }) { Icon(Icons.Default.Fullscreen, tr("Pantalla completa")) }
                     pendingShare?.let { anon ->
@@ -516,7 +555,7 @@ fun PhotoViewerScreen(expId: String, zone: Zone, initialName: String, onBack: ()
             }
             // controles de abajo: anotación y edición
             @Composable fun bottomControls() {
-            if (inking && !fullscreen) InkOptions(inkStyle, { inkStyle = it }, Modifier.fillMaxWidth().navigationBarsPadding())
+            if (inking && !fullscreen) InkOptions(inkStyle, { inkStyle = it }, Modifier.fillMaxWidth().navigationBarsPadding(), marks = markChoices)
             if (editing) androidx.compose.foundation.layout.Column(Modifier.fillMaxWidth().background(Color.Black.copy(alpha = 0.55f))) {
                 // la edición se lee al pulsar (no la de la última composición) para encadenar giro, espejo…
                 fun now() = com.photomed.app.align.PhotoEdits.of(context, current.uri.toString())

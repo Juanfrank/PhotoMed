@@ -19,6 +19,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Undo
 import androidx.compose.material.icons.filled.AutoFixOff
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.TrackChanges
+import androidx.compose.material.icons.filled.Vaccines
 import androidx.compose.material.icons.filled.CleaningServices
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
@@ -71,7 +73,10 @@ import com.photomed.app.i18n.trn
  * seleccionar (arrastrar un trazo o símbolo), borrar trazos enteros o borrar como una goma.
  */
 enum class InkTool(private val es: String, val icon: ImageVector) {
-    PEN(trn("Lápiz"), Icons.Default.Edit), SYMBOL(trn("Símbolo"), Icons.Default.Interests), SELECT(trn("Seleccionar y mover"), Icons.Default.OpenWith),
+    PEN(trn("Lápiz"), Icons.Default.Edit), SYMBOL(trn("Símbolo"), Icons.Default.Interests),
+    // marcas clínicas (recomendaciones 34 y 37): van también a los registros del expediente
+    INJECTION(trn("Punto de inyección"), Icons.Default.Vaccines), LESION(trn("Lesión"), Icons.Default.TrackChanges),
+    SELECT(trn("Seleccionar y mover"), Icons.Default.OpenWith),
     ERASE_STROKE(trn("Borrar trazo"), Icons.Default.CleaningServices), ERASE_PAINT(trn("Goma"), Icons.Default.AutoFixOff);
     val label: String get() = tr(es)
 }
@@ -81,7 +86,11 @@ enum class InkTool(private val es: String, val icon: ImageVector) {
  * opcional y el lado del texto («auto»: el que no se superpone).
  */
 data class InkStyle(val tool: InkTool = InkTool.PEN, val color: Int = INK_COLORS[0], val width: Float = 0.006f,
-                    val symbol: String = "circle", val text: String = "", val side: String = "auto") {
+                    val symbol: String = "circle", val text: String = "", val side: String = "auto",
+                    /** Marcas: tratamiento (id) de la inyección o número de la lesión ([com.photomed.app.data.MarkSync.NEW_LESION]: nueva). */
+                    val markRef: String = "",
+                    /** Marcas: dosis de la inyección o diámetro de la lesión (mm). */
+                    val markValue: String = "") {
     /** Tamaño de los marcadores (fracción del ancho): proporcional al grosor elegido. */
     val symbolSize get() = width * 6f
 }
@@ -146,10 +155,38 @@ private fun IconPicker(icons: Map<String, ImageVector>, labels: Map<String, Stri
         }
     }
 
+/**
+ * Opciones de las marcas clínicas de la foto: tratamientos de su zona (id → nombre y fecha; el primero, el último
+ * anterior a la foto) y lesiones del expediente (números) con el siguiente número libre.
+ */
+class MarkChoices(val treatments: List<Pair<String, String>>, val lesions: List<Pair<Int, String>>, val nextLesion: Int)
+
 /** Ajustes de la herramienta elegida (abajo): iconos en lugar de textos (más sitio para la foto). */
 @Composable
-fun InkOptions(style: InkStyle, onStyle: (InkStyle) -> Unit, modifier: Modifier = Modifier) {
+fun InkOptions(style: InkStyle, onStyle: (InkStyle) -> Unit, modifier: Modifier = Modifier, marks: MarkChoices? = null) {
     Column(modifier.background(Color.Black.copy(alpha = 0.7f)).padding(horizontal = 8.dp, vertical = 2.dp)) {
+        @Composable fun field(value: String, label: String, onChange: (String) -> Unit) =
+            androidx.compose.material3.OutlinedTextField(value, { onChange(it.take(12)) }, singleLine = true,
+                placeholder = { Text(label, color = Color.Gray) }, modifier = Modifier.fillMaxWidth().semantics { contentDescription = label },
+                colors = androidx.compose.material3.OutlinedTextFieldDefaults.colors(focusedTextColor = Color.White, unfocusedTextColor = Color.White))
+        @Composable fun chips(items: List<Pair<String, String>>, selected: String, onPick: (String) -> Unit) =
+            Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                items.forEach { (k, l) -> androidx.compose.material3.FilterChip(selected == k, { onPick(k) }, label = { Text(l, color = Color.White) }) }
+            }
+        if (style.tool == InkTool.INJECTION) {
+            val ts = marks?.treatments.orEmpty()
+            if (ts.isEmpty()) Text(tr("Registre el tratamiento en el expediente para vincular los puntos; se marcan igual en la foto."),
+                color = Color.LightGray, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(vertical = 4.dp))
+            else chips(ts, style.markRef.ifBlank { ts.first().first }) { onStyle(style.copy(markRef = it)) }
+            field(style.markValue, tr("Dosis del punto (p. ej. 4 U)")) { onStyle(style.copy(markValue = it)) }
+        }
+        if (style.tool == InkTool.LESION) {
+            val next = marks?.nextLesion ?: 1
+            chips(listOf(com.photomed.app.data.MarkSync.NEW_LESION to tr("Nueva (L%1\$d)", next)) +
+                marks?.lesions.orEmpty().map { (n, l) -> "$n" to ("L$n" + if (l.isNotBlank()) " · $l" else "") },
+                style.markRef.ifBlank { com.photomed.app.data.MarkSync.NEW_LESION }) { onStyle(style.copy(markRef = it)) }
+            field(style.markValue, tr("Diámetro, mm (opcional)")) { onStyle(style.copy(markValue = it)) }
+        }
         if (style.tool == InkTool.SYMBOL) {
             IconPicker(SYMBOL_ICONS, SYMBOL_LABELS, style.symbol, { onStyle(style.copy(symbol = it)) }, tr("Símbolo"))
             if (style.symbol != "polyline") Row(verticalAlignment = Alignment.CenterVertically) {
@@ -172,7 +209,7 @@ fun InkOptions(style: InkStyle, onStyle: (InkStyle) -> Unit, modifier: Modifier 
                 }
             }
         }
-        if (style.tool != InkTool.SELECT) Row(verticalAlignment = Alignment.CenterVertically) {
+        if (style.tool !in setOf(InkTool.SELECT, InkTool.INJECTION, InkTool.LESION)) Row(verticalAlignment = Alignment.CenterVertically) {
             Icon(if (style.tool == InkTool.SYMBOL) Icons.Default.PhotoSizeSelectSmall else Icons.Default.LineWeight, null, tint = Color.LightGray)
             Box(Modifier.padding(start = 8.dp).size(24.dp), contentAlignment = Alignment.Center) {
                 val d = (style.width * 900f).coerceIn(2f, 22f).dp

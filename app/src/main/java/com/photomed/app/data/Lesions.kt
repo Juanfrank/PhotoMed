@@ -14,7 +14,9 @@ data class Lesion(val number: Int, val zone: Zone, val x: Float, val y: Float, v
     val code: String get() = "L$number"
 }
 
-data class LesionObservation(val at: Long, val diameterMm: String = "", val note: String = "")
+data class LesionObservation(val at: Long, val diameterMm: String = "", val note: String = "",
+                             /** Foto en la que se marcó (modo anotación). */
+                             val photo: String = "")
 
 object Lesions {
     const val FILE = "lesiones.json"
@@ -24,7 +26,7 @@ object Lesions {
         (0 until a.length()).mapNotNull { i -> a.getJSONObject(i).let { o -> Zone.fromId(o.optString("zone"))?.let { z ->
             val obs = o.optJSONArray("obs") ?: JSONArray()
             Lesion(o.getInt("n"), z, o.getDouble("x").toFloat(), o.getDouble("y").toFloat(), o.optString("label"), o.optLong("created"),
-                (0 until obs.length()).map { k -> obs.getJSONObject(k).let { LesionObservation(it.getLong("at"), it.optString("d"), it.optString("note")) } },
+                (0 until obs.length()).map { k -> obs.getJSONObject(k).let { LesionObservation(it.getLong("at"), it.optString("d"), it.optString("note"), it.optString("photo")) } },
                 if (o.has("removed")) o.getLong("removed") else null)
         } } }
     }.getOrDefault(emptyList())
@@ -32,7 +34,7 @@ object Lesions {
     fun write(dir: File, list: List<Lesion>) = com.photomed.app.align.AtomicFile.write(File(dir, FILE), JSONArray().apply {
         list.sortedBy { it.number }.forEach { l -> put(JSONObject().put("n", l.number).put("zone", l.zone.id).put("x", l.x.toDouble()).put("y", l.y.toDouble())
             .put("label", l.label).put("created", l.createdAt).apply { l.removedAt?.let { put("removed", it) } }
-            .put("obs", JSONArray().apply { l.observations.forEach { o -> put(JSONObject().put("at", o.at).put("d", o.diameterMm).put("note", o.note)) } })) }
+            .put("obs", JSONArray().apply { l.observations.forEach { o -> put(JSONObject().put("at", o.at).put("d", o.diameterMm).put("note", o.note).put("photo", o.photo)) } })) }
     }.toString(2))
 
     /** Siguiente número (no se reutilizan: una lesión retirada conserva el suyo). */

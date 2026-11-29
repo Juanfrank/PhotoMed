@@ -2,6 +2,14 @@
 
 Registro de cambios de cada versión, de la más reciente a la más antigua.
 
+## 2.71 — 29 de noviembre de 2026
+
+- **Inyecciones y lesiones en el modo anotación**: ya no hay pantallas aparte. En la barra de anotación, el lápiz
+  marca, la jeringa coloca puntos de inyección (con su dosis y el tratamiento de la zona) y la diana marca lesiones
+  (nueva o existente, con su número y, si se quiere, el diámetro). Las marcas van sobre la foto real y alimentan solas
+  el tratamiento y el registro de lesiones del expediente; borrar o deshacer una marca la quita también del registro.
+- Correcciones visuales: cortina de la presentación, zonas del tratamiento por categoría, fototipo VI.
+
 ## 2.70 — 29 de noviembre de 2026
 
 Recomendaciones grandes del panel de expertos (ver docs/REVISION_EXPERTOS.md):

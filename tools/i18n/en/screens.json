@@ -749,5 +749,17 @@
   "Repetibilidad (%1$d fotos)": "Repeatability (%1$d photos)",
   "Para fotos repetidas de la misma toma (mismo día, sin tratamiento entre ellas): cuánto varía cada medida al repetir la foto. Un coeficiente de variación bajo indica medidas estables.": "For repeated photos of the same shot (same day, no treatment in between): how much each measurement varies when the photo is retaken. A low coefficient of variation means stable measurements.",
   "No hay medidas en al menos 3 fotos (active las capas con medidas).": "No measurement appears in at least 3 photos (turn on the layers with measurements).",
-  "media %1$s · DE %2$s · CV %3$s": "mean %1$s · SD %2$s · CV %3$s"
+  "media %1$s · DE %2$s · CV %3$s": "mean %1$s · SD %2$s · CV %3$s",
+  "Márquelas en la foto (modo anotación, herramienta «Lesión»); cada una conserva su número en todas las visitas.": "Mark them on the photo (annotation mode, \"Lesion\" tool); each keeps its number across visits.",
+  "Se marcan en la foto: abra la foto, modo anotación, herramienta «Lesión». Cada marca guarda su número y, si lo anota, el diámetro.": "They are marked on the photo: open the photo, annotation mode, \"Lesion\" tool. Each mark keeps its number and, if entered, the diameter.",
+  "Ninguna todavía.": "None yet.",
+  "sin observaciones": "no observations",
+  "Puntos de inyección: márquelos en la foto (modo anotación, herramienta «Punto de inyección»).": "Injection points: mark them on the photo (annotation mode, \"Injection point\" tool).",
+  "Puntos de inyección: %1$s": "Injection points: %1$s",
+  "Punto de inyección": "Injection point",
+  "Lesión": "Lesion",
+  "Registre el tratamiento en el expediente para vincular los puntos; se marcan igual en la foto.": "Record the treatment in the patient record to link the points; they are still marked on the photo.",
+  "Dosis del punto (p. ej. 4 U)": "Dose at this point (e.g. 4 U)",
+  "Nueva (L%1$d)": "New (L%1$d)",
+  "Diámetro, mm (opcional)": "Diameter, mm (optional)"
 }

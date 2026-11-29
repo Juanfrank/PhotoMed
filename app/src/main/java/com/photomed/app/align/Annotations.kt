@@ -25,9 +25,15 @@ data class InkStroke(val color: Int, val width: Float, val points: List<Pt>, val
                      /** Texto del símbolo y lado donde va: "top", "bottom", "left", "right". */
                      val text: String? = null, val side: String? = null,
                      /** Tamaño del símbolo (fracción del ancho, como [width]). */
-                     val size: Float = 0f) {
+                     val size: Float = 0f,
+                     /**
+                      * Marca clínica (recomendaciones 34 y 37): [INJECTION] (punto de inyección; [ref] = id del tratamiento,
+                      * [value] = dosis) o [LESION] ([ref] = número de la lesión, [value] = diámetro en mm). null: anotación libre.
+                      */
+                     val mark: String? = null, val ref: String? = null, val value: String? = null) {
     companion object {
         const val FREE = "free"; const val SYMBOL = "symbol"
+        const val INJECTION = "inyeccion"; const val LESION = "lesion"
         /** Antiguas «formas» (2.32): se leen como símbolos arrastrados. */
         const val LEGACY_SHAPE = "shape"
         val SYMBOLS = listOf("dot", "circle", "triangle", "square", "x", "plus", "star", "line", "arrow", "polyline")
@@ -75,6 +81,7 @@ object Annotations {
                     if (k.kind != InkStroke.FREE) put("k", k.kind)
                     k.shape?.let { put("s", it) }; k.text?.let { put("t", it) }; k.side?.let { put("d", it) }
                     if (k.size > 0f) put("z", (k.size * 100000f).roundToInt() / 100000.0)
+                    k.mark?.let { put("mk", it) }; k.ref?.let { put("rf", it) }; k.value?.let { put("vl", it) }
                 })
         }
     }).toString()
@@ -101,7 +108,8 @@ object Annotations {
             } else
             InkStroke(k.getInt("c"), k.getDouble("w").toFloat(), pts,
                 k.optBoolean("e"), kind, shape, k.optString("t").ifEmpty { null },
-                k.optString("d").ifEmpty { null }, k.optDouble("z", 0.0).toFloat())
+                k.optString("d").ifEmpty { null }, k.optDouble("z", 0.0).toFloat(),
+                k.optString("mk").ifEmpty { null }, k.optString("rf").ifEmpty { null }, k.optString("vl").ifEmpty { null })
         })
     }.getOrNull()
 

@@ -54,6 +54,7 @@
     <string name="t_09429b8c043a" formatted="false">Toque la misma zona de piel en cada foto (p. ej. el centro de la mejilla).</string>
     <string name="t_095408637b0d" formatted="false">Girar 90°</string>
     <string name="t_095aaf79edc2" formatted="false">No se encontró la cabeza en la foto (pelo y piel de la segmentación).</string>
+    <string name="t_0992ecc96e2f" formatted="false">Márquelas en la foto (modo anotación, herramienta «Lesión»); cada una conserva su número en todas las visitas.</string>
     <string name="t_09b1747ecb81" formatted="false">No se encontraron arrugas ni surcos medibles.</string>
     <string name="t_09cbeb561d9f" formatted="false">El protocolo no tiene tomas.</string>
     <string name="t_09d0f2d1bcf2" formatted="false">blanco</string>
@@ -192,14 +193,11 @@
     <string name="t_1ab37b7844b5" formatted="false">No hay medidas en al menos 3 fotos (active las capas con medidas).</string>
     <string name="t_1ac260c89ac2" formatted="false">Analizando %1$d/%2$d…</string>
     <string name="t_1b077769f9df" formatted="false">Derecha</string>
-    <string name="t_1b835417feab" formatted="false">Mapa de lesiones</string>
     <string name="t_1b879174623e" formatted="false">Opciones del protocolo %1$s</string>
-    <string name="t_1b89936eaef3" formatted="false">%1$d lesiones</string>
     <string name="t_1ba4db38f99b" formatted="false">mandíbula</string>
     <string name="t_1bd659974baf" formatted="false">Mano a la %1$s de la imagen: muestre la palma</string>
     <string name="t_1bed538322b1" formatted="false">Automático (piel)</string>
     <string name="t_1bf47ad22d07" formatted="false">Elegir</string>
-    <string name="t_1c2ec9062aa8" formatted="false">Marcada el %1$s</string>
     <string name="t_1c7402de2578" formatted="false">El archivo no es una imagen</string>
     <string name="t_1c9343471f2d" formatted="false">Registrar consentimiento</string>
     <string name="t_1cea21863d87" formatted="false">Alergias</string>
@@ -229,7 +227,6 @@
     <string name="t_21387001ad3d" formatted="false">Luz mínima en el rostro: sin exigir</string>
     <string name="t_21462af5c782" formatted="false">Ancho hendidura, mm</string>
     <string name="t_2165b6dd853c" formatted="false">Mostrar en la foto: %1$s</string>
-    <string name="t_21769cb8e47a" formatted="false">Dosis (p. ej. 4 U, 0,1 ml)</string>
     <string name="t_218a79c95847" formatted="false">ITA° ojera / mejilla</string>
     <string name="t_21a686deba9a" formatted="false">Solo la selección: %1$s</string>
     <string name="t_21b89cc3390d" formatted="false">el tórax</string>
@@ -318,7 +315,6 @@
     <string name="t_2eb0803dcb94" formatted="false">Con tomas pendientes</string>
     <string name="t_2eb6ad5c0c0b" formatted="false">Primer plano del ojo derecho, mirada al frente; pupila en la cruz, cola de la ceja y patas de gallo dentro del encuadre (a la izquierda); en reposo y sonriendo.</string>
     <string name="t_2ed80384fc08" formatted="false">No se pudo preparar el paquete de resultados</string>
-    <string name="t_2ef39a4850e2" formatted="false">Nueva observación</string>
     <string name="t_2f0ce3a73424" formatted="false">No se pudo crear el archivo en la galería</string>
     <string name="t_2f5805dbb3fc" formatted="false">Sin joyas ni ropa en la zona</string>
     <string name="t_2fa4eae4aa41" formatted="false">nuca y hombros</string>
@@ -391,7 +387,6 @@
     <string name="t_386435ce74e6" formatted="false">Ángulo de la foto %1$d</string>
     <string name="t_3869222c591a" formatted="false">≈ %1$s cm: aléjese ≥ 1 m y use zoom</string>
     <string name="t_3897f53716ec" formatted="false">Autor</string>
-    <string name="t_38bcd2a6a4af" formatted="false">Puntos de inyección · %1$s</string>
     <string name="t_394b982af15b" formatted="false">Barba o bigote en %1$d %% de la parte inferior de la cara: los surcos de esa zona se trazan y miden solo sobre la piel visible (las líneas marcadas con ✱ son parciales).</string>
     <string name="t_3955ae52535b" formatted="false">Medidas no comparables en mm: escala distinta entre fotos (%1$s)</string>
     <string name="t_3968e915637e" formatted="false">"Diferencia de color ΔE2000: %1$.1f → %2$.1f  (≤ 2: apenas perceptible)"</string>
@@ -496,6 +491,7 @@
     <string name="t_47d44ee49060" formatted="false">Ancho, mm</string>
     <string name="t_47f434181700" formatted="false">Mover a la izquierda</string>
     <string name="t_47f758dd8576" formatted="false">%1$d tomas · %2$d fotos</string>
+    <string name="t_4801d4f61c77" formatted="false">Nueva (L%1$d)</string>
     <string name="t_487178f56e5f" formatted="false">Alineadas a la foto 1 · %1$d/%2$d</string>
     <string name="t_48808adf781f" formatted="false">Siguen dentro de PhotoMed: la app no las muestra hasta moverlas.</string>
     <string name="t_48828a735f8e" formatted="false">Longitud, % del ancho</string>
@@ -545,7 +541,6 @@
     <string name="t_5002b07aad4c" formatted="false">Abrir expediente</string>
     <string name="t_5012ae9497dd" formatted="false">Cuero cabelludo visible entre el pelo en la imagen (segmentación y color), no pelos por cm². Sirve para comparar tomas iguales del mismo paciente (luz, peinado, cabello seco); la valoración es del profesional.</string>
     <string name="t_5017da185ac2" formatted="false">deje solo al paciente en el encuadre (se usa la cara más grande)</string>
-    <string name="t_502f3159ea49" formatted="false">Nueva lesión L%1$d</string>
     <string name="t_503368ce9def" formatted="false">Iris (mm)</string>
     <string name="t_50482af326c7" formatted="false">Paciente de pie, pies paralelos separados; cámara cenital sobre el dorso.</string>
     <string name="t_504ba47b717f" formatted="false">derecha</string>
@@ -589,7 +584,6 @@
     <string name="t_568489c3d3c8" formatted="false">Sin logo</string>
     <string name="t_569e67fe790e" formatted="false">Capas en la imagen</string>
     <string name="t_56cc67e3f310" formatted="false">Encuadre el brazo entero: hombro, codo y muñeca</string>
-    <string name="t_56fd8f8c85be" formatted="false">Dosis del punto</string>
     <string name="t_5749b90fc97f" formatted="false">Mentón al frente: mire a la cámara</string>
     <string name="t_575dab1075d7" formatted="false">Iniciar sesión de fotos (protocolos)</string>
     <string name="t_57a4cce1c970" formatted="false">línea de implantación frontal, raya, entradas y patrón del cabello</string>
@@ -676,7 +670,6 @@
     <string name="t_64c7f70f7b18" formatted="false">Tronco</string>
     <string name="t_64f8f2eec788" formatted="false">Inclinación de los hombros, °</string>
     <string name="t_65096f5908da" formatted="false">gire la cabeza hacia la derecha de la imagen %1$s°</string>
-    <string name="t_6543cd4499e3" formatted="false">Marque a mano lunares o lesiones a seguir; cada una conserva su número en todas las visitas.</string>
     <string name="t_6572ce7a8e89" formatted="false">Punto</string>
     <string name="t_657cf4f67345" formatted="false">Filtrum (subnasal → labio), mm</string>
     <string name="t_657e6bd7dca9" formatted="false">Tricología</string>
@@ -760,7 +753,6 @@
     <string name="t_70661bd0b08b" formatted="false">Foto %1$d: %2$s</string>
     <string name="t_70b3b2f4924e" formatted="false">contorno craneal y orejas</string>
     <string name="t_7167c70600d6" formatted="false">Rasgos: distancias proyectadas en la foto (dependen del giro de la cabeza).</string>
-    <string name="t_71763bd5f86d" formatted="false">Dibujo de %1$s con %2$d lesiones</string>
     <string name="t_7192150aa159" formatted="false">✱ Parcialmente cubierto por barba o bigote: se mide solo la parte visible.</string>
     <string name="t_71aa46677249" formatted="false">Trazo %1$d</string>
     <string name="t_71e73d8c199c" formatted="false">Ordenar por %1$s</string>
@@ -823,6 +815,7 @@
     <string name="t_7b1cc2277603" formatted="false">Máximo %1$d fotos: se quitó la primera elegida</string>
     <string name="t_7b57b8e6ff9c" formatted="false">Arriba a la derecha</string>
     <string name="t_7b9b7104f60d" formatted="false">Profundidad, mm</string>
+    <string name="t_7bce6302b37c" formatted="false">Puntos de inyección: %1$s</string>
     <string name="t_7bd9ca0c7776" formatted="false">Bradford + gradación de piel</string>
     <string name="t_7c202a18e673" formatted="false">Labio superior</string>
     <string name="t_7c65fc302912" formatted="false">zoom %1$.1f× vs %2$.1f×</string>
@@ -863,6 +856,7 @@
     <string name="t_81ee0c76034a" formatted="false">Ambas manos sobre fondo liso, dedos ligeramente separados, cámara paralela a la superficie.</string>
     <string name="t_81f060cbca57" formatted="false">estimada (30 cm)</string>
     <string name="t_82d7030f5dd9" formatted="false">Restaurar líneas eliminadas (%1$d)</string>
+    <string name="t_82d79c6ad067" formatted="false">Dosis del punto (p. ej. 4 U)</string>
     <string name="t_82ea0b20ea1e" formatted="false">Lesiones marcadas (%1$d)</string>
     <string name="t_82eb11e9105d" formatted="false">Expresión: sonreír al máximo</string>
     <string name="t_831f8c23aa69" formatted="false">No se pudo renombrar la foto</string>
@@ -923,7 +917,6 @@
     <string name="t_8919dc27cc0f" formatted="false">recorte común</string>
     <string name="t_891dbe279c2c" formatted="false">Puntos coincidentes (%)</string>
     <string name="t_891f467b3875" formatted="false">del recorrido</string>
-    <string name="t_898257e48f37" formatted="false">Diámetro medido, mm (opcional)</string>
     <string name="t_89a8ce292406" formatted="false">Cabeza inclinada: contorno, ojos, cejas y línea del pelo; no se pudo medir el cabeceo y las alturas de la frente van sin corregir.</string>
     <string name="t_89d8bfc90c14" formatted="false">Ceja derecha</string>
     <string name="t_89e7216c0a76" formatted="false">Protocolo del %1$s</string>
@@ -938,15 +931,12 @@
     <string name="t_8b44404982d5" formatted="false">Cintura / caderas (piel), %</string>
     <string name="t_8b466bbdf18d" formatted="false">Disparo automático al coincidir</string>
     <string name="t_8b6f303fb29c" formatted="false">Sobre la cola de la ceja derecha (canto externo), mm</string>
-    <string name="t_8baf5235df80" formatted="false">Dibujo de %1$s con %2$d puntos</string>
     <string name="t_8be3cd8b6d72" formatted="false">Sobre la ceja derecha (vertical de la pupila), mm</string>
     <string name="t_8be5decf7efa" formatted="false">dedos, tobillos, talones y bordes de los pies</string>
     <string name="t_8bfbba394d06" formatted="false">" (%1$d ya estaban)"</string>
     <string name="t_8bfca062c8c0" formatted="false">Vibración y sonido de guía</string>
-    <string name="t_8c3aaa0931b7" formatted="false">Diámetro medido, mm</string>
     <string name="t_8c4f68ad6b93" formatted="false">PhotoMed %1$s · página %2$d</string>
     <string name="t_8c5c68006d39" formatted="false">Se necesitan dos fotografías</string>
-    <string name="t_8c92554977b5" formatted="false">Descripción (opcional)</string>
     <string name="t_8cc90afa4e92" formatted="false">Restablecer zoom</string>
     <string name="t_8cd230afce43" formatted="false">Descubra %1$s (se ve ropa o no se ve la piel)</string>
     <string name="t_8cf0115edc5b" formatted="false">PhotoMed</string>
@@ -963,7 +953,6 @@
     <string name="t_8e149752ad1a" formatted="false">Relieve: %1$s</string>
     <string name="t_8e15f4b1a1d2" formatted="false">Quitar igualación de color</string>
     <string name="t_8e34ebf80134" formatted="false">Gire un poco menos</string>
-    <string name="t_8e520b7658fa" formatted="false">Sin observaciones.</string>
     <string name="t_8edd895923c2" formatted="false">Revertir el trazado de %1$s</string>
     <string name="t_8ee7fd23efb7" formatted="false">Coincidencia mínima de la toma %1$d</string>
     <string name="t_8f0bce1ba72e" formatted="false">cejas y contorno frontal</string>
@@ -1037,7 +1026,6 @@
     <string name="t_9b6c44cdcc72" formatted="false">contornos de todo lo visible (silueta y bordes)</string>
     <string name="t_9b789c6e0860" formatted="false">Profesional que lo recoge</string>
     <string name="t_9b7b8cbacd98" formatted="false">Abajo a la derecha</string>
-    <string name="t_9b877234039a" formatted="false">Puntos de inyección (%1$d)</string>
     <string name="t_9c0c1faf65ce" formatted="false">Textura irregular (celulitis)</string>
     <string name="t_9c2a3809fcaa" formatted="false">Plegar la toma %1$d</string>
     <string name="t_9c2edb480558" formatted="false">Aplicar a la comparación</string>
@@ -1051,12 +1039,12 @@
     <string name="t_9d216d7dbc1b" formatted="false">Se eliminará de la galería del teléfono y del expediente.</string>
     <string name="t_9da61737286a" formatted="false">Mano a la %1$s de la imagen: que se vean las falanges de todos los dedos (%2$s)</string>
     <string name="t_9dcc5693fc83" formatted="false">Disparo automático activado</string>
+    <string name="t_9dfa5f92b2dc" formatted="false">Ninguna todavía.</string>
     <string name="t_9e33a91b0e7e" formatted="false">No se encontró piel para igualar</string>
     <string name="t_9e6c481a4c16" formatted="false">Imprímala y póngala junto a la zona del cuerpo, en el mismo plano: las fotos dan medidas en cm y el gris de referencia del color.</string>
     <string name="t_9e975e601be9" formatted="false">Encuadre el cuero cabelludo, no la cara</string>
     <string name="t_9ea0ba1197c5" formatted="false">%1$d de %2$d</string>
     <string name="t_9ee1b812c554" formatted="false">Algunas fotografías no se pudieron compartir</string>
-    <string name="t_9ee349e8c982" formatted="false">Anotar</string>
     <string name="t_9f0a54155487" formatted="false">Corona (coronilla)</string>
     <string name="t_9f2977f609e7" formatted="false">grasa</string>
     <string name="t_9f494a0c7bc4" formatted="false">Desplegar</string>
@@ -1091,6 +1079,7 @@
     <string name="t_a48fd6aa2e9e" formatted="false">El archivo no es una copia de PhotoMed.</string>
     <string name="t_a4b65578b7c4" formatted="false">Alto (% ancho de imagen)</string>
     <string name="t_a4d6b59ea3d7" formatted="false">Borrar búsqueda</string>
+    <string name="t_a4df206524d0" formatted="false">sin observaciones</string>
     <string name="t_a4f333b619bb" formatted="false">Eliminar expediente</string>
     <string name="t_a4fd3d637813" formatted="false">Acerca de y legal</string>
     <string name="t_a5021d114591" formatted="false">Diámetro mayor, mm</string>
@@ -1136,6 +1125,7 @@
     <string name="t_aaa4f82e010a" formatted="false">coincidencia %1$d %%</string>
     <string name="t_aab9a9914310" formatted="false">Buscando al paciente…</string>
     <string name="t_ab0c6b540726" formatted="false">1 zona</string>
+    <string name="t_abc526727761" formatted="false">Diámetro, mm (opcional)</string>
     <string name="t_ac336ab5f83c" formatted="false">Exportar imágenes ajustadas</string>
     <string name="t_ac4c285af4b5" formatted="false">Exhaustiva</string>
     <string name="t_ac997155fa87" formatted="false">orejas</string>
@@ -1226,7 +1216,6 @@
     <string name="t_b8930832daea" formatted="false">Altura de los pezones (hombros → caderas), %</string>
     <string name="t_b8a5dba530e5" formatted="false">Hoy hay 1 control de seguimiento</string>
     <string name="t_b8c89cbb87d4" formatted="false">Texto corto (opcional)</string>
-    <string name="t_b8dbfebec7e9" formatted="false">Toque para marcar un punto con su dosis; toque un punto para quitarlo. Es el registro del profesional: la app no sugiere puntos ni dosis.</string>
     <string name="t_b8de92df739d" formatted="false">%1$s · %2$s</string>
     <string name="t_b90b02a0f5e6" formatted="false">Toma %1$d: zona desconocida «%2$s».</string>
     <string name="t_b914c1386093" formatted="false">Diferencia de luz entre mejillas: máx. %1$d %%</string>
@@ -1234,6 +1223,7 @@
     <string name="t_b98f941ce727" formatted="false">Cuerpo</string>
     <string name="t_b9b78451e24f" formatted="false">Ojo derecho</string>
     <string name="t_ba1855345cf7" formatted="false">Proporción ancho/alto</string>
+    <string name="t_ba263021112e" formatted="false">Lesión</string>
     <string name="t_baf06b3da531" formatted="false">Después (ajustada)</string>
     <string name="t_baf29b04a9c1" formatted="false">Frente, línea</string>
     <string name="t_bb0a63a6a973" formatted="false">Compartir resultados con datos del paciente</string>
@@ -1334,6 +1324,7 @@
     <string name="t_c8af8b38a289" formatted="false">Movidas %1$d fotos; %2$d no se pudieron mover y siguen en el sitio anterior (puede reintentarlo abajo).</string>
     <string name="t_c8b4a70c0ff3" formatted="false">Lado</string>
     <string name="t_c8b670ee5707" formatted="false">Proporción sup./inf.</string>
+    <string name="t_c8d758e61ae2" formatted="false">Se marcan en la foto: abra la foto, modo anotación, herramienta «Lesión». Cada marca guarda su número y, si lo anota, el diámetro.</string>
     <string name="t_c90bc1798963" formatted="false">Ojos y cejas</string>
     <string name="t_c90c8de0ac7e" formatted="false">Raya peinada como en la referencia</string>
     <string name="t_c957a98f6d23" formatted="false">Mantenga el teléfono quieto</string>
@@ -1509,6 +1500,7 @@
     <string name="t_e0c143aeb928" formatted="false">Cuero cabelludo visible</string>
     <string name="t_e0d877a84b4d" formatted="false">bermellón, comisuras y base nasal</string>
     <string name="t_e0d89c12623b" formatted="false">está a ≈ %1$s cm: aléjese al menos 1 m y use el zoom</string>
+    <string name="t_e12b2b339e1d" formatted="false">Puntos de inyección: márquelos en la foto (modo anotación, herramienta «Punto de inyección»).</string>
     <string name="t_e14e4c18206d" formatted="false">remolino de la coronilla</string>
     <string name="t_e173bcd28ab9" formatted="false">%1$d álbumes de la galería llevan el nombre del paciente. Se renombran al número de expediente (o P0001…); las fotos no cambian.</string>
     <string name="t_e1939b366d13" formatted="false">Mano a la %1$s de la imagen: que se vean todos los dedos extendidos, hacia abajo</string>
@@ -1559,6 +1551,7 @@
     <string name="t_e87e0d301789" formatted="false">Goma</string>
     <string name="t_e88388049d38" formatted="false">Exposición bloqueada al disparar</string>
     <string name="t_e88ee37fbbc3" formatted="false">\nLa luz pedida se ajustó a la de la referencia.</string>
+    <string name="t_e8a88caa558e" formatted="false">Punto de inyección</string>
     <string name="t_e8dbdbb390f6" formatted="false">Arriba</string>
     <string name="t_e8f77fe9b2a0" formatted="false">Distancia: %1$s cm → %2$s cm</string>
     <string name="t_e8fe7fbede72" formatted="false">No se encontraron arrugas ni surcos medibles en esta foto (piel lisa, poca resolución de la cara o luz muy plana).</string>
@@ -1621,7 +1614,6 @@
     <string name="t_f0a5237fcef5" formatted="false">Explique qué se fotografiará y para qué</string>
     <string name="t_f0fa88bf23ce" formatted="false">Compartir resultados</string>
     <string name="t_f12194584047" formatted="false">Consentimiento no registrado</string>
-    <string name="t_f14dcb112e91" formatted="false">Elija primero las zonas tratadas.</string>
     <string name="t_f160e84da1b1" formatted="false">silueta abdominal, glúteo y axila</string>
     <string name="t_f1cf91e0bddc" formatted="false">Desviación hacia abajo</string>
     <string name="t_f1ff8ac62d87" formatted="false">contorno craneal</string>
@@ -1650,7 +1642,6 @@
     <string name="t_f475001fcf6e" formatted="false">Tomar foto</string>
     <string name="t_f4b5577efe38" formatted="false">Desbloquear</string>
     <string name="t_f52b75fee096" formatted="false">1 foto</string>
-    <string name="t_f52e34a016c5" formatted="false">Marcar puntos de inyección</string>
     <string name="t_f56d196357fb" formatted="false">Zona</string>
     <string name="t_f570a9f1e47c" formatted="false">%1$d tomas pendientes</string>
     <string name="t_f5de73640de0" formatted="false">Añada al menos una toma</string>
@@ -1698,6 +1689,7 @@
     <string name="t_fbb4a7f35c17" formatted="false">Cabeza: girar a la izquierda %1$s°</string>
     <string name="t_fc0999e5ff4d" formatted="false">Protocolos de fotos</string>
     <string name="t_fc30b467bc43" formatted="false">Ocultar detalles</string>
+    <string name="t_fc4b022b3604" formatted="false">Registre el tratamiento en el expediente para vincular los puntos; se marcan igual en la foto.</string>
     <string name="t_fc737fa77cae" formatted="false">Mover después</string>
     <string name="t_fcb326592a25" formatted="false">Cámara</string>
     <string name="t_fcbdb9ea5b27" formatted="false">Bajar la toma %1$d</string>
@@ -1716,5 +1708,4 @@
     <string name="t_feced300ca37" formatted="false">Se guardaron %1$d foto(s) pendientes</string>
     <string name="t_fed08c95a026" formatted="false">Analizando el cuero cabelludo…</string>
     <string name="t_ff2c03c8aeb8" formatted="false">Vista en espejo (cámara frontal)</string>
-    <string name="t_ff9f630d7a78" formatted="false">Toque para marcar una lesión nueva; toque un número para ver o anotar su evolución. Registro del profesional: la app no detecta ni compara lesiones.</string>
 </resources>

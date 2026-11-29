@@ -28,7 +28,9 @@ data class Treatment(
 )
 
 /** Punto de inyección en el diagrama de la zona (coordenadas en fracción del ancho y del alto) con su dosis. */
-data class InjectionPoint(val zone: Zone, val x: Float, val y: Float, val dose: String = "", val note: String = "")
+data class InjectionPoint(val zone: Zone, val x: Float, val y: Float, val dose: String = "", val note: String = "",
+                          /** Foto en la que se marcó (modo anotación); las coordenadas son de esa foto. */
+                          val photo: String = "")
 
 object Treatments {
     const val FILE = "tratamientos.json"
@@ -58,7 +60,7 @@ object Treatments {
         .put("unit", t.unit).put("lot", t.lot).put("zones", JSONArray(t.zones.map { it.id })).put("notes", t.notes)
         .apply { t.controlAt?.let { put("controlAt", it) } }
         .put("points", JSONArray().apply { t.points.forEach { p -> put(JSONObject().put("zone", p.zone.id).put("x", p.x.toDouble())
-            .put("y", p.y.toDouble()).put("dose", p.dose).put("note", p.note)) } })
+            .put("y", p.y.toDouble()).put("dose", p.dose).put("note", p.note).put("photo", p.photo)) } })
         .put("scales", JSONObject(t.scales))
 
     private fun fromJson(o: JSONObject): Treatment {
@@ -69,7 +71,7 @@ object Treatments {
             o.optString("lot"), (0 until zs.length()).mapNotNull { Zone.fromId(zs.getString(it)) }.toSet(), o.optString("notes"),
             if (o.has("controlAt")) o.getLong("controlAt") else null,
             (0 until ps.length()).mapNotNull { i -> ps.getJSONObject(i).let { p -> Zone.fromId(p.optString("zone"))?.let { z ->
-                InjectionPoint(z, p.getDouble("x").toFloat(), p.getDouble("y").toFloat(), p.optString("dose"), p.optString("note")) } } },
+                InjectionPoint(z, p.getDouble("x").toFloat(), p.getDouble("y").toFloat(), p.optString("dose"), p.optString("note"), p.optString("photo")) } } },
             sc.keys().asSequence().associateWith { sc.getString(it) })
     }
 }
