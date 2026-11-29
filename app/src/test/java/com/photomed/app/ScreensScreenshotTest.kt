@@ -89,7 +89,15 @@ class SettingsScreenshotTest {
         // la pantalla de ajustes consulta los expedientes (renombrar álbumes): un repositorio vacío en un directorio temporal
         val dir = java.nio.file.Files.createTempDirectory("ajustes").toFile()
         val repo = com.photomed.app.data.PhotoRepository(java.io.File(dir, "meta"), com.photomed.app.data.FilePhotoStore(java.io.File(dir, "fotos")))
-        androidx.compose.runtime.CompositionLocalProvider(com.photomed.app.ui.LocalRepository provides repo) {
+        // copias de seguridad: lanzadores de documentos (en la app los da la actividad)
+        val owner = object : androidx.activity.result.ActivityResultRegistryOwner {
+            override val activityResultRegistry = object : androidx.activity.result.ActivityResultRegistry() {
+                override fun <I, O> onLaunch(requestCode: Int, contract: androidx.activity.result.contract.ActivityResultContract<I, O>, input: I,
+                                             options: androidx.core.app.ActivityOptionsCompat?) {}
+            }
+        }
+        androidx.compose.runtime.CompositionLocalProvider(com.photomed.app.ui.LocalRepository provides repo,
+            androidx.activity.compose.LocalActivityResultRegistryOwner provides owner) {
             com.photomed.app.ui.theme.PhotoMedTheme { com.photomed.app.ui.settings.SettingsScreen(onBack = {}) }
         }
     }
