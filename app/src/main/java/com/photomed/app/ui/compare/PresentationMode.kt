@@ -37,8 +37,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.Dialog
-import androidx.compose.ui.window.DialogProperties
 import com.photomed.app.i18n.tr
 import com.photomed.app.ui.privacy.AppPrivacy
 
@@ -70,8 +68,9 @@ fun PresentationMode(images: List<Pair<Bitmap, String>>?, onExit: () -> Unit) {
     fun exit() {
         if (activity != null && AppPrivacy.deviceSecure(context)) AppPrivacy.authenticate(activity) { onExit() } else onExit()
     }
-    Dialog(onDismissRequest = { hint = true }, properties = DialogProperties(usePlatformDefaultWidth = false, dismissOnBackPress = true,
-        dismissOnClickOutside = false, decorFitsSystemWindows = false)) {
+    // en la ventana de la app (sin diálogo a pantalla completa), por encima de Comparar; Atrás solo recuerda cómo salir
+    androidx.activity.compose.BackHandler { hint = true }
+    run {
         Box(Modifier.fillMaxSize().background(Color.Black).pointerInput(Unit) {
             detectTapGestures(onLongPress = { exit() }, onTap = { hint = !hint })
         }) {

@@ -863,7 +863,9 @@ class CompareExportTest {
         assertTrue("girada: apaisada", rotated.width > rotated.height)
         // tras girar 90° en sentido horario, la línea horizontal y = 0,6·ancho queda vertical
         val x = (rotated.width - 1 - 0.6f * 1080 * 1f).toInt().coerceIn(0, rotated.width - 1)
-        val hit = (0 until rotated.height).any { y -> val c = rotated.getPixel(x, y); android.graphics.Color.red(c) > 200 && android.graphics.Color.blue(c) > 150 && android.graphics.Color.green(c) < 170 }
+        val hit = (0 until rotated.height).any { y -> val c = rotated.getPixel(x, y)
+            val want = com.photomed.app.ui.camera.LayerPalette.argb(com.photomed.app.align.AnnotLayer.LIPS)
+            listOf(16, 8, 0).all { sh -> kotlin.math.abs(((c shr sh) and 255) - ((want shr sh) and 255)) < 30 } }
         assertTrue("línea de labios dibujada", hit)
         File("build/reports").mkdirs(); gif.copyTo(File("build/reports/export_demo.gif"), overwrite = true)
         r2.files[0].copyTo(File("build/reports/export_side.jpg"), overwrite = true)
