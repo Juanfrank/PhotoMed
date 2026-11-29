@@ -31,6 +31,7 @@ object AuditLog {
     const val PATIENT_EXPORT = "entrega_al_paciente"
     const val STORAGE = "almacenamiento"
     const val SKIN_RECORD = "ficha_dermatologica"
+    const val LESIONS = "lesiones"
 
     data class Entry(val at: Long, val action: String, val target: String, val details: Map<String, String>, val prev: String, val hash: String)
 

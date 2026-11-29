@@ -727,5 +727,22 @@
   "Envejecimiento (Glogau)": "Ageing (Glogau)",
   "Tipo de piel": "Skin type",
   "Precauciones": "Precautions",
-  "Alergias": "Allergies"
+  "Alergias": "Allergies",
+  "Abrir el mapa de lesiones": "Open the lesion map",
+  "Lesiones marcadas": "Marked lesions",
+  "Lesiones marcadas (%1$d)": "Marked lesions (%1$d)",
+  "Marque a mano lunares o lesiones a seguir; cada una conserva su número en todas las visitas.": "Mark moles or lesions to follow by hand; each keeps its number across visits.",
+  "Mapa de lesiones": "Lesion map",
+  "Toque para marcar una lesión nueva; toque un número para ver o anotar su evolución. Registro del profesional: la app no detecta ni compara lesiones.": "Tap to mark a new lesion; tap a number to view or note its evolution. This is the professional's record: the app doesn't detect or compare lesions.",
+  "Dibujo de %1$s con %2$d lesiones": "Drawing of %1$s with %2$d lesions",
+  "%1$d lesiones": "%1$d lesions",
+  "Nueva lesión L%1$d": "New lesion L%1$d",
+  "Descripción (opcional)": "Description (optional)",
+  "Diámetro medido, mm (opcional)": "Measured diameter, mm (optional)",
+  "Marcada el %1$s": "Marked on %1$s",
+  "Sin observaciones.": "No observations.",
+  "Nueva observación": "New observation",
+  "Diámetro medido, mm": "Measured diameter, mm",
+  "Anotar": "Note",
+  "Retirar": "Retire"
 }

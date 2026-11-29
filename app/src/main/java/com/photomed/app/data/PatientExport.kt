@@ -45,7 +45,7 @@ object PatientExport {
                 appendLine(tr("El archivo auditoria.jsonl recoge cada operación sobre sus datos (fecha, acción), encadenada para detectar cambios."))
             }
             put("LEAME.txt", summary.toByteArray())
-            listOf(Consent.FILE, Consent.SIGNATURE, Treatments.FILE, SkinRecord.FILE, AuditLog.FILE).forEach { f ->
+            listOf(Consent.FILE, Consent.SIGNATURE, Treatments.FILE, SkinRecord.FILE, Lesions.FILE, AuditLog.FILE).forEach { f ->
                 File(exp.metaDir, f).takeIf { it.exists() }?.let { put("registros/$f", it.readBytes()) }
             }
         }

@@ -189,11 +189,14 @@
     <string name="t_1a1970365e03" formatted="false">%1$d landmarks (%2$s)</string>
     <string name="t_1ac260c89ac2" formatted="false">Analyzing %1$d/%2$d…</string>
     <string name="t_1b077769f9df" formatted="false">Right</string>
+    <string name="t_1b835417feab" formatted="false">Lesion map</string>
     <string name="t_1b879174623e" formatted="false">Options for protocol %1$s</string>
+    <string name="t_1b89936eaef3" formatted="false">%1$d lesions</string>
     <string name="t_1ba4db38f99b" formatted="false">jaw</string>
     <string name="t_1bd659974baf" formatted="false">Hand on the %1$s of the image: show the palm</string>
     <string name="t_1bed538322b1" formatted="false">Automatic (skin)</string>
     <string name="t_1bf47ad22d07" formatted="false">Choose</string>
+    <string name="t_1c2ec9062aa8" formatted="false">Marked on %1$s</string>
     <string name="t_1c7402de2578" formatted="false">The file is not an image</string>
     <string name="t_1c9343471f2d" formatted="false">Record consent</string>
     <string name="t_1cea21863d87" formatted="false">Allergies</string>
@@ -312,6 +315,7 @@
     <string name="t_2eb0803dcb94" formatted="false">With pending shots</string>
     <string name="t_2eb6ad5c0c0b" formatted="false">Close-up of the right eye, gaze straight ahead; pupil on the crosshair, tail of the eyebrow and crow\'s feet within the framing (on the left); at rest and smiling.</string>
     <string name="t_2ed80384fc08" formatted="false">Could not prepare the results package</string>
+    <string name="t_2ef39a4850e2" formatted="false">New observation</string>
     <string name="t_2f0ce3a73424" formatted="false">Couldn\'t create the file in the gallery</string>
     <string name="t_2f5805dbb3fc" formatted="false">No jewellery or clothing on the area</string>
     <string name="t_2fa4eae4aa41" formatted="false">nape and shoulders</string>
@@ -350,6 +354,7 @@
     <string name="t_33bcf26552cb" formatted="false">Hairline not available. %1$s</string>
     <string name="t_345ea60f101d" formatted="false">Moved %1$d photos.</string>
     <string name="t_34612878e638" formatted="false">Camera: tilt up</string>
+    <string name="t_348f0ec7e5b0" formatted="false">Retire</string>
     <string name="t_34935d17221f" formatted="false">Fifth 1 (edge → lateral canthus) (ideal 20 %), %</string>
     <string name="t_34bf47b5add7" formatted="false">Erase stroke</string>
     <string name="t_34cb6dba4663" formatted="false">pregnancy or breastfeeding</string>
@@ -504,6 +509,7 @@
     <string name="t_4a5b3733374b" formatted="false">No jewellery, watches or nail polish, unless they are the subject</string>
     <string name="t_4a6a19c750ad" formatted="false">Saved %1$d images to the gallery: %2$s</string>
     <string name="t_4a775bdf566a" formatted="false">The patient can be recognized</string>
+    <string name="t_4aa9d4c2c0c5" formatted="false">Marked lesions</string>
     <string name="t_4acd99878e19" formatted="false">Patient records</string>
     <string name="t_4af96df36831" formatted="false">buttock</string>
     <string name="t_4afe25027944" formatted="false">Photo information</string>
@@ -536,6 +542,7 @@
     <string name="t_5002b07aad4c" formatted="false">Open patient record</string>
     <string name="t_5012ae9497dd" formatted="false">Scalp visible between the hairs in the image (segmentation and color), not hairs per cm². It is for comparing identical shots of the same patient (light, hairstyle, dry hair); the assessment is the professional\'s.</string>
     <string name="t_5017da185ac2" formatted="false">keep only the patient in the frame (the largest face is used)</string>
+    <string name="t_502f3159ea49" formatted="false">New lesion L%1$d</string>
     <string name="t_503368ce9def" formatted="false">Iris (mm)</string>
     <string name="t_50482af326c7" formatted="false">Patient standing, feet parallel and apart; camera directly above the dorsum.</string>
     <string name="t_504ba47b717f" formatted="false">right</string>
@@ -665,6 +672,7 @@
     <string name="t_64c7f70f7b18" formatted="false">Trunk</string>
     <string name="t_64f8f2eec788" formatted="false">Shoulder tilt, °</string>
     <string name="t_65096f5908da" formatted="false">turn your head towards the right of the image %1$s°</string>
+    <string name="t_6543cd4499e3" formatted="false">Mark moles or lesions to follow by hand; each keeps its number across visits.</string>
     <string name="t_6572ce7a8e89" formatted="false">Dot</string>
     <string name="t_657cf4f67345" formatted="false">Philtrum (subnasale → lip), mm</string>
     <string name="t_657e6bd7dca9" formatted="false">Trichology</string>
@@ -748,6 +756,7 @@
     <string name="t_70661bd0b08b" formatted="false">Photo %1$d: %2$s</string>
     <string name="t_70b3b2f4924e" formatted="false">skull contour and ears</string>
     <string name="t_7167c70600d6" formatted="false">Features: distances projected in the photo (depend on head rotation).</string>
+    <string name="t_71763bd5f86d" formatted="false">Drawing of %1$s with %2$d lesions</string>
     <string name="t_7192150aa159" formatted="false">✱ Partially covered by beard or mustache: only the visible part is measured.</string>
     <string name="t_71aa46677249" formatted="false">Stroke %1$d</string>
     <string name="t_71e73d8c199c" formatted="false">Sort by %1$s</string>
@@ -850,6 +859,7 @@
     <string name="t_81ee0c76034a" formatted="false">Both hands on a plain background, fingers slightly apart, camera parallel to the surface.</string>
     <string name="t_81f060cbca57" formatted="false">estimated (30 cm)</string>
     <string name="t_82d7030f5dd9" formatted="false">Restore deleted lines (%1$d)</string>
+    <string name="t_82ea0b20ea1e" formatted="false">Marked lesions (%1$d)</string>
     <string name="t_82eb11e9105d" formatted="false">Expression: smile as wide as possible</string>
     <string name="t_831f8c23aa69" formatted="false">Couldn\'t rename the photo</string>
     <string name="t_833441da859f" formatted="false">Photo cancelled: the face left the framing or the position. Hold still until it is saved.</string>
@@ -909,6 +919,7 @@
     <string name="t_8919dc27cc0f" formatted="false">common crop</string>
     <string name="t_891dbe279c2c" formatted="false">Matching points (%)</string>
     <string name="t_891f467b3875" formatted="false">of its length</string>
+    <string name="t_898257e48f37" formatted="false">Measured diameter, mm (optional)</string>
     <string name="t_89a8ce292406" formatted="false">Tilted head: contour, eyes, brows and hairline; the head pitch could not be measured, so forehead heights are uncorrected.</string>
     <string name="t_89d8bfc90c14" formatted="false">Right brow</string>
     <string name="t_89e7216c0a76" formatted="false">Protocol of %1$s</string>
@@ -928,8 +939,10 @@
     <string name="t_8be5decf7efa" formatted="false">toes, ankles, heels and foot edges</string>
     <string name="t_8bfbba394d06" formatted="false">" (%1$d were already there)"</string>
     <string name="t_8bfca062c8c0" formatted="false">Guidance vibration and sound</string>
+    <string name="t_8c3aaa0931b7" formatted="false">Measured diameter, mm</string>
     <string name="t_8c4f68ad6b93" formatted="false">PhotoMed %1$s · page %2$d</string>
     <string name="t_8c5c68006d39" formatted="false">Two photos are needed</string>
+    <string name="t_8c92554977b5" formatted="false">Description (optional)</string>
     <string name="t_8cc90afa4e92" formatted="false">Reset zoom</string>
     <string name="t_8cd230afce43" formatted="false">Uncover %1$s (clothing visible or skin not visible)</string>
     <string name="t_8cf0115edc5b" formatted="false">PhotoMed</string>
@@ -946,6 +959,7 @@
     <string name="t_8e149752ad1a" formatted="false">Relief: %1$s</string>
     <string name="t_8e15f4b1a1d2" formatted="false">Remove color matching</string>
     <string name="t_8e34ebf80134" formatted="false">Turn a little less</string>
+    <string name="t_8e520b7658fa" formatted="false">No observations.</string>
     <string name="t_8edd895923c2" formatted="false">Revert tracing of %1$s</string>
     <string name="t_8ee7fd23efb7" formatted="false">Minimum match for shot %1$d</string>
     <string name="t_8f0bce1ba72e" formatted="false">brows and forehead contour</string>
@@ -1038,6 +1052,7 @@
     <string name="t_9e975e601be9" formatted="false">Frame the scalp, not the face</string>
     <string name="t_9ea0ba1197c5" formatted="false">%1$d of %2$d</string>
     <string name="t_9ee1b812c554" formatted="false">Some photos could not be shared</string>
+    <string name="t_9ee349e8c982" formatted="false">Note</string>
     <string name="t_9f0a54155487" formatted="false">Crown</string>
     <string name="t_9f2977f609e7" formatted="false">oily</string>
     <string name="t_9f494a0c7bc4" formatted="false">Expand</string>
@@ -1331,6 +1346,7 @@
     <string name="t_cb2ef9c83dd0" formatted="false">head rotation %1$.0f° vs %2$.0f°</string>
     <string name="t_cb44dd37b0cc" formatted="false">Even lighting across cheeks: not required</string>
     <string name="t_cb45a483842b" formatted="false">Share the log (%1$d)</string>
+    <string name="t_cb5bdee487f2" formatted="false">Open the lesion map</string>
     <string name="t_cb5dfa92a348" formatted="false">Import %1$d photos</string>
     <string name="t_cb5f69762786" formatted="false">Print at 100% (no \"fit to page\") and check that the bar measures 50 mm.</string>
     <string name="t_cbd6cc97e6e6" formatted="false">No landmarks or contours were found in that photo</string>
@@ -1695,4 +1711,5 @@
     <string name="t_feced300ca37" formatted="false">%1$d pending photo(s) were saved</string>
     <string name="t_fed08c95a026" formatted="false">Analyzing the scalp…</string>
     <string name="t_ff2c03c8aeb8" formatted="false">Mirrored preview (front camera)</string>
+    <string name="t_ff9f630d7a78" formatted="false">Tap to mark a new lesion; tap a number to view or note its evolution. This is the professional\'s record: the app doesn\'t detect or compare lesions.</string>
 </resources>

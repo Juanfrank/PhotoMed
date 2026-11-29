@@ -122,6 +122,9 @@ fun ExpedienteScreen(
     // ficha dermatológica (recomendación 44)
     var skin by remember { mutableStateOf(com.photomed.app.data.SkinRecord()) }
     var skinOpen by remember { mutableStateOf(false) }
+    // registro de lesiones con marcas manuales (recomendación 37)
+    var lesions by remember { mutableStateOf<List<com.photomed.app.data.Lesion>>(emptyList()) }
+    var lesionMap by remember { mutableStateOf(false) }
     // tratamientos (recomendación 25): lista y el que se edita (Treatment(at = 0) = nuevo)
     var treatments by remember { mutableStateOf<List<com.photomed.app.data.Treatment>>(emptyList()) }
     var editingTreatment by remember { mutableStateOf<com.photomed.app.data.Treatment?>(null) }
@@ -162,6 +165,7 @@ fun ExpedienteScreen(
             val e = repo.getExpediente(expId)
             treatments = e?.let { repo.treatments(it) }.orEmpty()
             skin = e?.let { repo.skinRecord(it) } ?: com.photomed.app.data.SkinRecord()
+            lesions = e?.let { repo.lesions(it) }.orEmpty()
             e to e?.let { repo.photos(it) }.orEmpty()
         }
         exp = e; photos = list
@@ -177,7 +181,7 @@ fun ExpedienteScreen(
     ExpedienteContent(
         exp = exp, photos = photos, snackbar = snackbar,
         onBack = onBack, onZone = onZone, onCompare = onCompare,
-        onEdit = { editing = true }, onDelete = { confirmDelete = true }, onConsent = { consentOpen = true }, onScale = { scaleOpen = true }, skin = skin, onSkin = { skinOpen = true },
+        onEdit = { editing = true }, onDelete = { confirmDelete = true }, onConsent = { consentOpen = true }, onScale = { scaleOpen = true }, skin = skin, onSkin = { skinOpen = true }, lesions = lesions, onLesions = { lesionMap = true },
         onPatientExport = {
             val e = exp
             if (e != null) scope.launch {
@@ -223,6 +227,10 @@ fun ExpedienteScreen(
         }
     }
     pointsFor?.let { t -> InjectionMapOverlay(t) { updated -> pointsFor = null; editingTreatment = updated } }
+    if (lesionMap) exp?.let { cur -> LesionMapOverlay(lesions) { list, what ->
+        lesionMap = false
+        if (list != lesions) scope.launch { withContext(Dispatchers.IO) { repo.saveLesions(cur, list, what) }; reload++ }
+    } }
     }
     importBusy?.let { msg ->
         androidx.compose.ui.window.Dialog(onDismissRequest = {}) {
@@ -347,6 +355,8 @@ fun ExpedienteContent(
     onScale: () -> Unit = {},
     skin: com.photomed.app.data.SkinRecord = com.photomed.app.data.SkinRecord(),
     onSkin: () -> Unit = {},
+    lesions: List<com.photomed.app.data.Lesion> = emptyList(),
+    onLesions: () -> Unit = {},
     treatments: List<com.photomed.app.data.Treatment> = emptyList(),
     /** Registrar (null) o editar un tratamiento. */
     onTreatment: (com.photomed.app.data.Treatment?) -> Unit = {},
@@ -449,6 +459,7 @@ fun ExpedienteContent(
             if (exp != null) {
                 item(span = { GridItemSpan(maxLineSpan) }) { SummaryCard(exp, photos.size, photos.minOfOrNull { it.takenAt }?.takeIf { it > 0L }, onConsent, onScale, skin, onSkin) }
                 item(span = { GridItemSpan(maxLineSpan) }, key = "tratamientos") { TreatmentsCard(treatments, onAdd = { onTreatment(null) }, onOpen = { onTreatment(it) }) }
+                item(span = { GridItemSpan(maxLineSpan) }, key = "lesiones") { LesionsCard(lesions, onOpen = onLesions) }
             }
             // iniciar una sesión: protocolos (los predefinidos incluidos), plegados si el expediente ya tiene fotos
             item(span = { GridItemSpan(maxLineSpan) }, key = "sesion") {

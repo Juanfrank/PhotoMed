@@ -50,3 +50,32 @@ class TreatmentUiTest {
         assertEquals(0, done!!.points.size)
     }
 }
+
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34], qualifiers = "es-w400dp-h900dp")
+class LesionMapTest {
+    @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
+
+    @Test
+    fun lesionsKeepNumbersAndRetiredOnesAreHidden() {
+        val list = listOf(com.photomed.app.data.Lesion(1, Zone.BACK, 0.5f, 0.5f, "lunar", 1L,
+            listOf(com.photomed.app.data.LesionObservation(1L, "4"))), com.photomed.app.data.Lesion(2, Zone.BACK, 0.2f, 0.2f, "", 2L, removedAt = 3L))
+        assertEquals(3, com.photomed.app.data.Lesions.nextNumber(list))
+        var out: List<com.photomed.app.data.Lesion>? = null
+        compose.setContent { com.photomed.app.ui.expediente.LesionMapOverlay(list) { l, _ -> out = l } }
+        compose.onNodeWithContentDescription("Dibujo de Espalda con 1 lesiones").assertExists()
+        compose.onNodeWithText("Listo").performClick()
+        assertEquals(list, out)
+    }
+
+    @Test
+    fun storedAndAudited() {
+        val tmp = java.nio.file.Files.createTempDirectory("les").toFile()
+        val r = com.photomed.app.data.PhotoRepository(java.io.File(tmp, "p"), com.photomed.app.data.FilePhotoStore(java.io.File(tmp, "g")))
+        val e = r.createExpediente("Ana", "1", "", consent = true)
+        val l = com.photomed.app.data.Lesion(1, Zone.LEGS, 0.3f, 0.6f, "nevus", 5L, listOf(com.photomed.app.data.LesionObservation(5L, "3,5", "borde regular")))
+        r.saveLesions(e, listOf(l), "L1 creada")
+        assertEquals(listOf(l), r.lesions(e))
+        assertTrue(com.photomed.app.data.AuditLog.entries(e.metaDir).any { it.action == com.photomed.app.data.AuditLog.LESIONS })
+    }
+}
