@@ -708,7 +708,8 @@ fun PhotoViewerScreen(expId: String, zone: Zone, initialName: String, onBack: ()
                         "AppVersion" to trn("Versión de PhotoMed"))
                     c.forEach { (k, v) -> InfoRow(labels[k]?.let { tr(it) } ?: k, v) }
                 }
-                InfoRow(tr("Archivo"), "Pictures/PhotoMed/$expId/${photo.displayName}")
+                InfoRow(tr("Archivo"), if (com.photomed.app.data.ClinicalStorage.enabled(context)) tr("Dentro de PhotoMed (modo clínico): %1\$s", "$expId/${photo.displayName}")
+                    else "Pictures/PhotoMed/$expId/${photo.displayName}")
                 // integridad (recomendación 27): huella SHA-256 del archivo frente a la registrada al guardarlo, y fecha corregida
                 val audit by androidx.compose.runtime.produceState<Triple<String?, String?, Long?>?>(null, photo.uri) {
                     value = withContext(Dispatchers.IO) { runCatching {

@@ -27,6 +27,36 @@ object PhotoKeys {
         ConfirmedTraces.forget(context, from)
     }
 
+    private val PREFS = listOf("photo_edits", "annot_user")
+    private val DIRS = listOf("trazos", "lineas", "relieve", "anotaciones")
+    private fun sha(u: String) = java.security.MessageDigest.getInstance("SHA-1").digest(u.toByteArray()).joinToString("") { "%02x".format(it) }
+
+    /**
+     * Datos privados de la foto para la copia de seguridad (recomendación 32): «pref/<archivo>» → valor y
+     * «file/<carpeta>/<sufijo>» → contenido. Independiente de la URI, que cambia al restaurar.
+     */
+    fun export(context: Context, uri: String): Map<String, ByteArray> = buildMap {
+        for (prefs in PREFS) context.getSharedPreferences(prefs, Context.MODE_PRIVATE).getString(uri, null)?.let { put("pref/$prefs", it.toByteArray()) }
+        val h = sha(uri)
+        for (dir in DIRS) File(context.filesDir, dir).listFiles { f -> f.name.startsWith(h) }?.forEach { f -> put("file/$dir/" + f.name.removePrefix(h), f.readBytes()) }
+    }
+
+    /** Restaura lo exportado con [export] para la foto con la URI nueva [uri]. */
+    fun import(context: Context, uri: String, data: Map<String, ByteArray>) {
+        val h = sha(uri)
+        data.forEach { (k, v) ->
+            when {
+                k.startsWith("pref/") -> k.removePrefix("pref/").takeIf { it in PREFS }?.let { p ->
+                    context.getSharedPreferences(p, Context.MODE_PRIVATE).edit().putString(uri, String(v)).commit() }
+                k.startsWith("file/") -> {
+                    val (dir, suffix) = k.removePrefix("file/").split('/', limit = 2).let { it[0] to it.getOrElse(1) { "" } }
+                    if (dir in DIRS && !suffix.contains("..") && !suffix.contains('/')) File(context.filesDir, dir).apply { mkdirs() }.let { File(it, h + suffix).writeBytes(v) }
+                }
+            }
+        }
+        PhotoEdits.clearCache()
+    }
+
     /**
      * Borra todos los datos privados de la foto (edición, correcciones, trazos, memoria de líneas, relieve,
      * anotaciones). Solo tras confirmarse el borrado de la foto: antes se borraban antes de que el usuario lo

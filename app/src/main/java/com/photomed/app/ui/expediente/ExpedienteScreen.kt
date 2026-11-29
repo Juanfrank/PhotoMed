@@ -39,6 +39,7 @@ import androidx.compose.material.icons.filled.Compare
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.Verified
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.AssistChip
@@ -173,6 +174,21 @@ fun ExpedienteScreen(
         exp = exp, photos = photos, snackbar = snackbar,
         onBack = onBack, onZone = onZone, onCompare = onCompare,
         onEdit = { editing = true }, onDelete = { confirmDelete = true }, onConsent = { consentOpen = true }, onScale = { scaleOpen = true },
+        onPatientExport = {
+            val e = exp
+            if (e != null) scope.launch {
+                importBusy = tr("Preparando los datos del paciente…")
+                val f = withContext(Dispatchers.IO) { runCatching {
+                    val dir = java.io.File(context.cacheDir, "share").apply { mkdirs(); listFiles()?.forEach { it.delete() } }
+                    java.io.File(dir, "PhotoMed_${e.id}_datos.zip").also { com.photomed.app.data.PatientExport.write(repo, e, it) }
+                }.getOrNull() }
+                importBusy = null
+                if (f == null) snackbar.showSnackbar(tr("No se pudieron preparar los datos"))
+                else context.startActivity(android.content.Intent.createChooser(android.content.Intent(android.content.Intent.ACTION_SEND).apply {
+                    type = "application/zip"; putExtra(android.content.Intent.EXTRA_STREAM, androidx.core.content.FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", f))
+                    addFlags(android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION) }, tr("Entregar al paciente (incluye su nombre y sus fotos)")))
+            }
+        },
         treatments = treatments, onTreatment = { editingTreatment = it ?: com.photomed.app.data.Treatment(at = 0L, product = "") },
         onSequence = onSequence,
         onProtocol = onProtocol, onEditProtocol = onEditProtocol, photoVersion = reload, onPhotosImported = { reload++ }, repo = repo,
@@ -322,6 +338,8 @@ fun ExpedienteContent(
     treatments: List<com.photomed.app.data.Treatment> = emptyList(),
     /** Registrar (null) o editar un tratamiento. */
     onTreatment: (com.photomed.app.data.Treatment?) -> Unit = {},
+    /** Entregar al paciente todos sus datos (recomendación 32). */
+    onPatientExport: () -> Unit = {},
 ) {
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
     var menu by remember { mutableStateOf(false) }
@@ -366,6 +384,11 @@ fun ExpedienteContent(
                                 text = { Text(tr("Importar fotos")) },
                                 leadingIcon = { Icon(Icons.Default.AddPhotoAlternate, null) },
                                 onClick = { menu = false; onImport() },
+                            )
+                            DropdownMenuItem(
+                                text = { Text(tr("Entregar sus datos al paciente")) },
+                                leadingIcon = { Icon(Icons.Default.Share, null) },
+                                onClick = { menu = false; onPatientExport() },
                             )
                             DropdownMenuItem(
                                 text = { Text(tr("Eliminar expediente")) },
@@ -537,7 +560,8 @@ private fun SummaryCard(exp: Expediente, count: Int, firstPhoto: Long?, onConsen
                         color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f))
                     androidx.compose.material3.TextButton(onClick = onScale) { Text(tr("Calibrar")) }
                 }
-                Text(tr("Álbum en la galería: %1\$s", "Pictures/PhotoMed/${exp.id}"), style = MaterialTheme.typography.bodySmall,
+                Text(if (com.photomed.app.data.ClinicalStorage.enabled(LocalContext.current)) tr("Fotos dentro de PhotoMed (modo clínico), carpeta %1\$s", exp.id)
+                    else tr("Álbum en la galería: %1\$s", "Pictures/PhotoMed/${exp.id}"), style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }

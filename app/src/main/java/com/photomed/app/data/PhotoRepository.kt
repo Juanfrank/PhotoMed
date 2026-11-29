@@ -89,6 +89,18 @@ class PhotoRepository(
         runCatching { AuditLog.append(dir, action, target, details) }
     }
 
+    // --- copia de seguridad y modo clínico (recomendaciones 32 y 39) ---
+    /** Carpeta privada del expediente [id] (exista o no). */
+    fun metaDirOf(id: String): File = File(metaRoot, id)
+    /** Fotos del álbum [id] tal como están en el almacén. */
+    fun storedPhotos(id: String): List<StoredPhoto> = store.list(id)
+    fun openPhoto(uri: Uri): java.io.InputStream? = openStream(uri)
+    /** Guarda en el álbum [id] una foto restaurada (con sus metadatos ya dentro). */
+    fun restorePhoto(id: String, name: String, file: File, takenAt: Long): Uri = store.save(id, name, file, takenAt)
+    fun expedienteIds(): List<String> = (metaRoot.listFiles() ?: emptyArray()).filter { File(it, META).exists() }.map { it.name }.sorted()
+    /** Anota en la auditoría de [id] (para operaciones fuera del repositorio: copias, cambio de almacenamiento). */
+    fun auditOf(id: String, action: String, details: Map<String, String> = emptyMap()) = audit(metaDirOf(id), action, id, details)
+
     fun treatments(exp: Expediente): List<Treatment> = Treatments.read(exp.metaDir)
     fun treatments(expId: String): List<Treatment> = Treatments.read(File(metaRoot, expId))
 

@@ -26,6 +26,10 @@ object AuditLog {
     const val PSEUDONYMIZED = "album_renombrado"
     const val SCALE = "escala_calibrada"
     const val TREATMENT = "tratamiento"
+    const val BACKUP = "copia_de_seguridad"
+    const val RESTORED = "restaurado"
+    const val PATIENT_EXPORT = "entrega_al_paciente"
+    const val STORAGE = "almacenamiento"
 
     data class Entry(val at: Long, val action: String, val target: String, val details: Map<String, String>, val prev: String, val hash: String)
 

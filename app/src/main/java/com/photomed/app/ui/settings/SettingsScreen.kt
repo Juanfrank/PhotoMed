@@ -119,6 +119,10 @@ fun SettingsScreen(onBack: () -> Unit) {
                     }
                 }) { Text(tr("Renombrar")) } })
             HorizontalDivider()
+            // modo clínico y copias de seguridad cifradas (recomendaciones 39 y 32)
+            SectionHeader(tr("Datos y copias de seguridad"), Modifier.padding(horizontal = Md3Spacing.s6))
+            DataSettings()
+            HorizontalDivider()
             MatchSettingsContent(
                 autoCapture = auto, threshold = threshold,
                 onAutoCapture = { auto = it; prefs.edit().putBoolean("auto_capture", it).apply() },

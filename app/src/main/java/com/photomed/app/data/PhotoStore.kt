@@ -46,7 +46,12 @@ interface PhotoStore {
     companion object {
         const val ALBUM = "PhotoMed"
 
+        /** Almacén en uso: el privado de la app en modo clínico (ver [ClinicalStorage]); si no, la galería. */
         fun create(context: Context): PhotoStore =
+            if (ClinicalStorage.enabled(context)) FilePhotoStore(ClinicalStorage.privateRoot(context)) else gallery(context)
+
+        /** La galería del teléfono (Pictures/PhotoMed). */
+        fun gallery(context: Context): PhotoStore =
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) MediaStorePhotoStore(context.contentResolver)
             else FilePhotoStore(
                 File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES), ALBUM),
