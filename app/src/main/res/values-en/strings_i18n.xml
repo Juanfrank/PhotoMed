@@ -270,6 +270,7 @@
     <string name="t_27e2117d812e" formatted="false">Could not save the annotation</string>
     <string name="t_28086fbbf304" formatted="false">%1$s (darker)</string>
     <string name="t_285c1c2fee54" formatted="false">keep turning your head to profile (%1$s° to go)</string>
+    <string name="t_28a39bbe1744" formatted="false">Tilt between areolae, °</string>
     <string name="t_28b06caf116d" formatted="false">Absolute measurements are comparable if both photos have the same framing (use the guide and the match); ratios do not depend on distance.</string>
     <string name="t_28cde72263af" formatted="false">aim the camera lower %1$s°</string>
     <string name="t_28e0f891a9f8" formatted="false">cropped to the alignment</string>
@@ -420,7 +421,6 @@
     <string name="t_3c48d7318913" formatted="false">orbicularis oris</string>
     <string name="t_3c5d2f55ebf7" formatted="false">Analyzing wrinkles and features</string>
     <string name="t_3c88454aca16" formatted="false">Start session</string>
-    <string name="t_3c8ad4b4b224" formatted="false">Nipple-line tilt, °</string>
     <string name="t_3cb2fd0f447c" formatted="false">Image</string>
     <string name="t_3ce9cb82b824" formatted="false">Front view, feet slightly apart; kneecaps on the marks.</string>
     <string name="t_3cf5ba5ede2d" formatted="false">Vermilion area, mm²</string>
@@ -493,6 +493,7 @@
     <string name="t_45965b380fd4" formatted="false">light ≥ %1$d %%</string>
     <string name="t_45cef7c7f58c" formatted="false">Automatic from contour proportions</string>
     <string name="t_45e9fb45d94f" formatted="false">Crop</string>
+    <string name="t_4626b63d2f4a" formatted="false">Height difference of the areolae, % of trunk</string>
     <string name="t_4636f6bfb862" formatted="false">sensitive</string>
     <string name="t_4656b2442191" formatted="false">Total body mapping</string>
     <string name="t_468302ec3aaf" formatted="false">For example: shoulder mole, scar, spot. The number follows the lesion across all photos.</string>
@@ -563,6 +564,7 @@
     <string name="t_504ba47b717f" formatted="false">right</string>
     <string name="t_505cf0a43ae3" formatted="false">left</string>
     <string name="t_506008390f08" formatted="false">Glabellar, nasal root</string>
+    <string name="t_50651a4db8d1" formatted="false">Height of the areolae (shoulders → hips), %</string>
     <string name="t_5069b07de9f6" formatted="false">Photos will be moved from the gallery into PhotoMed (each file is checked before the original is deleted). If you uninstall the app without a backup, they are lost.</string>
     <string name="t_508a6fa0e318" formatted="false">Skin color</string>
     <string name="t_50cf3b9a4239" formatted="false">Hand on the %1$s of the image: fingers pointing down, as in the guide</string>
@@ -1223,7 +1225,6 @@
     <string name="t_b5c1e7d80d01" formatted="false">More options</string>
     <string name="t_b5d630e9192b" formatted="false">Arm thickness / visible length, %</string>
     <string name="t_b5e68a4cda70" formatted="false">Auto-capture</string>
-    <string name="t_b61097aa2dd9" formatted="false">Nipples</string>
     <string name="t_b620988533fd" formatted="false">Show the first-time tips again</string>
     <string name="t_b6235efa047c" formatted="false">%1$d originals in the gallery could not be deleted: delete them manually.</string>
     <string name="t_b651b0a39d95" formatted="false">Reference %1$d of %2$d…</string>
@@ -1249,7 +1250,6 @@
     <string name="t_b836f188c7fb" formatted="false">waist</string>
     <string name="t_b85f56bf17a2" formatted="false">Undo</string>
     <string name="t_b86a1ff61e8d" formatted="false">Progression across %1$d photos</string>
-    <string name="t_b8930832daea" formatted="false">Nipple height (shoulders → hips), %</string>
     <string name="t_b8a5dba530e5" formatted="false">1 follow-up visit today</string>
     <string name="t_b8c89cbb87d4" formatted="false">Short text (optional)</string>
     <string name="t_b8de92df739d" formatted="false">%1$s · %2$s</string>
@@ -1290,6 +1290,7 @@
     <string name="t_be94adf8a363" formatted="false">Aligned %1$d photos to the reference (%2$s)</string>
     <string name="t_beaa8a4d3c28" formatted="false">Last shot</string>
     <string name="t_bee3a3387b64" formatted="false">Take</string>
+    <string name="t_bf0b21dc10f6" formatted="false">Areolae (centre)</string>
     <string name="t_bf3c8c0f321a" formatted="false">Head tilted %1$s°: contour, eyes, brows and hairline; forehead heights are corrected to those of a level frontal view.</string>
     <string name="t_bf50dba7b949" formatted="false">The patient record of %1$s and its %2$d photos will be deleted from the gallery. This action cannot be undone.</string>
     <string name="t_bf5c872b2749" formatted="false">camera %1$s / %2$s</string>
@@ -1411,6 +1412,7 @@
     <string name="t_cebb3bbb7161" formatted="false">«%1$s» retraced</string>
     <string name="t_cec05b55650a" formatted="false">" · %1$d taken here"</string>
     <string name="t_cec39c5f2177" formatted="false">Photographs: %1$d (\"fotos\" folder)</string>
+    <string name="t_ceccf7a9268a" formatted="false">Distance between areola centres / shoulder width, %</string>
     <string name="t_cee46d2afa7d" formatted="false">Center the area in the frame</string>
     <string name="t_cefd84dbdb1b" formatted="false">Could not save the line</string>
     <string name="t_cf3a2d1b5fbe" formatted="false">Automatic alignment</string>
@@ -1462,7 +1464,6 @@
     <string name="t_d500c64bc7c1" formatted="false">Rotate the guide 90°</string>
     <string name="t_d56d19670a72" formatted="false">Zoom</string>
     <string name="t_d57eb960ad9c" formatted="false">If the app closes due to an error, it is logged here (without photos or patient data).</string>
-    <string name="t_d598fe776cd3" formatted="false">Nipple height difference, % of trunk</string>
     <string name="t_d5c3f269482e" formatted="false">%1$d below threshold (aligned in Compare)</string>
     <string name="t_d61b26a44d3f" formatted="false">" · day %1$d after %2$s"</string>
     <string name="t_d6592348a28f" formatted="false">anticoagulants</string>
@@ -1492,7 +1493,6 @@
     <string name="t_d9ba65202e9e" formatted="false">Match skin color</string>
     <string name="t_da10e62a882b" formatted="false">shoulder blades</string>
     <string name="t_da8ef37264d5" formatted="false">Relief: face not found in the photo</string>
-    <string name="t_dab8c4ed0963" formatted="false">Nipple distance / shoulder width, %</string>
     <string name="t_db0bc3c474cf" formatted="false">chin</string>
     <string name="t_db14f1031553" formatted="false">Could not save: %1$s</string>
     <string name="t_db3ca99cdae0" formatted="false">Matching-point threshold</string>

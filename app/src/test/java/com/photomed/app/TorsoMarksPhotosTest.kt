@@ -62,7 +62,7 @@ class TorsoMarksPhotosTest {
                     if (when { k.startsWith("pezon") -> t in 0.1f..0.55f; k == TorsoMarks.NAVEL -> t in 0.5f..1.05f; else -> t in -0.05f..0.5f }) plausible++
                 }
                 val lines = BodyDiagram.lines(Zone.TORSO_FRONT, ZoneCriteria.Scene(pose, null, classes, h / w.toFloat(), hi = hi))
-                metricsLines += lines.count { it.metrics?.name in setOf("Pezones", "Ombligo", "Axilas") }
+                metricsLines += lines.count { it.metrics?.name in setOf("Areolas (centro)", "Ombligo", "Axilas") }
                 if (m.keys.any { !it.startsWith("axila") } && tiles.size < 30) {
                     val c = Canvas(img)
                     m.forEach { (k, p) -> c.drawCircle(p.x * iw, p.y * iw, iw / 70f, Paint(Paint.ANTI_ALIAS_FLAG).apply {

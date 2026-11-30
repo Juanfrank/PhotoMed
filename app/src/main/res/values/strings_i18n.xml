@@ -270,6 +270,7 @@
     <string name="t_27e2117d812e" formatted="false">No se pudo guardar la anotación</string>
     <string name="t_28086fbbf304" formatted="false">%1$s (más oscura)</string>
     <string name="t_285c1c2fee54" formatted="false">siga girando la cabeza hasta el perfil (faltan %1$s°)</string>
+    <string name="t_28a39bbe1744" formatted="false">Inclinación entre areolas, °</string>
     <string name="t_28b06caf116d" formatted="false">Las medidas absolutas son comparables si ambas fotos tienen el mismo encuadre (use la guía y la coincidencia); las proporciones no dependen de la distancia.</string>
     <string name="t_28cde72263af" formatted="false">apunte la cámara más abajo %1$s°</string>
     <string name="t_28e0f891a9f8" formatted="false">recortadas según la alineación</string>
@@ -420,7 +421,6 @@
     <string name="t_3c48d7318913" formatted="false">orbicular de los labios</string>
     <string name="t_3c5d2f55ebf7" formatted="false">Analizando arrugas y rasgos</string>
     <string name="t_3c88454aca16" formatted="false">Iniciar sesión</string>
-    <string name="t_3c8ad4b4b224" formatted="false">Inclinación de los pezones, °</string>
     <string name="t_3cb2fd0f447c" formatted="false">Imagen</string>
     <string name="t_3ce9cb82b824" formatted="false">Vista frontal, pies ligeramente separados; rótulas sobre las marcas.</string>
     <string name="t_3cf5ba5ede2d" formatted="false">Área del bermellón, mm²</string>
@@ -493,6 +493,7 @@
     <string name="t_45965b380fd4" formatted="false">luz ≥ %1$d %%</string>
     <string name="t_45cef7c7f58c" formatted="false">Automática por proporciones de contornos</string>
     <string name="t_45e9fb45d94f" formatted="false">Recortar</string>
+    <string name="t_4626b63d2f4a" formatted="false">Diferencia de altura de las areolas, % del tronco</string>
     <string name="t_4636f6bfb862" formatted="false">sensible</string>
     <string name="t_4656b2442191" formatted="false">Mapeo corporal total</string>
     <string name="t_468302ec3aaf" formatted="false">Por ejemplo: lunar del hombro, cicatriz, mancha. El número sigue a la lesión en todas las fotos.</string>
@@ -563,6 +564,7 @@
     <string name="t_504ba47b717f" formatted="false">derecha</string>
     <string name="t_505cf0a43ae3" formatted="false">izquierda</string>
     <string name="t_506008390f08" formatted="false">Ceño, raíz nasal</string>
+    <string name="t_50651a4db8d1" formatted="false">Altura de las areolas (hombros → caderas), %</string>
     <string name="t_5069b07de9f6" formatted="false">Las fotos se moverán de la galería a PhotoMed (se comprueba cada archivo antes de borrar el original). Si desinstala la app sin una copia de seguridad, se pierden.</string>
     <string name="t_508a6fa0e318" formatted="false">Color de la piel</string>
     <string name="t_50cf3b9a4239" formatted="false">Mano a la %1$s de la imagen: dedos hacia abajo, como en la guía</string>
@@ -1223,7 +1225,6 @@
     <string name="t_b5c1e7d80d01" formatted="false">Más opciones</string>
     <string name="t_b5d630e9192b" formatted="false">Grosor del brazo / largo visible, %</string>
     <string name="t_b5e68a4cda70" formatted="false">Disparo automático</string>
-    <string name="t_b61097aa2dd9" formatted="false">Pezones</string>
     <string name="t_b620988533fd" formatted="false">Mostrar las ayudas de primera vez otra vez</string>
     <string name="t_b6235efa047c" formatted="false">%1$d originales de la galería no se pudieron borrar: bórrelos a mano.</string>
     <string name="t_b651b0a39d95" formatted="false">Referencia %1$d de %2$d…</string>
@@ -1249,7 +1250,6 @@
     <string name="t_b836f188c7fb" formatted="false">cintura</string>
     <string name="t_b85f56bf17a2" formatted="false">Deshacer</string>
     <string name="t_b86a1ff61e8d" formatted="false">Progresión entre %1$d fotos</string>
-    <string name="t_b8930832daea" formatted="false">Altura de los pezones (hombros → caderas), %</string>
     <string name="t_b8a5dba530e5" formatted="false">Hoy hay 1 control de seguimiento</string>
     <string name="t_b8c89cbb87d4" formatted="false">Texto corto (opcional)</string>
     <string name="t_b8de92df739d" formatted="false">%1$s · %2$s</string>
@@ -1290,6 +1290,7 @@
     <string name="t_be94adf8a363" formatted="false">Alineadas %1$d fotos a la referencia (%2$s)</string>
     <string name="t_beaa8a4d3c28" formatted="false">Última toma</string>
     <string name="t_bee3a3387b64" formatted="false">Tomar</string>
+    <string name="t_bf0b21dc10f6" formatted="false">Areolas (centro)</string>
     <string name="t_bf3c8c0f321a" formatted="false">Cabeza inclinada %1$s°: contorno, ojos, cejas y línea del pelo; las alturas de la frente están corregidas a las de una toma frontal a nivel.</string>
     <string name="t_bf50dba7b949" formatted="false">Se eliminarán el expediente de %1$s y sus %2$d fotografías de la galería. Esta acción no se puede deshacer.</string>
     <string name="t_bf5c872b2749" formatted="false">cámara %1$s / %2$s</string>
@@ -1411,6 +1412,7 @@
     <string name="t_cebb3bbb7161" formatted="false">«%1$s» trazado de nuevo</string>
     <string name="t_cec05b55650a" formatted="false">" · %1$d tomadas aquí"</string>
     <string name="t_cec39c5f2177" formatted="false">Fotografías: %1$d (carpeta «fotos»)</string>
+    <string name="t_ceccf7a9268a" formatted="false">Distancia entre centros de areola / ancho de hombros, %</string>
     <string name="t_cee46d2afa7d" formatted="false">Centre la zona en el cuadro</string>
     <string name="t_cefd84dbdb1b" formatted="false">No se pudo guardar la línea</string>
     <string name="t_cf3a2d1b5fbe" formatted="false">Alineación automática</string>
@@ -1462,7 +1464,6 @@
     <string name="t_d500c64bc7c1" formatted="false">Girar la guía 90°</string>
     <string name="t_d56d19670a72" formatted="false">Zoom</string>
     <string name="t_d57eb960ad9c" formatted="false">Si la app se cierra por un error, queda registrado aquí (sin fotos ni datos del paciente).</string>
-    <string name="t_d598fe776cd3" formatted="false">Diferencia de altura de los pezones, % del tronco</string>
     <string name="t_d5c3f269482e" formatted="false">%1$d bajo el umbral (se alinean en Comparar)</string>
     <string name="t_d61b26a44d3f" formatted="false">" · día %1$d tras %2$s"</string>
     <string name="t_d6592348a28f" formatted="false">anticoagulantes</string>
@@ -1492,7 +1493,6 @@
     <string name="t_d9ba65202e9e" formatted="false">Igualar color de piel</string>
     <string name="t_da10e62a882b" formatted="false">escápulas</string>
     <string name="t_da8ef37264d5" formatted="false">Relieve: no se encontró la cara en la foto</string>
-    <string name="t_dab8c4ed0963" formatted="false">Distancia entre pezones / ancho de hombros, %</string>
     <string name="t_db0bc3c474cf" formatted="false">mentón</string>
     <string name="t_db14f1031553" formatted="false">No se pudo guardar: %1$s</string>
     <string name="t_db3ca99cdae0" formatted="false">Umbral de puntos coincidentes</string>

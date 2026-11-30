@@ -151,7 +151,7 @@ object BodySkeleton {
                 }
                 out += AnnotLine(AnnotLayer.BODY_AXES, listOf(top, bottom), false, metrics = metrics(trn("Tronco"), f))
                 joint(top); joint(bottom)
-                // referencias anatómicas (TorsoMarks): pezones, ombligo y axilas, medidos respecto de hombros y caderas
+                // referencias anatómicas (TorsoMarks): centro de las areolas, ombligo y axilas, medidos respecto de hombros y caderas
                 val len = hypot(bottom.x - top.x, bottom.y - top.y)
                 val sw = if (sl != null && sr != null) hypot(sl.x - sr.x, sl.y - sr.y) else 0f
                 /** Posición a lo largo del tronco (0 = hombros, 100 = caderas) y desvío lateral (+ = derecha de la imagen). */
@@ -159,11 +159,11 @@ object BodySkeleton {
                 fun lateral(q: Pt) = ((q.x - top.x) * (bottom.y - top.y) - (q.y - top.y) * (bottom.x - top.x)) / len
                 val na = pts[TorsoMarks.NIPPLE_A]; val nb = pts[TorsoMarks.NIPPLE_B]
                 if (na != null && nb != null && sw > 0f) {
-                    out += AnnotLine(AnnotLayer.BODY_AXES, listOf(na, nb), false, metrics = metrics(trn("Pezones"), listOf(
-                        trn("Inclinación de los pezones, °") to tilt(na, nb),
-                        trn("Distancia entre pezones / ancho de hombros, %") to hypot(na.x - nb.x, na.y - nb.y) / sw * 100,
-                        trn("Altura de los pezones (hombros → caderas), %") to (along(na) + along(nb)) / 2,
-                        trn("Diferencia de altura de los pezones, % del tronco") to abs(along(na) - along(nb)))))
+                    out += AnnotLine(AnnotLayer.BODY_AXES, listOf(na, nb), false, metrics = metrics(trn("Areolas (centro)"), listOf(
+                        trn("Inclinación entre areolas, °") to tilt(na, nb),
+                        trn("Distancia entre centros de areola / ancho de hombros, %") to hypot(na.x - nb.x, na.y - nb.y) / sw * 100,
+                        trn("Altura de las areolas (hombros → caderas), %") to (along(na) + along(nb)) / 2,
+                        trn("Diferencia de altura de las areolas, % del tronco") to abs(along(na) - along(nb)))))
                 }
                 pts[TorsoMarks.NAVEL]?.let { nv ->
                     if (sw > 0f) out += AnnotLine(AnnotLayer.BODY_AXES, listOf(Pt(top.x + (bottom.x - top.x) * along(nv) / 100f, top.y + (bottom.y - top.y) * along(nv) / 100f), nv),

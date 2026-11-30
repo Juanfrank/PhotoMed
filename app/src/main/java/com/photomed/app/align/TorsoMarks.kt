@@ -17,7 +17,8 @@ import kotlin.math.sin
  * - **Ombligo**: mancha redonda más oscura que la piel en las ocho direcciones (un surco abdominal, alargado, no
  *   lo es en todas), en la línea media, hacia el 80 % del tramo hombros → caderas (antropometría: ombligo ≈ 0,60
  *   de la estatura, hombros ≈ 0,82, caderas ≈ 0,53).
- * - **Pezones** (areolas): manchas redondas más oscuras y más rojas que la piel, hacia el 30 % del tramo y a
+ * - **Areolas** (claves `pezon_*` por compatibilidad): se detecta la areola, no el pezón: una mancha redonda más
+ *   oscura que la piel, y el punto es su **centro** (donde suele estar el pezón, sin localizarlo), hacia el 30 % del tramo y a
  *   ≈ ¼ del ancho de hombros de la línea media. Solo si la zona es piel (no ropa) y se encuentran los dos, a una
  *   altura parecida y con una separación plausible; si no, ninguno (mejor sin punto que con uno falso).
  *
