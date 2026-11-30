@@ -99,3 +99,59 @@ fun LesionListDialog(list: List<Lesion>, onDismiss: () -> Unit, onRetire: (Lesio
         } },
         confirmButton = { TextButton(onClick = onDismiss) { Text(tr("Cerrar")) } })
 }
+
+/**
+ * Pestaña «Lesiones» del paciente: cada lesión con su número, zona, primera marca y evolución (fecha y diámetro de
+ * cada observación). Se marcan en la foto (modo anotación, herramienta «Lesión»); aquí se consultan y se retiran.
+ */
+@Composable
+fun LesionsTab(list: List<Lesion>, onRetire: (Lesion) -> Unit) {
+    val active = list.filter { it.removedAt == null }.sortedBy { it.number }
+    val retired = list.filter { it.removedAt != null }.sortedBy { it.number }
+    if (active.isEmpty() && retired.isEmpty()) {
+        com.photomed.app.ui.components.EmptyState(Icons.Default.Adjust, tr("Sin lesiones marcadas"),
+            tr("Abra una foto, entre en el modo anotación y use la herramienta «Lesión» (punto o zona). Cada lesión conserva su número en todas las visitas."))
+        return
+    }
+    var confirm by remember { mutableStateOf<Lesion?>(null) }
+    androidx.compose.foundation.lazy.LazyColumn(Modifier.fillMaxWidth(), contentPadding = androidx.compose.foundation.layout.PaddingValues(12.dp, 8.dp, 12.dp, 96.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        item {
+            Text(tr("Se marcan en la foto (modo anotación, herramienta «Lesión»); cada marca es una observación de esa fecha."),
+                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        items(active.size) { i -> LesionCard(active[i], onRetire = { confirm = active[i] }) }
+        if (retired.isNotEmpty()) {
+            item { Text(tr("Retiradas"), style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(top = 8.dp)) }
+            items(retired.size) { i -> LesionCard(retired[i], onRetire = null) }
+        }
+    }
+    confirm?.let { l ->
+        AlertDialog(onDismissRequest = { confirm = null },
+            title = { Text(tr("¿Retirar %1\$s?", l.code)) },
+            text = { Text(tr("Deja de seguirse (p. ej., extirpada). Su historial y sus marcas en las fotos se conservan; el número no se reutiliza.")) },
+            confirmButton = { TextButton(onClick = { onRetire(l); confirm = null }) { Text(tr("Retirar"), color = MaterialTheme.colorScheme.error) } },
+            dismissButton = { TextButton(onClick = { confirm = null }) { Text(tr("Cancelar")) } })
+    }
+}
+
+@Composable
+private fun LesionCard(l: Lesion, onRetire: (() -> Unit)?) {
+    OutlinedCard(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(l.code, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
+                Text("  " + listOf(l.zone.label, l.label).filter { it.isNotBlank() }.joinToString(" · "), style = MaterialTheme.typography.bodyLarge,
+                    modifier = Modifier.weight(1f))
+                if (onRetire != null) TextButton(onClick = onRetire) { Text(tr("Retirar"), color = MaterialTheme.colorScheme.error) }
+            }
+            Text(listOfNotNull(tr("desde %1\$s", formatDate(l.createdAt)), l.removedAt?.let { tr("retirada el %1\$s", formatDate(it)) }).joinToString(" · "),
+                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            if (l.observations.isEmpty()) Text(tr("sin observaciones"), style = MaterialTheme.typography.bodySmall)
+            l.observations.sortedBy { it.at }.forEach { o ->
+                Text("• " + listOfNotNull(formatDate(o.at), o.diameterMm.takeIf { it.isNotBlank() }?.let { "$it mm" }, o.note.takeIf { it.isNotBlank() })
+                    .joinToString(" · "), style = MaterialTheme.typography.bodyMedium)
+            }
+        }
+    }
+}

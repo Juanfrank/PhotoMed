@@ -24,6 +24,7 @@
     <string name="t_03138cfb5765" formatted="false">Lower third (ideal 33 %), %</string>
     <string name="t_0331735e67f0" formatted="false">No patient records yet</string>
     <string name="t_038af6ebd772" formatted="false">“before” without confirmed framing</string>
+    <string name="t_03a0d165c346" formatted="false">They are marked on the photo (annotation mode, \"Lesion\" tool); each mark is an observation on that date.</string>
     <string name="t_03cf1d61d165" formatted="false">Clinical mode: photos only inside PhotoMed</string>
     <string name="t_042870124362" formatted="false">Add product</string>
     <string name="t_045d54cec137" formatted="false">Area, cm²</string>
@@ -220,6 +221,7 @@
     <string name="t_1f222f4a50e1" formatted="false">" (your stroke was used: no clear shadow found)"</string>
     <string name="t_1f23d02b01af" formatted="false">Hair tied back; forehead and ears uncovered</string>
     <string name="t_1f8666e583a9" formatted="false">Uneven lighting across cheeks (max. %1$.0f %%)</string>
+    <string name="t_1ff60edb3f69" formatted="false">Retire %1$s?</string>
     <string name="t_2032f4971074" formatted="false">There are no photos of this area in the patient record.</string>
     <string name="t_204e71f59454" formatted="false">Pupils on the horizontal line; take at rest and smiling.</string>
     <string name="t_20af9c28638c" formatted="false">Frame the bare foot</string>
@@ -412,6 +414,7 @@
     <string name="t_3b8639220f84" formatted="false">the arm</string>
     <string name="t_3b8ad5a6651d" formatted="false">Lower your chin a little</string>
     <string name="t_3bd82b64c7e6" formatted="false">Notes</string>
+    <string name="t_3c2031493357" formatted="false">Lesions</string>
     <string name="t_3c3ab6f0a73c" formatted="false">Darker areas</string>
     <string name="t_3c4222417c09" formatted="false">Share protocol</string>
     <string name="t_3c48d7318913" formatted="false">orbicularis oris</string>
@@ -421,6 +424,7 @@
     <string name="t_3cb2fd0f447c" formatted="false">Image</string>
     <string name="t_3ce9cb82b824" formatted="false">Front view, feet slightly apart; kneecaps on the marks.</string>
     <string name="t_3cf5ba5ede2d" formatted="false">Vermilion area, mm²</string>
+    <string name="t_3cfed1fbd5be" formatted="false">It stops being followed (e.g. removed). Its history and its marks on the photos are kept; the number is not reused.</string>
     <string name="t_3d22a59908f9" formatted="false">adjust the distance from %1$s cm to %2$s cm</string>
     <string name="t_3d3aa4986b1a" formatted="false">Alar width, mm</string>
     <string name="t_3d9078e6c9eb" formatted="false">Gaze: %1$s and %2$s</string>
@@ -522,6 +526,7 @@
     <string name="t_4af96df36831" formatted="false">buttock</string>
     <string name="t_4afe25027944" formatted="false">Photo information</string>
     <string name="t_4b813c257383" formatted="false">Shots from photos</string>
+    <string name="t_4b94395eeece" formatted="false">Retired</string>
     <string name="t_4bc68be6b728" formatted="false">Forehead (eyebrows → hairline): %1$s ×IPD (%2$+.0f %%%3$s)</string>
     <string name="t_4bceae048843" formatted="false">the file changed outside PhotoMed since it was saved</string>
     <string name="t_4bdd711c5b7c" formatted="false">Send as is</string>
@@ -758,6 +763,7 @@
     <string name="t_6f4d86ec4e09" formatted="false">part and frontal hairline</string>
     <string name="t_6f4e8d1f4ec7" formatted="false">Trace fold</string>
     <string name="t_6f525f808087" formatted="false">Name or record no.</string>
+    <string name="t_6f60e625e075" formatted="false">retired on %1$s</string>
     <string name="t_6f962e1f32e2" formatted="false">look towards the right of the image</string>
     <string name="t_6fea53b6791e" formatted="false">Relief saved (%1$s cm, %2$s)</string>
     <string name="t_702d9dd20dfc" formatted="false">Select all</string>
@@ -793,9 +799,11 @@
     <string name="t_754dfbc8242a" formatted="false">skull contour, part, ear and hair pattern</string>
     <string name="t_7558512ff02a" formatted="false">Calculating the reference…</string>
     <string name="t_758e816f3152" formatted="false">shoulders and clavicles</string>
+    <string name="t_75f36577ed7b" formatted="false">since %1$s</string>
     <string name="t_75f3730849f4" formatted="false">Stroke width</string>
     <string name="t_75f3b26238dd" formatted="false">Full screen</string>
     <string name="t_7631302a68c3" formatted="false">Color %1$s</string>
+    <string name="t_767eff1cd98b" formatted="false">Open a photo, enter annotation mode and use the \"Lesion\" tool (point or area). Each lesion keeps its number across visits.</string>
     <string name="t_76b1e4f51012" formatted="false">Photos inside PhotoMed (clinical mode), folder %1$s</string>
     <string name="t_771e73c29b6f" formatted="false">Move the arms away from the body</string>
     <string name="t_772e1190da78" formatted="false">Patient record updated. New photos will use this data.</string>
@@ -1033,6 +1041,7 @@
     <string name="t_98cf4c2e20a5" formatted="false">Area, mm²</string>
     <string name="t_992c617f83b0" formatted="false">iris (11.7 mm)</string>
     <string name="t_9963bcd72735" formatted="false">mentalis</string>
+    <string name="t_99f7b7bb288a" formatted="false">Treatments: %1$d</string>
     <string name="t_9a251d19709b" formatted="false">Back to the camera</string>
     <string name="t_9ac90fec5bee" formatted="false">Compare selected</string>
     <string name="t_9ad395e69156" formatted="false">Knees straight</string>
@@ -1638,6 +1647,7 @@
     <string name="t_f0fa88bf23ce" formatted="false">Share results</string>
     <string name="t_f12194584047" formatted="false">Consent not recorded</string>
     <string name="t_f160e84da1b1" formatted="false">abdominal silhouette, buttock and armpit</string>
+    <string name="t_f1aaab3c8963" formatted="false">Lesions: %1$d</string>
     <string name="t_f1cf91e0bddc" formatted="false">Downward deviation</string>
     <string name="t_f1ff8ac62d87" formatted="false">skull contour</string>
     <string name="t_f200cfe2da5c" formatted="false">Session finished</string>
@@ -1730,4 +1740,5 @@
     <string name="t_feced300ca37" formatted="false">%1$d pending photo(s) were saved</string>
     <string name="t_fed08c95a026" formatted="false">Analyzing the scalp…</string>
     <string name="t_ff2c03c8aeb8" formatted="false">Mirrored preview (front camera)</string>
+    <string name="t_ffd0c47a87af" formatted="false">No marked lesions</string>
 </resources>

@@ -77,6 +77,10 @@ class NewScreensShotTest {
         com.photomed.app.ui.expediente.ExpedienteContent(exp, emptyList(), SnackbarHostState(), {}, {}, {}, {}, {},
             treatments = listOf(filler, tox), initialTab = 1)
     }
+    @Test fun pestanaLesiones() = shot("pestana_lesiones") {
+        com.photomed.app.ui.expediente.ExpedienteContent(exp, emptyList(), SnackbarHostState(), {}, {}, {}, {}, {},
+            treatments = listOf(filler, tox), lesions = lesions + Lesion(3, Zone.LEGS, 0.4f, 0.6f, "queratosis", now - 200 * day, removedAt = now - 30 * day), initialTab = 2)
+    }
     @Test fun registrarTratamiento() = shot("registrar_tratamiento") {
         com.photomed.app.ui.expediente.TreatmentDialog(tox, listOf("Toxina botulínica A"), {}, {}) {}
     }

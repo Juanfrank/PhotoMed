@@ -2,6 +2,12 @@
 
 Registro de cambios de cada versión, de la más reciente a la más antigua.
 
+## 2.75 — 30 de noviembre de 2026
+
+- **Pestaña «Lesiones»** en la pantalla del paciente: cada lesión con su número, zona y evolución (fecha y diámetro de
+  cada observación), las retiradas aparte; retirar pide confirmación. Las pestañas muestran el número de tratamientos
+  y de lesiones en una insignia; la tarjeta de lesiones sale de la pestaña de fotos.
+
 ## 2.74 — 30 de noviembre de 2026
 
 - **Pestaña «Tratamientos»** en la pantalla del paciente, junto a «Fotos»: todos los tratamientos con dosis, lote,

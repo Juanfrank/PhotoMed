@@ -784,5 +784,16 @@
   "Regístrelo con el botón de abajo o marcando puntos de inyección en una foto (modo anotación); las fotos se verán como «día N» tras él.": "Record it with the button below or by marking injection points on a photo (annotation mode); photos will then show as \"day N\" after it.",
   "sin dosis anotada": "no dose recorded",
   "1 foto posterior": "1 later photo",
-  "%1$d fotos posteriores": "%1$d later photos"
+  "%1$d fotos posteriores": "%1$d later photos",
+  "Tratamientos: %1$d": "Treatments: %1$d",
+  "Lesiones": "Lesions",
+  "Lesiones: %1$d": "Lesions: %1$d",
+  "Sin lesiones marcadas": "No marked lesions",
+  "Abra una foto, entre en el modo anotación y use la herramienta «Lesión» (punto o zona). Cada lesión conserva su número en todas las visitas.": "Open a photo, enter annotation mode and use the \"Lesion\" tool (point or area). Each lesion keeps its number across visits.",
+  "Se marcan en la foto (modo anotación, herramienta «Lesión»); cada marca es una observación de esa fecha.": "They are marked on the photo (annotation mode, \"Lesion\" tool); each mark is an observation on that date.",
+  "Retiradas": "Retired",
+  "¿Retirar %1$s?": "Retire %1$s?",
+  "Deja de seguirse (p. ej., extirpada). Su historial y sus marcas en las fotos se conservan; el número no se reutiliza.": "It stops being followed (e.g. removed). Its history and its marks on the photos are kept; the number is not reused.",
+  "desde %1$s": "since %1$s",
+  "retirada el %1$s": "retired on %1$s"
 }

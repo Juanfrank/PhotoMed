@@ -31,6 +31,7 @@ import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.PhotoCamera
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Vaccines
+import androidx.compose.material.icons.filled.Adjust
 import androidx.compose.material.icons.filled.BookmarkAdd
 import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.Close
@@ -182,6 +183,9 @@ fun ExpedienteScreen(
         exp = exp, photos = photos, snackbar = snackbar,
         onBack = onBack, onZone = onZone, onCompare = onCompare,
         onEdit = { editing = true }, onDelete = { confirmDelete = true }, onConsent = { consentOpen = true }, onScale = { scaleOpen = true }, skin = skin, onSkin = { skinOpen = true }, lesions = lesions, onLesions = { lesionMap = true },
+        onRetireLesion = { l -> exp?.let { cur -> scope.launch {
+            withContext(Dispatchers.IO) { repo.saveLesions(cur, lesions.map { if (it.number == l.number) it.copy(removedAt = System.currentTimeMillis()) else it }, "${l.code} retirada") }
+            reload++ } } },
         onPatientExport = {
             val e = exp
             if (e != null) scope.launch {
@@ -360,8 +364,10 @@ fun ExpedienteContent(
     onTreatment: (com.photomed.app.data.Treatment?) -> Unit = {},
     /** Entregar al paciente todos sus datos (recomendación 32). */
     onPatientExport: () -> Unit = {},
-    /** Pestaña inicial (0 fotos, 1 tratamientos). */
+    /** Pestaña inicial (0 fotos, 1 tratamientos, 2 lesiones). */
     initialTab: Int = 0,
+    /** Retirar una lesión del seguimiento. */
+    onRetireLesion: (com.photomed.app.data.Lesion) -> Unit = {},
 ) {
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
     var menu by remember { mutableStateOf(false) }
@@ -432,6 +438,8 @@ fun ExpedienteContent(
                     icon = { Icon(Icons.Default.PlayArrow, null) },
                     text = { Text(tr("Iniciar secuencia de fotos (%1\$d)", selection.size)) },
                 )
+            } else if (tab == 2) {
+                // lesiones: se marcan en las fotos; sin acción principal aquí
             } else if (tab == 1) {
                 ExtendedFloatingActionButton(onClick = { onTreatment(null) }, icon = { Icon(Icons.Default.Add, null) },
                     text = { Text(tr("Registrar tratamiento")) })
@@ -457,10 +465,19 @@ fun ExpedienteContent(
         // pestañas del paciente: fotos (zonas, sesiones) y tratamientos
         if (exp != null) androidx.compose.material3.PrimaryTabRow(selectedTabIndex = tab) {
             androidx.compose.material3.Tab(tab == 0, { tab = 0 }, text = { Text(tr("Fotos")) }, icon = { Icon(Icons.Default.PhotoCamera, null) })
-            androidx.compose.material3.Tab(tab == 1, { tab = 1 }, text = { Text(if (treatments.isEmpty()) tr("Tratamientos") else tr("Tratamientos (%1\$d)", treatments.size)) },
-                icon = { Icon(Icons.Default.Vaccines, null) })
+            // el número va en una insignia sobre el icono (con tres pestañas, «Tratamientos (2)» no cabía en una línea)
+            @Composable fun counted(icon: androidx.compose.ui.graphics.vector.ImageVector, n: Int) =
+                androidx.compose.material3.BadgedBox(badge = { if (n > 0) androidx.compose.material3.Badge(containerColor = MaterialTheme.colorScheme.primary) { Text("$n") } }) { Icon(icon, null) }
+            androidx.compose.material3.Tab(tab == 1, { tab = 1 }, text = { Text(tr("Tratamientos"), maxLines = 1) },
+                icon = { counted(Icons.Default.Vaccines, treatments.size) },
+                modifier = Modifier.semantics { contentDescription = tr("Tratamientos: %1\$d", treatments.size) })
+            val nLes = lesions.count { it.removedAt == null }
+            androidx.compose.material3.Tab(tab == 2, { tab = 2 }, text = { Text(tr("Lesiones"), maxLines = 1) },
+                icon = { counted(Icons.Default.Adjust, nLes) },
+                modifier = Modifier.semantics { contentDescription = tr("Lesiones: %1\$d", nLes) })
         }
         if (tab == 1 && exp != null) TreatmentsTab(treatments, photos, onOpen = { onTreatment(it) })
+        else if (tab == 2 && exp != null) LesionsTab(lesions, onRetire = onRetireLesion)
         else LazyVerticalGrid(
             columns = GridCells.Adaptive(minSize = 156.dp),
             state = gridState,
@@ -471,7 +488,6 @@ fun ExpedienteContent(
         ) {
             if (exp != null) {
                 item(span = { GridItemSpan(maxLineSpan) }) { SummaryCard(exp, photos.size, photos.minOfOrNull { it.takenAt }?.takeIf { it > 0L }, onConsent, onScale, skin, onSkin) }
-                item(span = { GridItemSpan(maxLineSpan) }, key = "lesiones") { LesionsCard(lesions, onOpen = onLesions) }
             }
             // iniciar una sesión: protocolos (los predefinidos incluidos), plegados si el expediente ya tiene fotos
             item(span = { GridItemSpan(maxLineSpan) }, key = "sesion") {

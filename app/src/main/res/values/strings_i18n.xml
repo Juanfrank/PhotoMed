@@ -24,6 +24,7 @@
     <string name="t_03138cfb5765" formatted="false">Tercio inferior (ideal 33 %), %</string>
     <string name="t_0331735e67f0" formatted="false">Aún no hay expedientes</string>
     <string name="t_038af6ebd772" formatted="false">“antes” sin encuadre confirmado</string>
+    <string name="t_03a0d165c346" formatted="false">Se marcan en la foto (modo anotación, herramienta «Lesión»); cada marca es una observación de esa fecha.</string>
     <string name="t_03cf1d61d165" formatted="false">Modo clínico: fotos solo dentro de PhotoMed</string>
     <string name="t_042870124362" formatted="false">Añadir producto</string>
     <string name="t_045d54cec137" formatted="false">Área, cm²</string>
@@ -220,6 +221,7 @@
     <string name="t_1f222f4a50e1" formatted="false">" (se usó su trazo: no se halló una sombra clara)"</string>
     <string name="t_1f23d02b01af" formatted="false">Pelo recogido; frente y orejas despejadas</string>
     <string name="t_1f8666e583a9" formatted="false">Luz desigual entre mejillas (máx. %1$.0f %%)</string>
+    <string name="t_1ff60edb3f69" formatted="false">¿Retirar %1$s?</string>
     <string name="t_2032f4971074" formatted="false">No hay fotos de esta zona en el expediente.</string>
     <string name="t_204e71f59454" formatted="false">Pupilas sobre la línea horizontal; tomar en reposo y sonriendo.</string>
     <string name="t_20af9c28638c" formatted="false">Encuadre el pie descalzo</string>
@@ -412,6 +414,7 @@
     <string name="t_3b8639220f84" formatted="false">el brazo</string>
     <string name="t_3b8ad5a6651d" formatted="false">Baje un poco la barbilla</string>
     <string name="t_3bd82b64c7e6" formatted="false">Notas</string>
+    <string name="t_3c2031493357" formatted="false">Lesiones</string>
     <string name="t_3c3ab6f0a73c" formatted="false">Zonas más oscuras</string>
     <string name="t_3c4222417c09" formatted="false">Compartir protocolo</string>
     <string name="t_3c48d7318913" formatted="false">orbicular de los labios</string>
@@ -421,6 +424,7 @@
     <string name="t_3cb2fd0f447c" formatted="false">Imagen</string>
     <string name="t_3ce9cb82b824" formatted="false">Vista frontal, pies ligeramente separados; rótulas sobre las marcas.</string>
     <string name="t_3cf5ba5ede2d" formatted="false">Área del bermellón, mm²</string>
+    <string name="t_3cfed1fbd5be" formatted="false">Deja de seguirse (p. ej., extirpada). Su historial y sus marcas en las fotos se conservan; el número no se reutiliza.</string>
     <string name="t_3d22a59908f9" formatted="false">ajuste la distancia de %1$s cm a %2$s cm</string>
     <string name="t_3d3aa4986b1a" formatted="false">Ancho alar, mm</string>
     <string name="t_3d9078e6c9eb" formatted="false">Mirada: %1$s y %2$s</string>
@@ -522,6 +526,7 @@
     <string name="t_4af96df36831" formatted="false">glúteo</string>
     <string name="t_4afe25027944" formatted="false">Información de la fotografía</string>
     <string name="t_4b813c257383" formatted="false">Tomas desde fotos</string>
+    <string name="t_4b94395eeece" formatted="false">Retiradas</string>
     <string name="t_4bc68be6b728" formatted="false">Frente (cejas → implantación): %1$s ×IPD (%2$+.0f %%%3$s)</string>
     <string name="t_4bceae048843" formatted="false">el archivo cambió fuera de PhotoMed desde que se guardó</string>
     <string name="t_4bdd711c5b7c" formatted="false">Enviar así</string>
@@ -758,6 +763,7 @@
     <string name="t_6f4d86ec4e09" formatted="false">raya y línea frontal</string>
     <string name="t_6f4e8d1f4ec7" formatted="false">Trazar surco</string>
     <string name="t_6f525f808087" formatted="false">Nombre o n.º de expediente</string>
+    <string name="t_6f60e625e075" formatted="false">retirada el %1$s</string>
     <string name="t_6f962e1f32e2" formatted="false">mire hacia la derecha de la imagen</string>
     <string name="t_6fea53b6791e" formatted="false">Relieve guardado (%1$s cm, %2$s)</string>
     <string name="t_702d9dd20dfc" formatted="false">Seleccionar todos</string>
@@ -793,9 +799,11 @@
     <string name="t_754dfbc8242a" formatted="false">contorno del cráneo, raya, oreja y patrón del cabello</string>
     <string name="t_7558512ff02a" formatted="false">Calculando la referencia…</string>
     <string name="t_758e816f3152" formatted="false">hombros y clavículas</string>
+    <string name="t_75f36577ed7b" formatted="false">desde %1$s</string>
     <string name="t_75f3730849f4" formatted="false">Grosor del trazo</string>
     <string name="t_75f3b26238dd" formatted="false">Pantalla completa</string>
     <string name="t_7631302a68c3" formatted="false">Color %1$s</string>
+    <string name="t_767eff1cd98b" formatted="false">Abra una foto, entre en el modo anotación y use la herramienta «Lesión» (punto o zona). Cada lesión conserva su número en todas las visitas.</string>
     <string name="t_76b1e4f51012" formatted="false">Fotos dentro de PhotoMed (modo clínico), carpeta %1$s</string>
     <string name="t_771e73c29b6f" formatted="false">Separe los brazos del cuerpo</string>
     <string name="t_772e1190da78" formatted="false">Expediente actualizado. Las fotos nuevas usarán estos datos.</string>
@@ -1033,6 +1041,7 @@
     <string name="t_98cf4c2e20a5" formatted="false">Área, mm²</string>
     <string name="t_992c617f83b0" formatted="false">iris (11,7 mm)</string>
     <string name="t_9963bcd72735" formatted="false">mentoniano</string>
+    <string name="t_99f7b7bb288a" formatted="false">Tratamientos: %1$d</string>
     <string name="t_9a251d19709b" formatted="false">De espaldas a la cámara</string>
     <string name="t_9ac90fec5bee" formatted="false">Comparar seleccionadas</string>
     <string name="t_9ad395e69156" formatted="false">Rodillas extendidas</string>
@@ -1638,6 +1647,7 @@
     <string name="t_f0fa88bf23ce" formatted="false">Compartir resultados</string>
     <string name="t_f12194584047" formatted="false">Consentimiento no registrado</string>
     <string name="t_f160e84da1b1" formatted="false">silueta abdominal, glúteo y axila</string>
+    <string name="t_f1aaab3c8963" formatted="false">Lesiones: %1$d</string>
     <string name="t_f1cf91e0bddc" formatted="false">Desviación hacia abajo</string>
     <string name="t_f1ff8ac62d87" formatted="false">contorno craneal</string>
     <string name="t_f200cfe2da5c" formatted="false">Sesión terminada</string>
@@ -1730,4 +1740,5 @@
     <string name="t_feced300ca37" formatted="false">Se guardaron %1$d foto(s) pendientes</string>
     <string name="t_fed08c95a026" formatted="false">Analizando el cuero cabelludo…</string>
     <string name="t_ff2c03c8aeb8" formatted="false">Vista en espejo (cámara frontal)</string>
+    <string name="t_ffd0c47a87af" formatted="false">Sin lesiones marcadas</string>
 </resources>
