@@ -282,6 +282,7 @@
     <string name="t_2aa0284289fb" formatted="false">Renamed %1$d albums.</string>
     <string name="t_2aaeeab12f43" formatted="false">Text</string>
     <string name="t_2ab177ff2b09" formatted="false">Breast and buttock photos are pixelated in lists; shown in full when opened.</string>
+    <string name="t_2acea8e876f3" formatted="false">Lesion radius</string>
     <string name="t_2aeeb83de48c" formatted="false">No patient record meets the chosen filters.</string>
     <string name="t_2af6b92bb5b7" formatted="false">Move earlier</string>
     <string name="t_2b2a98b2b5d2" formatted="false">Auto flash</string>
@@ -462,6 +463,7 @@
     <string name="t_4303bc361150" formatted="false">Share selected</string>
     <string name="t_4314cc1fd6d2" formatted="false">Analysis not available</string>
     <string name="t_431a69bae9d4" formatted="false">Area, % of visible skin</string>
+    <string name="t_431ae1e09025" formatted="false">How to mark the lesion</string>
     <string name="t_4324580bdca4" formatted="false">Product or procedure</string>
     <string name="t_432cf02e6fac" formatted="false">There is another person in the frame</string>
     <string name="t_433f3c2f2188" formatted="false">Grade: depth &lt; %1$s mm → 0 to 4; greater → 5.</string>
@@ -486,6 +488,7 @@
     <string name="t_4656b2442191" formatted="false">Total body mapping</string>
     <string name="t_46d7bfff7a58" formatted="false">Apparent hair density: scalp visible through the hair (segmentation and color), not hairs per cm² (that requires trichoscopy). BASP, Norwood, Ludwig and Sinclair grades are indicative, for following the same patient with matching views (light, styling, dry hair); they are not a diagnosis.</string>
     <string name="t_46fcd20feebd" formatted="false">Lips / perioral</string>
+    <string name="t_477d580695e2" formatted="false">Area (draw the outline; it closes itself)</string>
     <string name="t_479985b5d985" formatted="false">Recorded treatments</string>
     <string name="t_47a93ee0cace" formatted="false">Infraorbital</string>
     <string name="t_47d44ee49060" formatted="false">Width, mm</string>
@@ -1083,6 +1086,7 @@
     <string name="t_a4f333b619bb" formatted="false">Delete patient record</string>
     <string name="t_a4fd3d637813" formatted="false">About and legal</string>
     <string name="t_a5021d114591" formatted="false">Largest diameter, mm</string>
+    <string name="t_a509e9294099" formatted="false">Syringe</string>
     <string name="t_a515b9ac3524" formatted="false">Maximum smile</string>
     <string name="t_a56bb18de343" formatted="false">Teaching or publication where the patient can be recognized</string>
     <string name="t_a5714f0e2414" formatted="false">Area · measurement</string>
@@ -1545,6 +1549,7 @@
     <string name="t_e7686afa0c5f" formatted="false">Rear</string>
     <string name="t_e77169a66d9e" formatted="false">Follow-up</string>
     <string name="t_e7a46d5c1461" formatted="false">Value</string>
+    <string name="t_e7cf3429c927" formatted="false">Point (with radius)</string>
     <string name="t_e8094cdbd370" formatted="false">Patient record</string>
     <string name="t_e828ad8f71a7" formatted="false">Bradford (neutral point)</string>
     <string name="t_e862fd75c0ea" formatted="false">combination</string>
@@ -1589,6 +1594,7 @@
     <string name="t_edbd71bf3af9" formatted="false">Central band of the head (midline) where the part is measured: if its visible scalp exceeds that of the sides, the part is widening (Sinclair, Olsen).</string>
     <string name="t_edd238ac88c2" formatted="false">Level shoulders</string>
     <string name="t_eded9bee5f75" formatted="false">Facing the camera, head tilted forward (≈ 30°, chin toward the chest), camera at face height: frontal hairline on the mark, part on the midline; hair dry and combed back.</string>
+    <string name="t_ee018ea3a539" formatted="false">Injection point icon</string>
     <string name="t_ee18e51f8a8f" formatted="false">%1$s · exposure %2$+.2f EV · temperature %3$+.1f · tint %4$+.1f</string>
     <string name="t_ee461171ac09" formatted="false">Signature of the patient or representative</string>
     <string name="t_ee51647e18ca" formatted="false">Capture date: %1$s</string>

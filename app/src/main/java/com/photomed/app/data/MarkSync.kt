@@ -21,7 +21,9 @@ object MarkSync {
         if (marks.isNotEmpty() || lesions.any { l -> l.observations.any { it.photo == name } }) {
             var list = lesions.map { l -> l.copy(observations = l.observations.filterNot { it.photo == name }) }
             marks.forEach { m ->
-                val n = m.ref!!.toInt(); val p = m.points.firstOrNull() ?: return@forEach
+                val n = m.ref!!.toInt()
+                // punto: su centro; zona: el centro de su contorno
+                val p = if (m.points.isEmpty()) return@forEach else com.photomed.app.align.Pt(m.points.map { it.x }.average().toFloat(), m.points.map { it.y }.average().toFloat())
                 val obs = LesionObservation(photo.takenAt, m.value.orEmpty(), photo = name)
                 list = if (list.any { it.number == n }) list.map { if (it.number == n) it.copy(observations = (it.observations + obs).sortedBy { o -> o.at }) else it }
                     else list + Lesion(n, photo.zone, p.x, p.y, createdAt = photo.takenAt, observations = listOf(obs))

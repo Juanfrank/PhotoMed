@@ -2,6 +2,13 @@
 
 Registro de cambios de cada versión, de la más reciente a la más antigua.
 
+## 2.72 — 30 de noviembre de 2026
+
+- **Icono del punto de inyección**: se elige como en los símbolos (jeringa, punto, cruz, X, triángulo o estrella), con
+  su tamaño.
+- **Lesiones como punto o como zona**: punto con radio ajustable o zona dibujada a mano, que se cierra sola con una
+  recta entre los extremos (contorno con relleno suave). El registro toma el centro de la zona.
+
 ## 2.71 — 29 de noviembre de 2026
 
 - **Inyecciones y lesiones en el modo anotación**: ya no hay pantallas aparte. En la barra de anotación, el lápiz

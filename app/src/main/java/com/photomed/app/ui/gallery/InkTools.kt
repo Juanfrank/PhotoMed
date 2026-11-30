@@ -20,6 +20,7 @@ import androidx.compose.material.icons.automirrored.filled.Undo
 import androidx.compose.material.icons.filled.AutoFixOff
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.TrackChanges
+import androidx.compose.material.icons.filled.Gesture
 import androidx.compose.material.icons.filled.Vaccines
 import androidx.compose.material.icons.filled.CleaningServices
 import androidx.compose.material.icons.filled.Delete
@@ -90,7 +91,11 @@ data class InkStyle(val tool: InkTool = InkTool.PEN, val color: Int = INK_COLORS
                     /** Marcas: tratamiento (id) de la inyección o número de la lesión ([com.photomed.app.data.MarkSync.NEW_LESION]: nueva). */
                     val markRef: String = "",
                     /** Marcas: dosis de la inyección o diámetro de la lesión (mm). */
-                    val markValue: String = "") {
+                    val markValue: String = "",
+                    /** Icono del punto de inyección (jeringa o un símbolo). */
+                    val injShape: String = com.photomed.app.align.InkRenderer.SYRINGE,
+                    /** Lesión: zona dibujada (contorno que se cierra solo) en lugar de un punto con radio. */
+                    val lesionArea: Boolean = false) {
     /** Tamaño de los marcadores (fracción del ancho): proporcional al grosor elegido. */
     val symbolSize get() = width * 6f
 }
@@ -137,6 +142,15 @@ val SYMBOL_ICONS: Map<String, ImageVector> = linkedMapOf(
     "dot" to Icons.Default.Circle, "circle" to Icons.Outlined.Circle, "triangle" to Icons.Outlined.ChangeHistory,
     "square" to Icons.Outlined.CropSquare, "x" to Icons.Default.Close, "plus" to Icons.Default.Add, "star" to Icons.Outlined.StarOutline,
     "line" to Icons.Default.HorizontalRule, "arrow" to Icons.Default.NorthEast, "polyline" to Icons.Default.Timeline)
+/** Iconos del punto de inyección (como los símbolos): jeringa y algunos símbolos. */
+val INJECTION_ICONS: Map<String, ImageVector> = linkedMapOf(com.photomed.app.align.InkRenderer.SYRINGE to Icons.Default.Vaccines,
+    "dot" to Icons.Default.Circle, "plus" to Icons.Default.Add, "x" to Icons.Default.Close, "triangle" to Icons.Outlined.ChangeHistory,
+    "star" to Icons.Outlined.StarOutline)
+val INJECTION_LABELS = linkedMapOf(com.photomed.app.align.InkRenderer.SYRINGE to trn("Jeringa")) + SYMBOL_LABELS
+/** Forma de marcar una lesión: punto (con radio) o zona (contorno que se cierra solo). */
+val LESION_MODE_ICONS: Map<String, ImageVector> = linkedMapOf("punto" to Icons.Default.TrackChanges, "zona" to Icons.Default.Gesture)
+val LESION_MODE_LABELS = linkedMapOf("punto" to trn("Punto (con radio)"), "zona" to trn("Zona (dibuje el contorno; se cierra solo)"))
+
 /** Icono del lado del texto. */
 val SIDE_ICONS: Map<String, ImageVector> = linkedMapOf(
     "auto" to Icons.Default.AutoMode, "top" to Icons.Default.North, "bottom" to Icons.Default.South,
@@ -178,9 +192,12 @@ fun InkOptions(style: InkStyle, onStyle: (InkStyle) -> Unit, modifier: Modifier 
             if (ts.isEmpty()) Text(tr("Registre el tratamiento en el expediente para vincular los puntos; se marcan igual en la foto."),
                 color = Color.LightGray, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(vertical = 4.dp))
             else chips(ts, style.markRef.ifBlank { ts.first().first }) { onStyle(style.copy(markRef = it)) }
+            IconPicker(INJECTION_ICONS, INJECTION_LABELS, style.injShape, { onStyle(style.copy(injShape = it)) }, tr("Icono del punto de inyección"))
             field(style.markValue, tr("Dosis del punto (p. ej. 4 U)")) { onStyle(style.copy(markValue = it)) }
         }
         if (style.tool == InkTool.LESION) {
+            IconPicker(LESION_MODE_ICONS, LESION_MODE_LABELS, if (style.lesionArea) "zona" else "punto",
+                { onStyle(style.copy(lesionArea = it == "zona")) }, tr("Forma de marcar la lesión"))
             val next = marks?.nextLesion ?: 1
             chips(listOf(com.photomed.app.data.MarkSync.NEW_LESION to tr("Nueva (L%1\$d)", next)) +
                 marks?.lesions.orEmpty().map { (n, l) -> "$n" to ("L$n" + if (l.isNotBlank()) " · $l" else "") },
@@ -209,14 +226,17 @@ fun InkOptions(style: InkStyle, onStyle: (InkStyle) -> Unit, modifier: Modifier 
                 }
             }
         }
-        if (style.tool !in setOf(InkTool.SELECT, InkTool.INJECTION, InkTool.LESION)) Row(verticalAlignment = Alignment.CenterVertically) {
-            Icon(if (style.tool == InkTool.SYMBOL) Icons.Default.PhotoSizeSelectSmall else Icons.Default.LineWeight, null, tint = Color.LightGray)
+        // tamaño: también del icono de inyección y del radio de la lesión marcada como punto
+        val sized = style.tool in setOf(InkTool.SYMBOL, InkTool.INJECTION) || (style.tool == InkTool.LESION && !style.lesionArea)
+        if (style.tool != InkTool.SELECT && !(style.tool == InkTool.LESION && style.lesionArea)) Row(verticalAlignment = Alignment.CenterVertically) {
+            Icon(if (sized) Icons.Default.PhotoSizeSelectSmall else Icons.Default.LineWeight, null, tint = Color.LightGray)
             Box(Modifier.padding(start = 8.dp).size(24.dp), contentAlignment = Alignment.Center) {
                 val d = (style.width * 900f).coerceIn(2f, 22f).dp
                 Box(Modifier.size(d).background(if (style.tool in setOf(InkTool.PEN, InkTool.SYMBOL)) Color(style.color) else Color.LightGray, CircleShape))
             }
             Slider(value = style.width, onValueChange = { onStyle(style.copy(width = it)) }, valueRange = 0.002f..0.025f,
-                modifier = Modifier.weight(1f).semantics { contentDescription = if (style.tool == InkTool.SYMBOL) tr("Tamaño del símbolo") else tr("Grosor del trazo") })
+                modifier = Modifier.weight(1f).semantics { contentDescription = when {
+                    style.tool == InkTool.LESION -> tr("Radio de la lesión"); sized -> tr("Tamaño del símbolo"); else -> tr("Grosor del trazo") } })
         }
     }
 }

@@ -50,15 +50,22 @@ class NewScreensShotTest {
         val strokes = listOf(0.38f to 0.30f, 0.5f to 0.28f, 0.62f to 0.30f).map { (x, y) ->
             com.photomed.app.align.InkStroke(0xFFFFD54F.toInt(), 0.004f, listOf(com.photomed.app.align.Pt(x, y)), kind = com.photomed.app.align.InkStroke.SYMBOL,
                 shape = com.photomed.app.align.InkRenderer.SYRINGE, text = "4 U", side = "auto", size = 0.045f, mark = com.photomed.app.align.InkStroke.INJECTION)
+        } + listOf("plus" to (0.5f to 0.45f), "dot" to (0.6f to 0.48f)).map { (sh, xy) ->
+            com.photomed.app.align.InkStroke(0xFFFFD54F.toInt(), 0.004f, listOf(com.photomed.app.align.Pt(xy.first, xy.second)), kind = com.photomed.app.align.InkStroke.SYMBOL,
+                shape = sh, text = "2 U", side = "auto", size = 0.036f, mark = com.photomed.app.align.InkStroke.INJECTION)
         } + com.photomed.app.align.InkStroke(0xFFFF9E80.toInt(), 0.004f, listOf(com.photomed.app.align.Pt(0.3f, 0.75f)), kind = com.photomed.app.align.InkStroke.SYMBOL,
-            shape = com.photomed.app.align.InkRenderer.LESION_MARK, text = "L1 · 4 mm", side = "auto", size = 0.045f, mark = com.photomed.app.align.InkStroke.LESION)
+            shape = com.photomed.app.align.InkRenderer.LESION_MARK, text = "L1 · 4 mm", side = "auto", size = 0.045f, mark = com.photomed.app.align.InkStroke.LESION) +
+            com.photomed.app.align.InkStroke(0xFFFF9E80.toInt(), 0.004f, (0 until 24).map { k -> val a = 2 * Math.PI * k / 24
+                com.photomed.app.align.Pt(0.62f + 0.09f * Math.cos(a).toFloat() * (1 + 0.15f * Math.sin(3 * a).toFloat()), 0.95f + 0.06f * Math.sin(a).toFloat()) },
+                kind = com.photomed.app.align.InkStroke.SYMBOL, shape = com.photomed.app.align.InkRenderer.LESION_AREA, text = "L2", side = "auto", size = 0.036f,
+                mark = com.photomed.app.align.InkStroke.LESION)
         androidx.compose.foundation.layout.Box(androidx.compose.ui.Modifier.fillMaxSize().background(androidx.compose.ui.graphics.Color.Black)) {
             androidx.compose.foundation.Canvas(androidx.compose.ui.Modifier.fillMaxSize().background(androidx.compose.ui.graphics.Color(0xFFC9967A))) {
                 drawIntoCanvas { c -> com.photomed.app.align.InkRenderer.draw(c.nativeCanvas, strokes, size.width, { p -> android.graphics.PointF(p.x * size.width, p.y * size.width) }, density) }
             }
             com.photomed.app.ui.gallery.InkRail(com.photomed.app.ui.gallery.InkStyle(tool = tool), {}, true, {}, {}, {},
                 androidx.compose.ui.Modifier.align(androidx.compose.ui.Alignment.CenterEnd).padding(8.dp))
-            com.photomed.app.ui.gallery.InkOptions(com.photomed.app.ui.gallery.InkStyle(tool = tool, markValue = if (tool == com.photomed.app.ui.gallery.InkTool.INJECTION) "4 U" else ""), {},
+            com.photomed.app.ui.gallery.InkOptions(com.photomed.app.ui.gallery.InkStyle(tool = tool, markValue = if (tool == com.photomed.app.ui.gallery.InkTool.INJECTION) "4 U" else "", lesionArea = tool == com.photomed.app.ui.gallery.InkTool.LESION), {},
                 androidx.compose.ui.Modifier.align(androidx.compose.ui.Alignment.BottomCenter).fillMaxWidth(),
                 marks = com.photomed.app.ui.gallery.MarkChoices(listOf(tox.id to "Toxina botulínica A · 1 nov 2025", filler.id to "Ácido hialurónico · 18 sept 2025"),
                     listOf(1 to "nevus", 2 to ""), 3))

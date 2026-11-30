@@ -69,6 +69,14 @@ class LesionMapTest {
         com.photomed.app.data.MarkSync.sync(r, e, ph, ink())
         assertTrue(r.treatments(e).single().points.isEmpty())
         assertTrue(r.lesions(e).single().observations.isEmpty())
+        // lesión como zona: el registro toma el centro del contorno; el contorno se cierra para borrar y seleccionar
+        val zona = com.photomed.app.align.InkStroke(0, 0.004f, listOf(com.photomed.app.align.Pt(0.2f, 0.2f), com.photomed.app.align.Pt(0.4f, 0.2f), com.photomed.app.align.Pt(0.3f, 0.5f)),
+            kind = com.photomed.app.align.InkStroke.SYMBOL, shape = com.photomed.app.align.InkRenderer.LESION_AREA, mark = com.photomed.app.align.InkStroke.LESION, ref = "2")
+        com.photomed.app.data.MarkSync.sync(r, e, ph, ink(zona))
+        val l2 = r.lesions(e).first { it.number == 2 }
+        assertEquals(0.3f, l2.x, 1e-4f); assertEquals(0.3f, l2.y, 1e-4f)
+        val outline = com.photomed.app.align.InkRenderer.outline(zona)
+        assertEquals(outline.first(), outline.last())
         // las marcas se guardan con la foto (ida y vuelta del JSON)
         val back = com.photomed.app.align.Annotations.read(com.photomed.app.align.Annotations.write(ink(inj, les)))!!
         assertEquals(listOf("4 U", "3"), back.strokes.map { it.value })

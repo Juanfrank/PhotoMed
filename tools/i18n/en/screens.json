@@ -761,5 +761,11 @@
   "Registre el tratamiento en el expediente para vincular los puntos; se marcan igual en la foto.": "Record the treatment in the patient record to link the points; they are still marked on the photo.",
   "Dosis del punto (p. ej. 4 U)": "Dose at this point (e.g. 4 U)",
   "Nueva (L%1$d)": "New (L%1$d)",
-  "Diámetro, mm (opcional)": "Diameter, mm (optional)"
+  "Diámetro, mm (opcional)": "Diameter, mm (optional)",
+  "Jeringa": "Syringe",
+  "Punto (con radio)": "Point (with radius)",
+  "Zona (dibuje el contorno; se cierra solo)": "Area (draw the outline; it closes itself)",
+  "Icono del punto de inyección": "Injection point icon",
+  "Forma de marcar la lesión": "How to mark the lesion",
+  "Radio de la lesión": "Lesion radius"
 }

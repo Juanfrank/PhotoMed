@@ -46,6 +46,7 @@ object InkRenderer {
     /** Rectángulo del símbolo en px (marcador: cuadrado del tamaño, centrado en el punto). */
     fun symbolRect(s: InkStroke, unit: Float, map: (Pt) -> PointF): RectF {
         val pts = s.points.map(map)
+        if (s.shape == LESION_AREA && pts.size >= 2) return RectF(pts.minOf { it.x }, pts.minOf { it.y }, pts.maxOf { it.x }, pts.maxOf { it.y })
         if (pts.size >= 2 && (s.shape ?: "dot") in AREA) {
             val a = pts.first(); val b = pts.last()
             return RectF(minOf(a.x, b.x), minOf(a.y, b.y), maxOf(a.x, b.x), maxOf(a.y, b.y))
@@ -65,6 +66,13 @@ object InkRenderer {
         }
         val kind = s.shape ?: "dot"
         if (kind == POLYLINE) { drawPolyline(c, s, pts, p, unit); return }
+        // zona de lesión: el contorno dibujado, cerrado con una recta entre los extremos, con relleno suave
+        if (kind == LESION_AREA && pts.size >= 2) {
+            val path = Path().apply { moveTo(pts[0].x, pts[0].y); pts.drop(1).forEach { lineTo(it.x, it.y) }; close() }
+            c.drawPath(path, Paint(p).apply { style = Paint.Style.FILL; color = (s.color and 0x00FFFFFF) or 0x40000000; xfermode = null })
+            c.drawPath(path, p)
+            return
+        }
         if (kind == "line" || kind == "arrow") {
             val a = pts.first()
             val b = if (pts.size >= 2) pts.last() else PointF(a.x + s.size * unit, a.y)   // marcador: corto, horizontal
@@ -121,6 +129,8 @@ object InkRenderer {
     const val POLYLINE = "polyline"
     /** Símbolos de las marcas clínicas (modo anotación): inyección y lesión. */
     const val SYRINGE = "jeringa"; const val LESION_MARK = "lesion"
+    /** Lesión marcada como zona (contorno cerrado). */
+    const val LESION_AREA = "lesion_zona"
 
     /** Ángulo interno (°, 0–180) en [v] entre los segmentos v→a y v→b (en px: la vista conserva los ángulos). */
     fun angleAt(a: PointF, v: PointF, b: PointF): Float? {
@@ -223,6 +233,7 @@ object InkRenderer {
         if (s.kind != InkStroke.SYMBOL) return s.points
         val kind = s.shape ?: "dot"
         if (kind == POLYLINE) return s.points
+        if (kind == LESION_AREA) return if (s.points.size >= 2) s.points + s.points.first() else s.points
         if (kind == "line" || kind == "arrow") return if (s.points.size >= 2) listOf(s.points.first(), s.points.last()) else s.points
         if (s.points.size < 2) return s.points   // marcador: un punto con su radio
         val a = s.points.first(); val b = s.points.last()
