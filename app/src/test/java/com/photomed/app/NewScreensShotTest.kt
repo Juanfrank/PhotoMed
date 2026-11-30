@@ -65,7 +65,7 @@ class NewScreensShotTest {
             }
             com.photomed.app.ui.gallery.InkRail(com.photomed.app.ui.gallery.InkStyle(tool = tool), {}, true, {}, {}, {},
                 androidx.compose.ui.Modifier.align(androidx.compose.ui.Alignment.CenterEnd).padding(8.dp))
-            com.photomed.app.ui.gallery.InkOptions(com.photomed.app.ui.gallery.InkStyle(tool = tool, markRef = if (tool == com.photomed.app.ui.gallery.InkTool.INJECTION) "p1" else "", markValue = if (tool == com.photomed.app.ui.gallery.InkTool.INJECTION) "4 U" else "", lesionArea = tool == com.photomed.app.ui.gallery.InkTool.LESION), {},
+            com.photomed.app.ui.gallery.InkOptions(com.photomed.app.ui.gallery.InkStyle(tool = tool, color = 0xFFFFEA00.toInt(), markRef = if (tool == com.photomed.app.ui.gallery.InkTool.INJECTION) "p1" else "", markValue = if (tool == com.photomed.app.ui.gallery.InkTool.INJECTION) "4 U" else "", lesionArea = tool == com.photomed.app.ui.gallery.InkTool.LESION), {},
                 androidx.compose.ui.Modifier.align(androidx.compose.ui.Alignment.BottomCenter).fillMaxWidth(),
                 marks = com.photomed.app.ui.gallery.MarkChoices(listOf(com.photomed.app.data.Product(id = "p1", name = "Toxina botulínica A", dosePerPoint = "4", lot = "C3412")),
                     listOf(1 to "nevus", 2 to ""), 3))

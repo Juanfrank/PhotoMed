@@ -151,6 +151,9 @@ val INJECTION_LABELS = linkedMapOf(com.photomed.app.align.InkRenderer.SYRINGE to
 val LESION_MODE_ICONS: Map<String, ImageVector> = linkedMapOf("punto" to Icons.Default.TrackChanges, "zona" to Icons.Default.Gesture)
 val LESION_MODE_LABELS = linkedMapOf("punto" to trn("Punto (con radio)"), "zona" to trn("Zona (dibuje el contorno; se cierra solo)"))
 
+/** Herramientas con color. */
+val COLORED = setOf(InkTool.PEN, InkTool.SYMBOL, InkTool.INJECTION, InkTool.LESION)
+
 /** Icono del lado del texto. */
 val SIDE_ICONS: Map<String, ImageVector> = linkedMapOf(
     "auto" to Icons.Default.AutoMode, "top" to Icons.Default.North, "bottom" to Icons.Default.South,
@@ -219,7 +222,8 @@ fun InkOptions(style: InkStyle, onStyle: (InkStyle) -> Unit, modifier: Modifier 
             }
             if (style.text.isNotBlank() && style.symbol != "polyline") IconPicker(SIDE_ICONS, SIDE_LABELS, style.side, { onStyle(style.copy(side = it)) }, tr("Lado del texto"))
         }
-        if (style.tool in setOf(InkTool.PEN, InkTool.SYMBOL)) Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+        // color: también de los puntos de inyección y de las lesiones
+        if (style.tool in COLORED) Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
             horizontalArrangement = Arrangement.spacedBy(2.dp)) {
             INK_COLORS.forEachIndexed { i, c ->
                 val sel = style.color == c
@@ -237,7 +241,7 @@ fun InkOptions(style: InkStyle, onStyle: (InkStyle) -> Unit, modifier: Modifier 
             Icon(if (sized) Icons.Default.PhotoSizeSelectSmall else Icons.Default.LineWeight, null, tint = Color.LightGray)
             Box(Modifier.padding(start = 8.dp).size(24.dp), contentAlignment = Alignment.Center) {
                 val d = (style.width * 900f).coerceIn(2f, 22f).dp
-                Box(Modifier.size(d).background(if (style.tool in setOf(InkTool.PEN, InkTool.SYMBOL)) Color(style.color) else Color.LightGray, CircleShape))
+                Box(Modifier.size(d).background(if (style.tool in COLORED) Color(style.color) else Color.LightGray, CircleShape))
             }
             Slider(value = style.width, onValueChange = { onStyle(style.copy(width = it)) }, valueRange = 0.002f..0.025f,
                 modifier = Modifier.weight(1f).semantics { contentDescription = when {

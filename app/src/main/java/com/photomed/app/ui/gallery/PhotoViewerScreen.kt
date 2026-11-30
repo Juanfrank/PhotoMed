@@ -321,7 +321,7 @@ fun PhotoViewerScreen(expId: String, zone: Zone, initialName: String, onBack: ()
                         val dragged = path.maxOf { kotlin.math.hypot(it.x - path[0].x, it.y - path[0].y) } > 0.02f
                         val area = !inj && st.lesionArea && dragged && orig.size >= 3
                         val pts = if (area) orig.filterIndexed { i, _ -> i % maxOf(1, orig.size / 80) == 0 } else listOf(p0)
-                        old.copy(strokes = old.strokes + com.photomed.app.align.InkStroke(if (inj) 0xFFFFD54F.toInt() else 0xFFFF9E80.toInt(), 0.004f, pts,
+                        old.copy(strokes = old.strokes + com.photomed.app.align.InkStroke(st.color, 0.004f, pts,
                             kind = com.photomed.app.align.InkStroke.SYMBOL,
                             shape = when { inj -> st.injShape; area -> com.photomed.app.align.InkRenderer.LESION_AREA; else -> com.photomed.app.align.InkRenderer.LESION_MARK },
                             text = if (inj) v.ifEmpty { null } else "L$ref" + if (v.isNotEmpty()) " · $v mm" else "",
@@ -1097,8 +1097,8 @@ private fun PhotoPage(photo: Photo, zone: Zone, layers: Set<com.photomed.app.ali
                 } else if (path.size >= 2 && ink.tool == InkTool.LESION && ink.lesionArea) {
                     // zona de lesión en curso: contorno y la recta que la cerrará
                     val p = androidx.compose.ui.graphics.Path().apply { moveTo(path[0].x, path[0].y); path.drop(1).forEach { lineTo(it.x, it.y) }; close() }
-                    drawPath(p, Color(0x40FF9E80))
-                    drawPath(p, Color(0xFFFF9E80), style = androidx.compose.ui.graphics.drawscope.Stroke(2.dp.toPx(), join = androidx.compose.ui.graphics.StrokeJoin.Round,
+                    drawPath(p, Color(ink.color).copy(alpha = 0.25f))
+                    drawPath(p, Color(ink.color), style = androidx.compose.ui.graphics.drawscope.Stroke(2.dp.toPx(), join = androidx.compose.ui.graphics.StrokeJoin.Round,
                         pathEffect = androidx.compose.ui.graphics.PathEffect.dashPathEffect(floatArrayOf(12f, 6f))))
                 } else if (path.isNotEmpty()) {
                     val sw = (ink.width * wImg).coerceAtLeast(2f)

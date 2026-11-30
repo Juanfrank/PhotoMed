@@ -10,6 +10,7 @@ Registro de cambios de cada versión, de la más reciente a la más antigua.
 - Al marcar el primer punto con un producto, se crea solo el tratamiento de ese día (o se usa el que ya exista), y su
   dosis total es la suma de los puntos. El formulario de tratamiento del expediente también ofrece el catálogo. El
   catálogo va en la copia de seguridad.
+- **Color** de los puntos de inyección y de las lesiones, con la misma paleta que el lápiz y los símbolos.
 
 ## 2.72 — 30 de noviembre de 2026
 
