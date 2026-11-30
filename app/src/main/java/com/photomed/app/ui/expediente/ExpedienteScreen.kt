@@ -29,6 +29,8 @@ import androidx.compose.material.icons.filled.TouchApp
 import androidx.compose.material.icons.filled.PhotoLibrary
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.PhotoCamera
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Vaccines
 import androidx.compose.material.icons.filled.BookmarkAdd
 import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.Close
@@ -358,6 +360,8 @@ fun ExpedienteContent(
     onTreatment: (com.photomed.app.data.Treatment?) -> Unit = {},
     /** Entregar al paciente todos sus datos (recomendación 32). */
     onPatientExport: () -> Unit = {},
+    /** Pestaña inicial (0 fotos, 1 tratamientos). */
+    initialTab: Int = 0,
 ) {
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
     var menu by remember { mutableStateOf(false) }
@@ -376,6 +380,8 @@ fun ExpedienteContent(
     var sessionOpenUser by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<Boolean?>(null) }
     val sessionOpen = sessionOpenUser ?: photos.isEmpty()
     val gridState = androidx.compose.foundation.lazy.grid.rememberLazyGridState()
+    // pestaña: 0 fotos, 1 tratamientos
+    var tab by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(initialTab) }
     androidx.activity.compose.BackHandler(enabled = selecting) { selection = emptyList() }
     fun toggleZone(z: Zone) { selection = if (z.id in selection) selection - z.id else selection + z.id }
     Scaffold(
@@ -426,6 +432,9 @@ fun ExpedienteContent(
                     icon = { Icon(Icons.Default.PlayArrow, null) },
                     text = { Text(tr("Iniciar secuencia de fotos (%1\$d)", selection.size)) },
                 )
+            } else if (tab == 1) {
+                ExtendedFloatingActionButton(onClick = { onTreatment(null) }, icon = { Icon(Icons.Default.Add, null) },
+                    text = { Text(tr("Registrar tratamiento")) })
             } else {
                 // la acción principal del expediente es fotografiar: abre los protocolos y los muestra
                 ExtendedFloatingActionButton(
@@ -437,24 +446,31 @@ fun ExpedienteContent(
         },
         snackbarHost = {
             androidx.compose.foundation.layout.Column {
-                com.photomed.app.ui.components.CoachMark("expediente_seleccion", Icons.Default.TouchApp,
+                if (tab == 0) com.photomed.app.ui.components.CoachMark("expediente_seleccion", Icons.Default.TouchApp,
                     tr("Mantenga pulsada una zona para elegir varias: inicie una secuencia de fotos o guárdela como protocolo."))
                 SnackbarHost(snackbar)
             }
         },
     ) { padding ->
         val byZone = photos.groupBy { it.zone }
-        LazyVerticalGrid(
+        androidx.compose.foundation.layout.Column(Modifier.padding(padding).fillMaxSize()) {
+        // pestañas del paciente: fotos (zonas, sesiones) y tratamientos
+        if (exp != null) androidx.compose.material3.PrimaryTabRow(selectedTabIndex = tab) {
+            androidx.compose.material3.Tab(tab == 0, { tab = 0 }, text = { Text(tr("Fotos")) }, icon = { Icon(Icons.Default.PhotoCamera, null) })
+            androidx.compose.material3.Tab(tab == 1, { tab = 1 }, text = { Text(if (treatments.isEmpty()) tr("Tratamientos") else tr("Tratamientos (%1\$d)", treatments.size)) },
+                icon = { Icon(Icons.Default.Vaccines, null) })
+        }
+        if (tab == 1 && exp != null) TreatmentsTab(treatments, photos, onOpen = { onTreatment(it) })
+        else LazyVerticalGrid(
             columns = GridCells.Adaptive(minSize = 156.dp),
             state = gridState,
-            modifier = Modifier.padding(padding).fillMaxSize(),
+            modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(Md3Spacing.marginCompact, Md3Spacing.s2, Md3Spacing.marginCompact, 96.dp),
             horizontalArrangement = Arrangement.spacedBy(Md3Spacing.s3),
             verticalArrangement = Arrangement.spacedBy(Md3Spacing.s3),
         ) {
             if (exp != null) {
                 item(span = { GridItemSpan(maxLineSpan) }) { SummaryCard(exp, photos.size, photos.minOfOrNull { it.takenAt }?.takeIf { it > 0L }, onConsent, onScale, skin, onSkin) }
-                item(span = { GridItemSpan(maxLineSpan) }, key = "tratamientos") { TreatmentsCard(treatments, onAdd = { onTreatment(null) }, onOpen = { onTreatment(it) }) }
                 item(span = { GridItemSpan(maxLineSpan) }, key = "lesiones") { LesionsCard(lesions, onOpen = onLesions) }
             }
             // iniciar una sesión: protocolos (los predefinidos incluidos), plegados si el expediente ya tiene fotos
@@ -499,6 +515,7 @@ fun ExpedienteContent(
                         onLongClick = { toggleZone(zone) }) { if (selecting) toggleZone(zone) else onZone(zone) }
                 }
             }
+        }
         }
     }
     if (naming) TemplateNameDialog(onDismiss = { naming = false }) { name ->

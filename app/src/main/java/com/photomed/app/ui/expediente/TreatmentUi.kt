@@ -213,3 +213,40 @@ fun SkinRecordDialog(initial: com.photomed.app.data.SkinRecord, onDismiss: () ->
         confirmButton = { TextButton(onClick = { onSave(r) }) { Text(tr("Guardar")) } },
         dismissButton = { TextButton(onClick = onDismiss) { Text(tr("Cancelar")) } })
 }
+
+/**
+ * Pestaña «Tratamientos» del paciente: todos, del más reciente al más antiguo, con dosis, lote, zonas, puntos de
+ * inyección, escalas, control y cuántas fotos hay de esas zonas después. Tocar uno lo edita.
+ */
+@Composable
+fun TreatmentsTab(list: List<Treatment>, photos: List<com.photomed.app.data.Photo>, onOpen: (Treatment) -> Unit) {
+    if (list.isEmpty()) {
+        com.photomed.app.ui.components.EmptyState(Icons.Default.Vaccines, tr("Sin tratamientos"),
+            tr("Regístrelo con el botón de abajo o marcando puntos de inyección en una foto (modo anotación); las fotos se verán como «día N» tras él."))
+        return
+    }
+    androidx.compose.foundation.lazy.LazyColumn(Modifier.fillMaxWidth(), contentPadding = androidx.compose.foundation.layout.PaddingValues(12.dp, 8.dp, 12.dp, 96.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        items(list.sortedByDescending { it.at }.size) { i ->
+            val t = list.sortedByDescending { it.at }[i]
+            val after = photos.count { p -> p.takenAt >= t.at && (t.zones.isEmpty() || p.zone in t.zones) }
+            OutlinedCard(Modifier.fillMaxWidth().clickable(onClickLabel = tr("Editar")) { onOpen(t) }) {
+                Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(t.product, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+                        Text(formatDate(t.at), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    Text(listOfNotNull("${t.dose} ${t.unit}".trim().takeIf { it.isNotEmpty() }, t.lot.takeIf { it.isNotBlank() }?.let { tr("lote %1\$s", it) })
+                        .joinToString(" · ").ifEmpty { tr("sin dosis anotada") }, style = MaterialTheme.typography.bodyMedium)
+                    if (t.zones.isNotEmpty()) Text(t.zones.joinToString(", ") { it.label }, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    if (t.points.isNotEmpty()) Text(tr("Puntos de inyección: %1\$s", injectionSummary(t)), style = MaterialTheme.typography.bodySmall)
+                    if (t.scales.isNotEmpty()) Text(t.scales.entries.joinToString(" · ") { "${tr(it.key)} ${it.value}" }, style = MaterialTheme.typography.bodySmall)
+                    val foot = listOfNotNull(t.controlAt?.let { tr("control: %1\$s", formatDate(it)) },
+                        (if (after == 1) tr("1 foto posterior") else tr("%1\$d fotos posteriores", after)).takeIf { after > 0 })
+                    if (foot.isNotEmpty()) Text(foot.joinToString(" · "), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
+                    if (t.notes.isNotBlank()) Text(t.notes, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 3)
+                }
+            }
+        }
+    }
+}

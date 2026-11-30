@@ -73,6 +73,10 @@ class NewScreensShotTest {
     }
     @Test fun anotacionInyeccion() = anotacion(com.photomed.app.ui.gallery.InkTool.INJECTION)
     @Test fun anotacionLesion() = anotacion(com.photomed.app.ui.gallery.InkTool.LESION)
+    @Test fun pestanaTratamientos() = shot("pestana_tratamientos") {
+        com.photomed.app.ui.expediente.ExpedienteContent(exp, emptyList(), SnackbarHostState(), {}, {}, {}, {}, {},
+            treatments = listOf(filler, tox), initialTab = 1)
+    }
     @Test fun registrarTratamiento() = shot("registrar_tratamiento") {
         com.photomed.app.ui.expediente.TreatmentDialog(tox, listOf("Toxina botulínica A"), {}, {}) {}
     }

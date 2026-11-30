@@ -448,6 +448,7 @@
     <string name="t_40231b23fe1b" formatted="false">Sadness (mouth corners down)</string>
     <string name="t_40c672b58eec" formatted="false">Dry hair without styling products</string>
     <string name="t_40dbf5faf6fd" formatted="false">Marionette</string>
+    <string name="t_40defe7ce6b4" formatted="false">No treatments</string>
     <string name="t_411ba31f0183" formatted="false">Back</string>
     <string name="t_412cec9894e0" formatted="false">Automatic alignment (compare)</string>
     <string name="t_412d4bd4d6e1" formatted="false">Create the first one</string>
@@ -499,6 +500,7 @@
     <string name="t_47f434181700" formatted="false">Move left</string>
     <string name="t_47f758dd8576" formatted="false">%1$d shots · %2$d photos</string>
     <string name="t_4801d4f61c77" formatted="false">New (L%1$d)</string>
+    <string name="t_4807dcbcae85" formatted="false">%1$d later photos</string>
     <string name="t_487178f56e5f" formatted="false">Aligned to photo 1 · %1$d/%2$d</string>
     <string name="t_48808adf781f" formatted="false">They are still inside PhotoMed: the app won\'t show them until they are moved.</string>
     <string name="t_48828a735f8e" formatted="false">Length, % of width</string>
@@ -676,6 +678,7 @@
     <string name="t_6438eefe9818" formatted="false">The protocol is from a newer version of PhotoMed: please update the app.</string>
     <string name="t_6484b3b41642" formatted="false">Forehead and glabella</string>
     <string name="t_64c7f70f7b18" formatted="false">Trunk</string>
+    <string name="t_64ef9ea3fbe0" formatted="false">Record it with the button below or by marking injection points on a photo (annotation mode); photos will then show as \"day N\" after it.</string>
     <string name="t_64f8f2eec788" formatted="false">Shoulder tilt, °</string>
     <string name="t_65096f5908da" formatted="false">turn your head towards the right of the image %1$s°</string>
     <string name="t_6572ce7a8e89" formatted="false">Dot</string>
@@ -1034,6 +1037,7 @@
     <string name="t_9ac90fec5bee" formatted="false">Compare selected</string>
     <string name="t_9ad395e69156" formatted="false">Knees straight</string>
     <string name="t_9b14bad7b6df" formatted="false">↓ Lower the camera</string>
+    <string name="t_9b17912721d3" formatted="false">1 later photo</string>
     <string name="t_9b6c44cdcc72" formatted="false">contours of everything visible (silhouette and edges)</string>
     <string name="t_9b789c6e0860" formatted="false">Professional recording it</string>
     <string name="t_9b7b8cbacd98" formatted="false">Bottom right</string>
@@ -1050,6 +1054,7 @@
     <string name="t_9d216d7dbc1b" formatted="false">It will be deleted from the phone\'s gallery and from the patient record.</string>
     <string name="t_9da61737286a" formatted="false">Hand on the %1$s of the image: all phalanges of every finger must be visible (%2$s)</string>
     <string name="t_9dcc5693fc83" formatted="false">Auto-capture on</string>
+    <string name="t_9dd617548f33" formatted="false">no dose recorded</string>
     <string name="t_9dfa5f92b2dc" formatted="false">None yet.</string>
     <string name="t_9e33a91b0e7e" formatted="false">No skin found to match</string>
     <string name="t_9e6c481a4c16" formatted="false">Print it and place it next to the body area, in the same plane: photos then give measurements in cm and a gray reference for color.</string>

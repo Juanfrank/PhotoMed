@@ -448,6 +448,7 @@
     <string name="t_40231b23fe1b" formatted="false">Tristeza (comisuras abajo)</string>
     <string name="t_40c672b58eec" formatted="false">Pelo seco y sin productos de peinado</string>
     <string name="t_40dbf5faf6fd" formatted="false">Marioneta</string>
+    <string name="t_40defe7ce6b4" formatted="false">Sin tratamientos</string>
     <string name="t_411ba31f0183" formatted="false">Atrás</string>
     <string name="t_412cec9894e0" formatted="false">Alineación automática (comparar)</string>
     <string name="t_412d4bd4d6e1" formatted="false">Crear el primero</string>
@@ -499,6 +500,7 @@
     <string name="t_47f434181700" formatted="false">Mover a la izquierda</string>
     <string name="t_47f758dd8576" formatted="false">%1$d tomas · %2$d fotos</string>
     <string name="t_4801d4f61c77" formatted="false">Nueva (L%1$d)</string>
+    <string name="t_4807dcbcae85" formatted="false">%1$d fotos posteriores</string>
     <string name="t_487178f56e5f" formatted="false">Alineadas a la foto 1 · %1$d/%2$d</string>
     <string name="t_48808adf781f" formatted="false">Siguen dentro de PhotoMed: la app no las muestra hasta moverlas.</string>
     <string name="t_48828a735f8e" formatted="false">Longitud, % del ancho</string>
@@ -676,6 +678,7 @@
     <string name="t_6438eefe9818" formatted="false">El protocolo es de una versión más nueva de PhotoMed: actualice la app.</string>
     <string name="t_6484b3b41642" formatted="false">Frente y glabela</string>
     <string name="t_64c7f70f7b18" formatted="false">Tronco</string>
+    <string name="t_64ef9ea3fbe0" formatted="false">Regístrelo con el botón de abajo o marcando puntos de inyección en una foto (modo anotación); las fotos se verán como «día N» tras él.</string>
     <string name="t_64f8f2eec788" formatted="false">Inclinación de los hombros, °</string>
     <string name="t_65096f5908da" formatted="false">gire la cabeza hacia la derecha de la imagen %1$s°</string>
     <string name="t_6572ce7a8e89" formatted="false">Punto</string>
@@ -1034,6 +1037,7 @@
     <string name="t_9ac90fec5bee" formatted="false">Comparar seleccionadas</string>
     <string name="t_9ad395e69156" formatted="false">Rodillas extendidas</string>
     <string name="t_9b14bad7b6df" formatted="false">↓ Baje la cámara</string>
+    <string name="t_9b17912721d3" formatted="false">1 foto posterior</string>
     <string name="t_9b6c44cdcc72" formatted="false">contornos de todo lo visible (silueta y bordes)</string>
     <string name="t_9b789c6e0860" formatted="false">Profesional que lo recoge</string>
     <string name="t_9b7b8cbacd98" formatted="false">Abajo a la derecha</string>
@@ -1050,6 +1054,7 @@
     <string name="t_9d216d7dbc1b" formatted="false">Se eliminará de la galería del teléfono y del expediente.</string>
     <string name="t_9da61737286a" formatted="false">Mano a la %1$s de la imagen: que se vean las falanges de todos los dedos (%2$s)</string>
     <string name="t_9dcc5693fc83" formatted="false">Disparo automático activado</string>
+    <string name="t_9dd617548f33" formatted="false">sin dosis anotada</string>
     <string name="t_9dfa5f92b2dc" formatted="false">Ninguna todavía.</string>
     <string name="t_9e33a91b0e7e" formatted="false">No se encontró piel para igualar</string>
     <string name="t_9e6c481a4c16" formatted="false">Imprímala y póngala junto a la zona del cuerpo, en el mismo plano: las fotos dan medidas en cm y el gris de referencia del color.</string>

@@ -779,5 +779,10 @@
   "%1$s %2$s por punto": "%1$s %2$s per point",
   "Editar %1$s": "Edit %1$s",
   "Quitar %1$s del catálogo": "Remove %1$s from the catalog",
-  "Añadir producto": "Add product"
+  "Añadir producto": "Add product",
+  "Sin tratamientos": "No treatments",
+  "Regístrelo con el botón de abajo o marcando puntos de inyección en una foto (modo anotación); las fotos se verán como «día N» tras él.": "Record it with the button below or by marking injection points on a photo (annotation mode); photos will then show as \"day N\" after it.",
+  "sin dosis anotada": "no dose recorded",
+  "1 foto posterior": "1 later photo",
+  "%1$d fotos posteriores": "%1$d later photos"
 }

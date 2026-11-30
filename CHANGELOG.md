@@ -2,6 +2,12 @@
 
 Registro de cambios de cada versión, de la más reciente a la más antigua.
 
+## 2.74 — 30 de noviembre de 2026
+
+- **Pestaña «Tratamientos»** en la pantalla del paciente, junto a «Fotos»: todos los tratamientos con dosis, lote,
+  zonas, puntos de inyección, escalas, control y fotos posteriores; tocar uno lo edita y el botón «Registrar
+  tratamiento» añade otro. La tarjeta de tratamientos sale de la pestaña de fotos.
+
 ## 2.73 — 30 de noviembre de 2026
 
 - **Catálogo de productos reutilizable**: en la herramienta de inyección, el botón «Producto» abre el catálogo (común a
