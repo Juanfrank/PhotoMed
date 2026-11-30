@@ -2,6 +2,19 @@
 
 Registro de cambios de cada versión, de la más reciente a la más antigua.
 
+## 2.78 — 30 de noviembre de 2026
+
+- **Pezones**: se emparejan en el eje del tronco (valen con el tronco inclinado), simétricos respecto de la línea
+  media, con una separación de hasta 0,9 anchos de hombros y un contraste mínimo menor dentro de la ventana
+  anatómica. En las 50 fotos de prueba, de 4 a 10 con pezones; en las marcadas a mano, 2 aciertos y ningún falso.
+- **Ombligo**: ya no se busca en la piel de la cara (daba «ombligos» en la barbilla en tomas sin caderas) y admite
+  más desvío de la línea media de la pose con el tronco girado. En las fotos marcadas a mano: 10 de 10 (antes 7, 1
+  erróneo y 2 sin hallar). Las marcas manuales se revisaron con cuadrícula: varias estaban mal puestas.
+- **Pies como las manos**: uñas por la dirección y el ancho de cada dedo (de sus surcos) y el color, en la foto a
+  más resolución, solo en la toma de dorso (por la planta, las yemas se confundían con uñas); valles entre dedos
+  como puntos de referencia; cada dedo del esqueleto nace entre sus dos valles. En las fotos de prueba del dorso,
+  2,6 uñas por pie (antes 1,3).
+
 ## 2.77 — 30 de noviembre de 2026
 
 - **Vuelven los resultados automáticos**: grado de arrugas, profundidad por sombreado, tipo e intensidad de ojeras,

@@ -28,6 +28,7 @@ import java.io.File
 class NailsPhotosTest {
     private val root = File("src/test/resources/stock/zones")
     private val tiles = ArrayList<Bitmap>()
+    private val plateTiles = ArrayList<Bitmap>()
 
     private fun mark(img: Bitmap, nails: List<Nails.Nail>, tips: List<Pair<Float, Float>>, label: String) {
         val out = img.copy(Bitmap.Config.ARGB_8888, true); val c = Canvas(out)
@@ -83,6 +84,26 @@ class NailsPhotosTest {
             }
             val dir = if ("planta" in f.name) "pies_planta" else "pies_dorso"
             counts.getOrPut(dir) { ArrayList() } += per
+            // por el esqueleto y el color, como en la mano (placas)
+            val hi = ZoneCriteria.Hi(rgb, w, h)
+            val pl = feet.map { ft -> ZoneCriteria.footPlates(hi, c, ft).count { it != null } }
+            counts.getOrPut("$dir (placas)") { ArrayList() } += pl
+            rep.append("$dir/${f.nameWithoutExtension} placas: ${pl.joinToString()}  sep " + feet.joinToString(" | ") { ft -> ZoneCriteria.footPlates(hi, c, ft).filterNotNull().joinToString { "%.0f/%.2f".format(it.contrast, it.b / it.a) } } + "\n")
+            run {
+                val out = img.copy(Bitmap.Config.ARGB_8888, true); val cv = Canvas(out)
+                val pp = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeWidth = 3f; color = Color.MAGENTA }
+                // diagrama completo del pie (como se ve en la app): esqueleto, valles, uñas
+                val zone = if ("planta" in f.name) com.photomed.app.data.Zone.FEET_PLANTAR else com.photomed.app.data.Zone.FEET_DORSAL
+                val lines = com.photomed.app.align.BodyDiagram.lines(zone, ZoneCriteria.Scene(emptyMap(), null, c, h / w.toFloat(), hi = hi))
+                lines.forEach { l ->
+                    val col = when (l.layer) { com.photomed.app.align.AnnotLayer.NAILS -> Color.MAGENTA; com.photomed.app.align.AnnotLayer.FINGERS -> Color.GREEN
+                        com.photomed.app.align.AnnotLayer.BODY_POINTS -> Color.YELLOW; else -> Color.CYAN }
+                    val path = android.graphics.Path(); l.points.forEachIndexed { q, pt -> if (q == 0) path.moveTo(pt.x * w, pt.y * w) else path.lineTo(pt.x * w, pt.y * w) }
+                    if (l.closed) path.close()
+                    cv.drawPath(path, Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeWidth = 2.5f; color = col })
+                }
+                plateTiles += Bitmap.createScaledBitmap(out, 300, (300f * h / w).toInt(), true)
+            }
             rep.append("$dir/${f.nameWithoutExtension}: ${per.joinToString()}\n")
             mark(img, all, tips, "$dir ${per.joinToString()}")
         }
@@ -94,5 +115,11 @@ class NailsPhotosTest {
         val sheet = Bitmap.createBitmap(240 * cols, 400 * rows, Bitmap.Config.ARGB_8888)
         Canvas(sheet).apply { drawColor(Color.WHITE); tiles.forEachIndexed { i, t -> drawBitmap(t, (i % cols) * 240f, (i / cols) * 400f, null) } }
         File(dir, "unas.png").outputStream().use { sheet.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        if (plateTiles.isNotEmpty()) {
+            val th = plateTiles.maxOf { it.height }.coerceAtMost(500); val cl = 6
+            val sh = Bitmap.createBitmap(300 * cl, th * ((plateTiles.size + cl - 1) / cl), Bitmap.Config.ARGB_8888)
+            Canvas(sh).apply { drawColor(Color.WHITE); plateTiles.forEachIndexed { i, t -> drawBitmap(t, (i % cl) * 300f, (i / cl) * th.toFloat(), null) } }
+            File(dir, "unas_pies_placas.jpg").outputStream().use { sh.compress(Bitmap.CompressFormat.JPEG, 85, it) }
+        }
     }
 }

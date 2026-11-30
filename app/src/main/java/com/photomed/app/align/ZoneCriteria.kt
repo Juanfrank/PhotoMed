@@ -726,6 +726,39 @@ object ZoneCriteria {
         return tips.mapNotNull { t -> Nails.find(rgb, c.width, c.height, t.x * k, t.y * k, 0f, 1f, tw, minDe = minDe) }
     }
 
+    /**
+     * Uñas de un pie por el **esqueleto y el color**, como las de la mano ([Nails.plates]), en la foto a más
+     * resolución [hi]: cada dedo con su dirección (la de los surcos que lo separan de sus vecinos, hacia la punta) y su
+     * ancho (la distancia entre esos dos valles; el de un dedo del borde, el doble de la que hay de su punta a su
+     * único valle). Sin surcos, el eje de la guía (dedos hacia abajo) y el ancho mediano entre puntas.
+     * Placas en px de [hi]; una por dedo hallado (null si ese dedo no muestra uña).
+     */
+    fun footPlates(hi: Hi, c: Classes, f: Foot): List<Nails.Plate?> {
+        val tips = f.toes.sortedBy { it.x }; if (tips.isEmpty()) return emptyList()
+        val k = hi.w.toFloat()
+        val gaps = tips.zipWithNext { a, b -> b.x - a.x }.sorted()
+        val gap = gaps.getOrNull(gaps.size / 2) ?: ((f.box.x1 - f.box.x0) / c.width.toFloat() / 5f)
+        // dirección distal media de los surcos (del interior del pie hacia el valle)
+        fun dirOf(l: Pair<Pt, Pt>): Pt { val dx = l.first.x - l.second.x; val dy = l.first.y - l.second.y; val n = hypot(dx, dy).coerceAtLeast(1e-6f); return Pt(dx / n, dy / n) }
+        val dirs = f.toeLines.map(::dirOf)
+        val mean = if (dirs.isEmpty()) Pt(0f, 1f) else Pt(dirs.map { it.x }.average().toFloat(), dirs.map { it.y }.average().toFloat()).let { q ->
+            val n = hypot(q.x, q.y).coerceAtLeast(1e-6f); Pt(q.x / n, q.y / n) }
+        val valleys = f.toeLines.map { it.first }.sortedBy { it.x }
+        return tips.map { t ->
+            val l = valleys.lastOrNull { it.x < t.x }; val r = valleys.firstOrNull { it.x > t.x }
+            val near = f.toeLines.filter { it.first == l || it.first == r }.map(::dirOf)
+            val u = if (near.isEmpty()) mean else Pt(near.map { it.x }.average().toFloat(), near.map { it.y }.average().toFloat()).let { q ->
+                val n = hypot(q.x, q.y).coerceAtLeast(1e-6f); Pt(q.x / n, q.y / n) }
+            val wid = when {
+                l != null && r != null -> hypot(r.x - l.x, r.y - l.y)
+                l != null -> 2f * kotlin.math.abs(t.x - l.x)
+                r != null -> 2f * kotlin.math.abs(r.x - t.x)
+                else -> gap
+            }.coerceIn(0.7f * gap, 1.7f * gap)
+            Nails.toePlate(hi.px, hi.w, hi.h, t.x * k, t.y * k, u.x, u.y, wid * k)
+        }
+    }
+
     /** Contraste (ΔE) de una uña claramente visible: con fotos reales, ninguna planta llega a 3 así. */
     const val STRONG_NAIL_DE = 15f
     /** Separación horizontal mínima de los hombros (anchos de imagen) para fiarse de su lado ([facingCamera]). */

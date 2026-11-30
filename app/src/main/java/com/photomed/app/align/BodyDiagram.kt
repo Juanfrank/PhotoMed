@@ -67,8 +67,16 @@ object BodyDiagram {
                 }
             } }
         }
+        // pies: por el dorso, la placa de cada uña por la dirección y el ancho de cada dedo y el color (como en la mano);
+        // por la planta no hay uñas (las yemas se confundirían con ellas); sin la foto a más resolución, solo las muy marcadas
         if (zone.guide == GuideType.FEET) s.classes?.let { c ->
-            ZoneCriteria.feetOf(c).flatMap { it.nails }.forEach { out += dot(AnnotLayer.NAILS, it, r * 1.5f) }
+            val hi = s.hi
+            val feet = ZoneCriteria.feetOf(c)
+            if (zone == Zone.FEET_DORSAL && hi != null) feet.forEach { f ->
+                ZoneCriteria.footPlates(hi, c, f).filterNotNull().forEach { n ->
+                    out += AnnotLine(AnnotLayer.NAILS, n.outline().map { Pt(it.x / hi.w, it.y / hi.w) }, closed = true, filled = true)
+                }
+            } else if (zone != Zone.FEET_PLANTAR) feet.flatMap { it.nails }.forEach { out += dot(AnnotLayer.NAILS, it, r * 1.5f) }
         }
         // puntos de referencia de la alineación
         pts.values.forEach { out += dot(AnnotLayer.BODY_POINTS, it, r) }

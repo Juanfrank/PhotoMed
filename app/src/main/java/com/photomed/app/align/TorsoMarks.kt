@@ -99,7 +99,8 @@ object TorsoMarks {
             c.rgb != null -> { px = c.rgb; pw = c.width; ph = c.height }
             else -> return emptyMap()
         }
-        fun skinAt(x: Int, y: Int) = c.at(x * c.width / pw, y * c.height / ph).let { it == FaceLabels.BODY_SKIN || it == FaceLabels.FACE_SKIN }
+        // solo la piel del cuerpo: la de la cara (barbilla, labios, fosas nasales) daba «ombligos» en tomas sin caderas
+        fun skinAt(x: Int, y: Int) = c.at(x * c.width / pw, y * c.height / ph) == FaceLabels.BODY_SKIN
         // recorte: el tronco de la pose (con margen) o la piel; a un ancho fijo
         var x0: Int; var y0: Int; var x1: Int; var y1: Int
         val k0 = pw.toFloat()
@@ -139,9 +140,25 @@ object TorsoMarks {
             val a = toW(ms); val b = toW(mh); val tx = b.x - a.x; val ty = b.y - a.y; val tl = hypot(tx, ty)
             fun t(c: Blob) = ((c.x - a.x) * tx + (c.y - a.y) * ty) / (tl * tl)
             fun lat(c: Blob) = ((c.x - a.x) * ty - (c.y - a.y) * tx) / tl
-            navel = cands.filter { t(it) in 0.55f..1.05f && abs(lat(it)) < 0.15f * swW && it.score >= NAVEL_MIN }
-                .maxByOrNull { it.score * it.r.pow(0.3f) - 0.5f * max(0f, it.red) }
-            pair(cands.filter { t(it) in 0.1f..0.55f && abs(lat(it)) in 0.1f * swW..0.45f * swW }, swW, null, navel)?.let { (l, r) ->
+            // la línea media de la pose (hombros y caderas del esqueleto) se desvía con el tronco girado: margen amplio,
+            // y a igualdad, el más cercano a ella
+            navel = cands.filter { t(it) in 0.55f..1.05f && abs(lat(it)) < 0.22f * swW && it.score >= NAVEL_MIN }
+                .maxByOrNull { (it.score * it.r.pow(0.3f) - 0.5f * max(0f, it.red)) * (1f - abs(lat(it)) / (0.4f * swW)) }
+            // pareja en el eje del tronco (vale con el tronco inclinado): a la misma altura del eje, uno a cada lado y
+            // simétricos respecto de la línea media; la ventana anatómica deja bajar el contraste mínimo
+            val win = cands.filter { t(it) in 0.1f..0.55f && abs(lat(it)) in 0.1f * swW..0.5f * swW && it.score >= POSE_NIPPLE_MIN }
+            var best: Triple<Float, Blob, Blob>? = null
+            for (i in win.indices) for (j in i + 1 until win.size) {
+                val p = win[i]; val q = win[j]
+                if (lat(p) * lat(q) >= 0) continue
+                if (abs(t(p) - t(q)) * tl > 0.08f * swW) continue
+                if (abs(lat(p) + lat(q)) > 0.15f * swW) continue
+                if (abs(lat(p) - lat(q)) !in 0.25f * swW..SEP_MAX * swW) continue
+                if (navel != null && t(navel) - (t(p) + t(q)) / 2 < 0.2f) continue
+                val sc = min(p.score, q.score)
+                if (best == null || sc > best.first) best = Triple(sc, p, q)
+            }
+            best?.let { (_, p, q) -> val (l, r) = if (p.x <= q.x) p to q else q to p
                 out[NIPPLE_A] = toPt(l.x, l.y); out[NIPPLE_B] = toPt(r.x, r.y) }
         } else {
             // sin pose: la línea media solo si el tronco entra entero (la piel no toca los bordes)
@@ -156,9 +173,16 @@ object TorsoMarks {
         return out
     }
 
+    /** Radios de búsqueda (fracción del ancho del tronco): de la mancha pequeña a la areola entera de cuerpo entero. */
+    private val SCALES = floatArrayOf(0.012f, 0.02f, 0.03f)
+    const val SEP_MAX = 0.9f
+
     /** Pezones: contraste (L*) y exceso de rojo (a*) mínimos de cada uno. */
     const val NIPPLE_MIN = 6f
     const val NIPPLE_RED = -99f
+
+    /** Con la pose (ventana anatómica y simetría respecto del eje), el contraste mínimo de cada pezón es menor. */
+    const val POSE_NIPPLE_MIN = 4.5f
 
     /** Contraste mínimo del ombligo (más marcado que una mancha cualquiera). */
     const val NAVEL_MIN = 5f
@@ -169,7 +193,7 @@ object TorsoMarks {
         for (i in c.indices) for (j in i + 1 until c.size) {
             val a = c[i]; val b = c[j]
             if (abs(a.y - b.y) > 0.08f * sw) continue
-            if (abs(a.x - b.x) !in 0.25f * sw..0.75f * sw) continue
+            if (abs(a.x - b.x) !in 0.25f * sw..SEP_MAX * sw) continue
             val m = (a.x + b.x) / 2
             if (mid != null && abs(m - mid) > 0.1f * sw) continue
             // por encima del ombligo lo que la anatomía da (≈ 0,35–0,9 anchos del tronco) y centrados con él
@@ -188,7 +212,7 @@ object TorsoMarks {
      */
     fun candidates(lab: LabImage, skin: BooleanArray, w: Int, h: Int, sw: Float): List<Blob> {
         val all = ArrayList<Blob>()
-        for (f in floatArrayOf(0.012f, 0.02f, 0.03f)) {
+        for (f in SCALES) {
             val r = max(1.5f, f * sw); val sg = max(0.8f, 0.6f * r)
             val lb = SkinLesions.blurNorm(lab.l, skin, w, h, sg); val ab = SkinLesions.blurNorm(lab.a, skin, w, h, sg)
             val dirs = (0 until 8).map { val t = it * Math.PI / 4; Math.round(1.9f * r * cos(t).toFloat()) to Math.round(1.9f * r * sin(t).toFloat()) }

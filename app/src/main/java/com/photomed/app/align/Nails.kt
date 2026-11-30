@@ -143,8 +143,24 @@ object Nails {
         val tip = 4 + 4 * f
         val dx0 = pts[tip - 1].x * w; val dy0 = pts[tip - 1].y * w; val tx = pts[tip].x * w; val ty = pts[tip].y * w
         val l = hypot(tx - dx0, ty - dy0); if (l < 5f) return null
+        return plateAlong(rgb, w, h, dx0, dy0, tx, ty, l * (if (f == 0) 1.1f else 0.9f))
+    }
+
+    /**
+     * Placa de la uña de un dedo de un pie, como las de la mano ([plates]): [tx], [ty] la punta del dedo en el contorno
+     * (px), ([ux], [uy]) su dirección distal (unitaria) y [width] su ancho (px). La falange distal de un dedo del pie es
+     * más corta que ancha: la «articulación» de referencia se pone a 0,9 anchos de la punta.
+     */
+    fun toePlate(rgb: IntArray, w: Int, h: Int, tx: Float, ty: Float, ux: Float, uy: Float, width: Float): Plate? {
+        if (width < 6f) return null
+        val l = 0.9f * width
+        return runCatching { plateAlong(rgb, w, h, tx - ux * l, ty - uy * l, tx, ty, width) }.getOrNull()
+    }
+
+    /** Placa entre la articulación ([dx0], [dy0]) y la punta ([tx], [ty]) de un dedo de ancho [wd] (px). */
+    private fun plateAlong(rgb: IntArray, w: Int, h: Int, dx0: Float, dy0: Float, tx: Float, ty: Float, wd: Float): Plate? {
+        val l = hypot(tx - dx0, ty - dy0); if (l < 5f) return null
         val ux = (tx - dx0) / l; val uy = (ty - dy0) / l; val vx = -uy; val vy = ux
-        val wd = l * (if (f == 0) 1.1f else 0.9f)
         val st = max(0.35f, l / 36f)
         val s0 = -0.25f * l; val ns = ((1.25f * l - s0) / st).toInt() + 1
         val t0 = -0.55f * wd; val nt = ((1.1f * wd) / st).toInt() + 2

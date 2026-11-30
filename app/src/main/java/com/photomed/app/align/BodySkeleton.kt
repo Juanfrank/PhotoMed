@@ -254,10 +254,18 @@ object BodySkeleton {
         val edges = (1..5).mapNotNull { i -> val a = pts[BodyPoints.foot(side, "izq_$i")]; val b = pts[BodyPoints.foot(side, "der_$i")]
             if (a != null && b != null) Triple(along(Pt((a.x + b.x) / 2, (a.y + b.y) / 2)), minOf(across(a), across(b)), maxOf(across(a), across(b))) else null }
         fun edgesAt(al: Float) = edges.minByOrNull { abs(it.first - al) }
+        // con los cuatro valles entre dedos (como en la mano), cada dedo nace entre sus dos valles: su base de
+        // través sale de ahí (los de los extremos, a media separación más allá de su único valle; el gordo, más ancho)
+        val valleys = (1..4).mapNotNull { pts[BodyPoints.foot(side, "valle_$it")] }.map { across(it) }.sorted()
+            .let { v -> if (v.size == 4 && !estimated) (if (across(toes[0]) <= across(toes[4])) v else v.reversed()) else null }
+        val baseAcross: List<Float>? = valleys?.let { v ->
+            val sp = (v[3] - v[0]) / 3f
+            listOf(v[0] - 0.7f * sp, (v[0] + v[1]) / 2, (v[1] + v[2]) / 2, (v[2] + v[3]) / 2, v[3] + 0.5f * sp)
+        }
         val mtp = toes.mapIndexed { i, t ->
             val al = along(t) - TOE_LEN[i] * fw
             val e = edgesAt(al)
-            val ac = if (e == null) across(t) else {
+            val ac = if (baseAcross != null) baseAcross[i] else if (e == null) across(t) else {
                 val f = 0.12f + 0.76f * i / 4f                                     // del borde del dedo gordo al del quinto
                 if (across(toes[0]) <= across(toes[4])) e.second + (e.third - e.second) * f else e.third - (e.third - e.second) * f
             }
