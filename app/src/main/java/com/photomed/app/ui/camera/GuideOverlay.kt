@@ -828,7 +828,7 @@ fun androidx.compose.ui.graphics.drawscope.DrawScope.drawInk(
     if (strokes.isEmpty()) return
     val k = density
     drawIntoCanvas { c ->
-        com.photomed.app.align.InkRenderer.draw(c.nativeCanvas, strokes, unit, { p -> val o = map(p); android.graphics.PointF(o.x, o.y) }, textScale = k)
+        com.photomed.app.align.InkRenderer.draw(c.nativeCanvas, com.photomed.app.ui.gallery.MarkLayers.filter(strokes), unit, { p -> val o = map(p); android.graphics.PointF(o.x, o.y) }, textScale = k)
     }
 }
 

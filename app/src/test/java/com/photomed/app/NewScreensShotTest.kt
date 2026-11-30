@@ -93,6 +93,9 @@ class NewScreensShotTest {
             com.photomed.app.data.Product(id = "p2", name = "Ácido hialurónico 20 mg/ml", unit = "ml", dosePerPoint = "0,1", lot = "HA-77"),
             com.photomed.app.data.Product(id = "p3", name = "Bioestimulador", unit = "ml")), "p1", {}, {}, {}, {})
     }
+    @Test fun elegirLesion() = shot("elegir_lesion") {
+        com.photomed.app.ui.gallery.LesionPickerDialog(lesions, 3, 1, {}, {}, {}) { _, _ -> }
+    }
     @Test fun consentimiento() = shot("consentimiento") {
         com.photomed.app.ui.expediente.ConsentDialog(exp, null, {}) { _, _ -> }
     }

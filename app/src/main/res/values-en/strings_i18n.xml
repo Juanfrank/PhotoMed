@@ -495,6 +495,7 @@
     <string name="t_45e9fb45d94f" formatted="false">Crop</string>
     <string name="t_4636f6bfb862" formatted="false">sensitive</string>
     <string name="t_4656b2442191" formatted="false">Total body mapping</string>
+    <string name="t_468302ec3aaf" formatted="false">For example: shoulder mole, scar, spot. The number follows the lesion across all photos.</string>
     <string name="t_46d7bfff7a58" formatted="false">Apparent hair density: scalp visible through the hair (segmentation and color), not hairs per cm² (that requires trichoscopy). BASP, Norwood, Ludwig and Sinclair grades are indicative, for following the same patient with matching views (light, styling, dry hair); they are not a diagnosis.</string>
     <string name="t_46fcd20feebd" formatted="false">Lips / perioral</string>
     <string name="t_477d580695e2" formatted="false">Area (draw the outline; it closes itself)</string>
@@ -533,6 +534,7 @@
     <string name="t_4be2d4a6d850" formatted="false">Hand on the %1$s of the image: fully inside the frame</string>
     <string name="t_4c15aade2391" formatted="false">Could not change the date</string>
     <string name="t_4c5c21ea9391" formatted="false">Stomion → chin / subnasale → stomion (ideal 2)</string>
+    <string name="t_4c6b3330d8b1" formatted="false">Injection points</string>
     <string name="t_4cd4d1e48f6f" formatted="false">Middle third (brows → subnasale), mm</string>
     <string name="t_4d2fb9e961f0" formatted="false">ankles and heels</string>
     <string name="t_4d9a7ee81a48" formatted="false">orbicularis oculi and zygomatic muscles</string>
@@ -555,6 +557,7 @@
     <string name="t_5002b07aad4c" formatted="false">Open patient record</string>
     <string name="t_5012ae9497dd" formatted="false">Scalp visible between the hairs in the image (segmentation and color), not hairs per cm². It is for comparing identical shots of the same patient (light, hairstyle, dry hair); the assessment is the professional\'s.</string>
     <string name="t_5017da185ac2" formatted="false">keep only the patient in the frame (the largest face is used)</string>
+    <string name="t_502f3159ea49" formatted="false">New lesion L%1$d</string>
     <string name="t_503368ce9def" formatted="false">Iris (mm)</string>
     <string name="t_50482af326c7" formatted="false">Patient standing, feet parallel and apart; camera directly above the dorsum.</string>
     <string name="t_504ba47b717f" formatted="false">right</string>
@@ -713,6 +716,7 @@
     <string name="t_67e619c9a05e" formatted="false">Analyzing…</string>
     <string name="t_67e91749d9da" formatted="false">Skin point</string>
     <string name="t_67f8b4c9252e" formatted="false">Double chin</string>
+    <string name="t_67fe5353523c" formatted="false">Free annotations</string>
     <string name="t_6800b52e5357" formatted="false">Share without patient data (the face is still visible)</string>
     <string name="t_68137c22ee3e" formatted="false">unchanged since it was saved</string>
     <string name="t_6814442ee40e" formatted="false">Gallery album: %1$s</string>
@@ -959,6 +963,7 @@
     <string name="t_8bfca062c8c0" formatted="false">Guidance vibration and sound</string>
     <string name="t_8c4f68ad6b93" formatted="false">PhotoMed %1$s · page %2$d</string>
     <string name="t_8c5c68006d39" formatted="false">Two photos are needed</string>
+    <string name="t_8c92554977b5" formatted="false">Description (optional)</string>
     <string name="t_8cc90afa4e92" formatted="false">Reset zoom</string>
     <string name="t_8cd230afce43" formatted="false">Uncover %1$s (clothing visible or skin not visible)</string>
     <string name="t_8cf0115edc5b" formatted="false">PhotoMed</string>
@@ -1356,6 +1361,7 @@
     <string name="t_c8d758e61ae2" formatted="false">They are marked on the photo: open the photo, annotation mode, \"Lesion\" tool. Each mark keeps its number and, if entered, the diameter.</string>
     <string name="t_c90bc1798963" formatted="false">Eyes and brows</string>
     <string name="t_c90c8de0ac7e" formatted="false">Parting combed as in the reference</string>
+    <string name="t_c93f16b83b58" formatted="false">Marks</string>
     <string name="t_c957a98f6d23" formatted="false">Hold the phone still</string>
     <string name="t_c9624b4244e6" formatted="false">Overlay</string>
     <string name="t_c9917a9212d9" formatted="false">Feet (plantar)</string>
@@ -1723,6 +1729,7 @@
     <string name="t_fc0999e5ff4d" formatted="false">Photo protocols</string>
     <string name="t_fc30b467bc43" formatted="false">Hide details</string>
     <string name="t_fc737fa77cae" formatted="false">Move later</string>
+    <string name="t_fc82cd865408" formatted="false">Lesion for this mark</string>
     <string name="t_fcb326592a25" formatted="false">Camera</string>
     <string name="t_fcbdb9ea5b27" formatted="false">Move shot %1$d down</string>
     <string name="t_fcc6849ad1b6" formatted="false">Crop to alignment</string>

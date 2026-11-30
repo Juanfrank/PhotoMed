@@ -79,7 +79,7 @@ object CompareExport {
             if (view.notes && ink.isNotEmpty()) {
                 bmp = if (bmp.isMutable) bmp else bmp.copy(Bitmap.Config.ARGB_8888, true)
                 val w = bmp.width.toFloat()
-                com.photomed.app.align.InkRenderer.draw(Canvas(bmp), ink, w, { p -> android.graphics.PointF(p.x * w, p.y * w) }, textScale = w / 400f)
+                com.photomed.app.align.InkRenderer.draw(Canvas(bmp), com.photomed.app.ui.gallery.MarkLayers.filter(ink), w, { p -> android.graphics.PointF(p.x * w, p.y * w) }, textScale = w / 400f)
             }
             val out = transformed(bmp, withCrop(result?.transform, crop))
             if (orient == null || orient.isIdentity) out else orient.copy(crop = null).apply(out)

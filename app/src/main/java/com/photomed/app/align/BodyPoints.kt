@@ -62,7 +62,9 @@ object BodyPoints {
         GuideType.ARM -> ARMS
         GuideType.LEGS -> LEGS
         GuideType.GLUTES -> LEGS + TORSO
-        GuideType.TORSO_FRONT, GuideType.BREASTS -> TORSO + ARMS + TorsoMarks.FRONT_KEYS
+        // pezones solo en la toma de mamas (zona íntima elegida a propósito); en el abdomen, ombligo y axilas
+        GuideType.BREASTS -> TORSO + ARMS + TorsoMarks.FRONT_KEYS
+        GuideType.TORSO_FRONT -> TORSO + ARMS + TorsoMarks.AXILLA_KEYS + TorsoMarks.NAVEL
         GuideType.BACK, GuideType.TORSO_SIDE -> TORSO + ARMS + TorsoMarks.AXILLA_KEYS
         GuideType.NECK -> NECK
         else -> emptySet()
@@ -124,7 +126,8 @@ object BodyPoints {
             }
         }
         // axilas, pezones y ombligo
-        if (zone.guide in TorsoMarks.GUIDES) runCatching { TorsoMarks.of(zone.guide, c, p, s.hi) }.getOrNull()?.let(out::putAll)
+        if (zone.guide in TorsoMarks.GUIDES) runCatching { TorsoMarks.of(zone.guide, c, p, s.hi) }.getOrNull()
+            ?.filterKeys { it in keysFor(zone.guide) }?.let(out::putAll)
         return out
     }
 

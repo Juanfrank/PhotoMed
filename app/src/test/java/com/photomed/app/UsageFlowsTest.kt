@@ -529,9 +529,9 @@ class UsageFlowsTest {
         assertTrue(compose.onAllNodesWithContentDescription("Anotar sobre la foto").fetchSemanticsNodes().isEmpty())
         compose.onNodeWithContentDescription("Salir de pantalla completa").performClick()
         compose.waitForIdle()
-        // capas de la vista (en la fila de capas): las anotaciones se pueden ocultar
+        // capas de la vista (en la barra superior, como en Comparar): las anotaciones se pueden ocultar
         compose.waitUntil(15_000) { compose.onAllNodesWithContentDescription("Vista", substring = true).fetchSemanticsNodes().isNotEmpty() }
-        compose.onNodeWithContentDescription("Vista", substring = true).performScrollTo().performClick()
+        compose.onNodeWithContentDescription("Vista", substring = true).performClick()
         waitText("Anotaciones")
         compose.onNodeWithText("Anotaciones").performClick()
         compose.waitForIdle()

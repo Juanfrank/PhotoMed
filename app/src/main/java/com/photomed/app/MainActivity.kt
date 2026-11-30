@@ -70,7 +70,7 @@ class MainActivity : ComponentActivity() {
         com.photomed.app.align.WrinkleTuning.load(applicationContext)
         runCatching { com.photomed.app.data.BuiltInProtocols.seed(applicationContext) }
         com.photomed.app.ui.theme.AppTheme.load(applicationContext)
-        com.photomed.app.ui.privacy.AppPrivacy.load(applicationContext)
+        com.photomed.app.ui.gallery.MarkLayers.load(this); com.photomed.app.ui.privacy.AppPrivacy.load(applicationContext)
         enableEdgeToEdge()
         val repository = PhotoRepository.create(applicationContext)
         // Versión 1 guardaba las fotos en almacenamiento privado: se mueven a la galería.

@@ -1,5 +1,8 @@
 package com.photomed.app.ui.compare
 
+import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.Vaccines
+import androidx.compose.material.icons.filled.Healing
 import com.photomed.app.i18n.tr
 import androidx.compose.foundation.layout.requiredWidth
 import androidx.compose.material3.MaterialTheme
@@ -162,6 +165,7 @@ fun LayerChips(layers: Set<AnnotLayer>, onChange: (Set<AnnotLayer>) -> Unit, mod
             LayerMenu(tr("Contorno externo"), OUTER_LAYERS, layers, onChange)
             LayerMenu(tr("Contorno interno"), INNER_LAYERS, layers, onChange)
         }
+        MarksMenu()
         if (opacity != null && onOpacity != null) androidx.compose.foundation.layout.Box {
             var open by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
             val pct = (opacity * 100).toInt()
@@ -183,6 +187,40 @@ fun LayerChips(layers: Set<AnnotLayer>, onChange: (Set<AnnotLayer>) -> Unit, mod
                 Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
+    }
+}
+
+/**
+ * Desplegable «Marcas», con el mismo estilo que los de contornos: anotaciones libres, puntos de inyección y lesiones
+ * (las del modo anotación), para comparar las mismas marcas entre fotos.
+ */
+@Composable
+fun MarksMenu() {
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    val ml = com.photomed.app.ui.gallery.MarkLayers
+    var open by androidx.compose.runtime.remember { mutableStateOf(false) }
+    val v = ml.visible; val all = ml.ALL
+    val icons = mapOf(ml.FREE to androidx.compose.material.icons.Icons.Default.Edit, ml.INJECTION to androidx.compose.material.icons.Icons.Default.Vaccines,
+        ml.LESION to androidx.compose.material.icons.Icons.Default.Healing)
+    Box {
+        FilterChip(selected = v.isNotEmpty(), onClick = { open = true }, label = { Text("${tr("Marcas")} (${v.size}/${all.size})") },
+            trailingIcon = { Icon(androidx.compose.material.icons.Icons.Filled.ArrowDropDown, null, Modifier.size(18.dp)) },
+            modifier = Modifier.semantics { contentDescription = tr("%1\$s: %2\$d de %3\$d capas visibles", tr("Marcas"), v.size, all.size) })
+        androidx.compose.material3.DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+            androidx.compose.material3.DropdownMenuItem(
+                text = { Text(tr("Seleccionar todos"), fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold) },
+                leadingIcon = { androidx.compose.material3.TriStateCheckbox(state = when (v.size) { 0 -> androidx.compose.ui.state.ToggleableState.Off
+                    all.size -> androidx.compose.ui.state.ToggleableState.On; else -> androidx.compose.ui.state.ToggleableState.Indeterminate }, onClick = null) },
+                onClick = { ml.set(ctx, if (v.size == all.size) emptySet() else all.toSet()) })
+            androidx.compose.material3.HorizontalDivider()
+            all.forEach { k ->
+                val checked = k in v
+                androidx.compose.material3.DropdownMenuItem(text = { Text(ml.label(k)) },
+                    leadingIcon = { androidx.compose.material3.Checkbox(checked = checked, onCheckedChange = null) },
+                    trailingIcon = { Icon(icons.getValue(k), null, Modifier.size(18.dp)) },
+                    onClick = { ml.set(ctx, if (checked) v - k else v + k) })
+            }
+        }
     }
 }
 

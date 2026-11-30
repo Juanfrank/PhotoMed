@@ -36,7 +36,7 @@ object PrepChecklist {
     private val shown = HashSet<String>()
 
     /** Zonas en las que el paciente se desviste: pudor, consentimiento verbal y aviso sonoro antes del disparo. */
-    val SENSITIVE = setOf(GuideType.BREASTS, GuideType.GLUTES, GuideType.TORSO_FRONT, GuideType.TORSO_SIDE, GuideType.BACK)
+    val SENSITIVE = setOf(GuideType.BREASTS, GuideType.GLUTES, GuideType.TORSO_FRONT, GuideType.TORSO_SIDE, GuideType.BACK, GuideType.LEGS)
 
     fun sensitive(zone: Zone) = zone.guide in SENSITIVE
 

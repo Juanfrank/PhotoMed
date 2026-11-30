@@ -795,5 +795,10 @@
   "¿Retirar %1$s?": "Retire %1$s?",
   "Deja de seguirse (p. ej., extirpada). Su historial y sus marcas en las fotos se conservan; el número no se reutiliza.": "It stops being followed (e.g. removed). Its history and its marks on the photos are kept; the number is not reused.",
   "desde %1$s": "since %1$s",
-  "retirada el %1$s": "retired on %1$s"
+  "retirada el %1$s": "retired on %1$s",
+  "Marcas": "Marks",
+  "Por ejemplo: lunar del hombro, cicatriz, mancha. El número sigue a la lesión en todas las fotos.": "For example: shoulder mole, scar, spot. The number follows the lesion across all photos.",
+  "Lesión de la marca": "Lesion for this mark",
+  "Anotaciones libres": "Free annotations",
+  "Puntos de inyección": "Injection points"
 }

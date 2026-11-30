@@ -38,7 +38,8 @@ object AppPrivacy {
     private var leftAt = 0L
 
     /** Zonas íntimas (miniaturas discretas). */
-    val INTIMATE = setOf(Zone.BREASTS, Zone.GLUTES)
+    /** Zonas en las que la foto puede mostrar pecho, pezones, glúteos o ingles (miniaturas pixeladas). */
+    val INTIMATE = setOf(Zone.BREASTS, Zone.GLUTES, Zone.TORSO_FRONT, Zone.TORSO_SIDE, Zone.TORSO_SIDE_L, Zone.LEGS)
 
     fun load(context: Context) {
         val p = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)

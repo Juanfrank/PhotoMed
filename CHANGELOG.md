@@ -2,6 +2,21 @@
 
 Registro de cambios de cada versión, de la más reciente a la más antigua.
 
+## 2.76 — 30 de noviembre de 2026
+
+- **Marcas en Comparar y en el visor**: desplegable «Marcas» (como los de contornos) para ver u ocultar las anotaciones
+  libres, los puntos de inyección y las lesiones; vale también para la exportación.
+- **Lesiones como los productos**: un botón abre las lesiones del paciente para elegir una, crear otra con su
+  descripción o editarla. Nuevos iconos: tirita para la lesión y polígono para marcarla como zona.
+- **Banda de ojos corregida**: se dibujaba diminuta en la esquina (las posiciones de los ojos están en fracciones del
+  ancho de la foto y se usaban como píxeles).
+- **Capas de la vista en el visor**: el botón (imagen, diagrama, anotaciones, superposición) pasa a la barra superior,
+  como en Comparar; antes quedaba fuera de la vista y no salía en el modo libre.
+- **Voz en el idioma de la app**: fija el idioma de Ajustes y una voz de ese idioma antes de hablar.
+- **Zonas íntimas**: las miniaturas discretas incluyen también abdomen frontal y lateral y muslos; la preparación con
+  pudor, también los muslos.
+- **Pezones**: solo se marcan como referencia en la toma de mamas, no en el abdomen.
+
 ## 2.75 — 30 de noviembre de 2026
 
 - **Pestaña «Lesiones»** en la pantalla del paciente: cada lesión con su número, zona y evolución (fecha y diámetro de

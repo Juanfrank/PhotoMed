@@ -495,6 +495,7 @@
     <string name="t_45e9fb45d94f" formatted="false">Recortar</string>
     <string name="t_4636f6bfb862" formatted="false">sensible</string>
     <string name="t_4656b2442191" formatted="false">Mapeo corporal total</string>
+    <string name="t_468302ec3aaf" formatted="false">Por ejemplo: lunar del hombro, cicatriz, mancha. El número sigue a la lesión en todas las fotos.</string>
     <string name="t_46d7bfff7a58" formatted="false">Densidad capilar aparente: cuero cabelludo visible entre el pelo (segmentación y color), no pelos por cm² (eso es tricoscopia). Grados BASP, Norwood, Ludwig y Sinclair orientativos, para seguir al mismo paciente con tomas iguales (luz, peinado, cabello seco); no son un diagnóstico.</string>
     <string name="t_46fcd20feebd" formatted="false">Labios / peribucal</string>
     <string name="t_477d580695e2" formatted="false">Zona (dibuje el contorno; se cierra solo)</string>
@@ -533,6 +534,7 @@
     <string name="t_4be2d4a6d850" formatted="false">Mano a la %1$s de la imagen: entera dentro del cuadro</string>
     <string name="t_4c15aade2391" formatted="false">No se pudo cambiar la fecha</string>
     <string name="t_4c5c21ea9391" formatted="false">Estomion → mentón / subnasal → estomion (ideal 2)</string>
+    <string name="t_4c6b3330d8b1" formatted="false">Puntos de inyección</string>
     <string name="t_4cd4d1e48f6f" formatted="false">Tercio medio (cejas → subnasal), mm</string>
     <string name="t_4d2fb9e961f0" formatted="false">tobillos y talones</string>
     <string name="t_4d9a7ee81a48" formatted="false">orbicular de los ojos y cigomáticos</string>
@@ -555,6 +557,7 @@
     <string name="t_5002b07aad4c" formatted="false">Abrir expediente</string>
     <string name="t_5012ae9497dd" formatted="false">Cuero cabelludo visible entre el pelo en la imagen (segmentación y color), no pelos por cm². Sirve para comparar tomas iguales del mismo paciente (luz, peinado, cabello seco); la valoración es del profesional.</string>
     <string name="t_5017da185ac2" formatted="false">deje solo al paciente en el encuadre (se usa la cara más grande)</string>
+    <string name="t_502f3159ea49" formatted="false">Nueva lesión L%1$d</string>
     <string name="t_503368ce9def" formatted="false">Iris (mm)</string>
     <string name="t_50482af326c7" formatted="false">Paciente de pie, pies paralelos separados; cámara cenital sobre el dorso.</string>
     <string name="t_504ba47b717f" formatted="false">derecha</string>
@@ -713,6 +716,7 @@
     <string name="t_67e619c9a05e" formatted="false">Analizando…</string>
     <string name="t_67e91749d9da" formatted="false">Punto de piel</string>
     <string name="t_67f8b4c9252e" formatted="false">Papada</string>
+    <string name="t_67fe5353523c" formatted="false">Anotaciones libres</string>
     <string name="t_6800b52e5357" formatted="false">Compartir sin datos del paciente (la cara sigue visible)</string>
     <string name="t_68137c22ee3e" formatted="false">sin cambios desde que se guardó</string>
     <string name="t_6814442ee40e" formatted="false">Álbum en la galería: %1$s</string>
@@ -959,6 +963,7 @@
     <string name="t_8bfca062c8c0" formatted="false">Vibración y sonido de guía</string>
     <string name="t_8c4f68ad6b93" formatted="false">PhotoMed %1$s · página %2$d</string>
     <string name="t_8c5c68006d39" formatted="false">Se necesitan dos fotografías</string>
+    <string name="t_8c92554977b5" formatted="false">Descripción (opcional)</string>
     <string name="t_8cc90afa4e92" formatted="false">Restablecer zoom</string>
     <string name="t_8cd230afce43" formatted="false">Descubra %1$s (se ve ropa o no se ve la piel)</string>
     <string name="t_8cf0115edc5b" formatted="false">PhotoMed</string>
@@ -1356,6 +1361,7 @@
     <string name="t_c8d758e61ae2" formatted="false">Se marcan en la foto: abra la foto, modo anotación, herramienta «Lesión». Cada marca guarda su número y, si lo anota, el diámetro.</string>
     <string name="t_c90bc1798963" formatted="false">Ojos y cejas</string>
     <string name="t_c90c8de0ac7e" formatted="false">Raya peinada como en la referencia</string>
+    <string name="t_c93f16b83b58" formatted="false">Marcas</string>
     <string name="t_c957a98f6d23" formatted="false">Mantenga el teléfono quieto</string>
     <string name="t_c9624b4244e6" formatted="false">Superponer</string>
     <string name="t_c9917a9212d9" formatted="false">Pies (planta)</string>
@@ -1723,6 +1729,7 @@
     <string name="t_fc0999e5ff4d" formatted="false">Protocolos de fotos</string>
     <string name="t_fc30b467bc43" formatted="false">Ocultar detalles</string>
     <string name="t_fc737fa77cae" formatted="false">Mover después</string>
+    <string name="t_fc82cd865408" formatted="false">Lesión de la marca</string>
     <string name="t_fcb326592a25" formatted="false">Cámara</string>
     <string name="t_fcbdb9ea5b27" formatted="false">Bajar la toma %1$d</string>
     <string name="t_fcc6849ad1b6" formatted="false">Recortar según la alineación</string>

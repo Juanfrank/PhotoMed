@@ -32,6 +32,7 @@ import androidx.compose.material.icons.filled.PhotoCamera
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Vaccines
 import androidx.compose.material.icons.filled.Adjust
+import androidx.compose.material.icons.filled.Healing
 import androidx.compose.material.icons.filled.BookmarkAdd
 import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.Close
@@ -473,7 +474,7 @@ fun ExpedienteContent(
                 modifier = Modifier.semantics { contentDescription = tr("Tratamientos: %1\$d", treatments.size) })
             val nLes = lesions.count { it.removedAt == null }
             androidx.compose.material3.Tab(tab == 2, { tab = 2 }, text = { Text(tr("Lesiones"), maxLines = 1) },
-                icon = { counted(Icons.Default.Adjust, nLes) },
+                icon = { counted(Icons.Default.Healing, nLes) },
                 modifier = Modifier.semantics { contentDescription = tr("Lesiones: %1\$d", nLes) })
         }
         if (tab == 1 && exp != null) TreatmentsTab(treatments, photos, onOpen = { onTreatment(it) })

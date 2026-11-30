@@ -51,6 +51,10 @@ object Deidentify {
         return listOf(u0 to -half, u1 to -half, u1 to half, u0 to half).map { (u, v) -> Pt(cx + u * ux + v * vx, cy + u * uy + v * vy) }
     }
 
+    /** Banda en píxeles a partir de los puntos del detector (fracciones del ancho de la foto de [width] px). */
+    fun eyeBandPx(points: Map<String, Pt>, width: Int): List<Pt>? =
+        eyeBand(points.mapValues { (_, p) -> Pt(p.x * width, p.y * width) })
+
     /** Pinta la banda en una copia mutable. */
     fun drawBand(src: Bitmap, band: List<Pt>): Bitmap {
         val out = if (src.isMutable) src else src.copy(Bitmap.Config.ARGB_8888, true)
@@ -64,7 +68,8 @@ object Deidentify {
         withContext(Dispatchers.Default) {
             val pts = runCatching { LandmarkDetector(stream = false, context, FaceEngine.get(context)).use { it.detect(Detector.FACE, bmp) } }
                 .getOrDefault(emptyMap())
-            eyeBand(pts)?.let { drawBand(bmp, it) }
+            // los puntos del detector van en fracciones del ancho de la foto: a píxeles (antes la banda salía diminuta en la esquina)
+            eyeBandPx(pts, bmp.width)?.let { drawBand(bmp, it) }
         }
     }
 

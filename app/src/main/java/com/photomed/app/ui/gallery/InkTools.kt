@@ -21,6 +21,8 @@ import androidx.compose.material.icons.filled.AutoFixOff
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.TrackChanges
 import androidx.compose.material.icons.filled.Gesture
+import androidx.compose.material.icons.filled.Healing
+import androidx.compose.material.icons.outlined.Pentagon
 import androidx.compose.material.icons.filled.Vaccines
 import androidx.compose.material.icons.filled.CleaningServices
 import androidx.compose.material.icons.filled.Delete
@@ -76,7 +78,7 @@ import com.photomed.app.i18n.trn
 enum class InkTool(private val es: String, val icon: ImageVector) {
     PEN(trn("Lápiz"), Icons.Default.Edit), SYMBOL(trn("Símbolo"), Icons.Default.Interests),
     // marcas clínicas (recomendaciones 34 y 37): van también a los registros del expediente
-    INJECTION(trn("Punto de inyección"), Icons.Default.Vaccines), LESION(trn("Lesión"), Icons.Default.TrackChanges),
+    INJECTION(trn("Punto de inyección"), Icons.Default.Vaccines), LESION(trn("Lesión"), Icons.Default.Healing),
     SELECT(trn("Seleccionar y mover"), Icons.Default.OpenWith),
     ERASE_STROKE(trn("Borrar trazo"), Icons.Default.CleaningServices), ERASE_PAINT(trn("Goma"), Icons.Default.AutoFixOff);
     val label: String get() = tr(es)
@@ -148,7 +150,7 @@ val INJECTION_ICONS: Map<String, ImageVector> = linkedMapOf(com.photomed.app.ali
     "star" to Icons.Outlined.StarOutline)
 val INJECTION_LABELS = linkedMapOf(com.photomed.app.align.InkRenderer.SYRINGE to trn("Jeringa")) + SYMBOL_LABELS
 /** Forma de marcar una lesión: punto (con radio) o zona (contorno que se cierra solo). */
-val LESION_MODE_ICONS: Map<String, ImageVector> = linkedMapOf("punto" to Icons.Default.TrackChanges, "zona" to Icons.Default.Gesture)
+val LESION_MODE_ICONS: Map<String, ImageVector> = linkedMapOf("punto" to Icons.Default.TrackChanges, "zona" to Icons.Outlined.Pentagon)
 val LESION_MODE_LABELS = linkedMapOf("punto" to trn("Punto (con radio)"), "zona" to trn("Zona (dibuje el contorno; se cierra solo)"))
 
 /** Herramientas con color. */
@@ -182,7 +184,9 @@ class MarkChoices(val products: List<com.photomed.app.data.Product>, val lesions
 @Composable
 fun InkOptions(style: InkStyle, onStyle: (InkStyle) -> Unit, modifier: Modifier = Modifier, marks: MarkChoices? = null,
                /** Abre el catálogo de productos (elegir, añadir, editar). */
-               onChooseProduct: () -> Unit = {}) {
+               onChooseProduct: () -> Unit = {},
+               /** Abre las lesiones del paciente (elegir, nueva con descripción, editar). */
+               onChooseLesion: () -> Unit = {}) {
     Column(modifier.background(Color.Black.copy(alpha = 0.7f)).padding(horizontal = 8.dp, vertical = 2.dp)) {
         @Composable fun field(value: String, label: String, onChange: (String) -> Unit) =
             androidx.compose.material3.OutlinedTextField(value, { onChange(it.take(12)) }, singleLine = true,
@@ -206,10 +210,13 @@ fun InkOptions(style: InkStyle, onStyle: (InkStyle) -> Unit, modifier: Modifier 
         if (style.tool == InkTool.LESION) {
             IconPicker(LESION_MODE_ICONS, LESION_MODE_LABELS, if (style.lesionArea) "zona" else "punto",
                 { onStyle(style.copy(lesionArea = it == "zona")) }, tr("Forma de marcar la lesión"))
+            // como el producto de la inyección: un botón con la lesión elegida que abre la lista del paciente
             val next = marks?.nextLesion ?: 1
-            chips(listOf(com.photomed.app.data.MarkSync.NEW_LESION to tr("Nueva (L%1\$d)", next)) +
-                marks?.lesions.orEmpty().map { (n, l) -> "$n" to ("L$n" + if (l.isNotBlank()) " · $l" else "") },
-                style.markRef.ifBlank { com.photomed.app.data.MarkSync.NEW_LESION }) { onStyle(style.copy(markRef = it)) }
+            val sel = style.markRef.toIntOrNull()?.let { n -> marks?.lesions?.firstOrNull { it.first == n } }
+            androidx.compose.material3.OutlinedButton(onClick = onChooseLesion, modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp)) {
+                Icon(Icons.Default.Healing, null, tint = Color.White)
+                Text("  " + (sel?.let { (n, l) -> "L$n" + if (l.isNotBlank()) " · $l" else "" } ?: tr("Nueva (L%1\$d)", next)), color = Color.White, maxLines = 1)
+            }
             field(style.markValue, tr("Diámetro, mm (opcional)")) { onStyle(style.copy(markValue = it)) }
         }
         if (style.tool == InkTool.SYMBOL) {

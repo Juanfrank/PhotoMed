@@ -166,6 +166,9 @@ fun PhotoViewerScreen(expId: String, zone: Zone, initialName: String, onBack: ()
     var inkVersion by remember { mutableIntStateOf(0) }
     var markChoices by remember { mutableStateOf<MarkChoices?>(null) }
     var catalogOpen by remember { mutableStateOf(false) }
+    var lesionOpen by remember { mutableStateOf(false) }
+    // todas las lesiones del expediente (también las retiradas: se guardan enteras)
+    var lesionsAll by remember { mutableStateOf<List<com.photomed.app.data.Lesion>>(emptyList()) }
     val inkUndo = remember { androidx.compose.runtime.mutableStateMapOf<String, List<com.photomed.app.align.InkSet>>() }
     var metricsSheet by remember { mutableStateOf(false) }
     // horizontal o tableta apaisada: la tabla de medidas va a la derecha de la foto
@@ -207,6 +210,7 @@ fun PhotoViewerScreen(expId: String, zone: Zone, initialName: String, onBack: ()
         markChoices = withContext(Dispatchers.IO) { runCatching {
             val e = repo.getExpediente(expId) ?: return@runCatching null
             val les = repo.lesions(e)
+            lesionsAll = les
             MarkChoices(com.photomed.app.data.ProductCatalog.read(context),
                 les.filter { it.removedAt == null }.map { it.number to it.label }, com.photomed.app.data.Lesions.nextNumber(les))
         }.getOrNull() }
@@ -424,6 +428,9 @@ fun PhotoViewerScreen(expId: String, zone: Zone, initialName: String, onBack: ()
                     if (review != null && onCompare != null) IconButton(onClick = { onCompare(compareNames(current)) }) {
                         Icon(Icons.Default.CompareArrows, tr("Comparar"))
                     }
+                    // capas de la vista (imagen, diagrama, anotaciones, superposición): en la barra, como en Comparar
+                    // (antes quedaba al final de la fila de chips, fuera de la vista, y no salía en el modo libre)
+                    com.photomed.app.ui.compare.ViewLayersButton(viewLayers, tint = Color.White)
                     IconButton(onClick = { inking = !inking; if (inking) { tracing = false; metricsSheet = false; viewLayers.value = viewLayers.value.copy(notes = true) } }) {
                         Icon(Icons.Default.Edit, if (inking) tr("Terminar de anotar") else tr("Anotar sobre la foto"))
                     }
@@ -545,10 +552,14 @@ fun PhotoViewerScreen(expId: String, zone: Zone, initialName: String, onBack: ()
                 Modifier.fillMaxWidth().padding(vertical = 4.dp), onMetrics = { metricsSheet = !metricsSheet },
                 onTrace = { traceTarget = null; tracing = !tracing
                     if (tracing) scope.launch { snackbar.showSnackbar(tr("Dibuje sobre el surco: una línea por donde se ve, o rodee el área")) } },
-                tracing = tracing, viewLayers = viewLayers, opacity = annotAlpha.value, onOpacity = { annotAlpha.value = it })
+                tracing = tracing, opacity = annotAlpha.value, onOpacity = { annotAlpha.value = it })
             else if (bodyDiagram && !fullscreen) com.photomed.app.ui.compare.LayerChips(layersState.value, { layersState.value = it },
                 Modifier.fillMaxWidth().padding(vertical = 4.dp), onMetrics = if (hairMetrics) ({ metricsSheet = !metricsSheet }) else null,
-                viewLayers = viewLayers, opacity = annotAlpha.value, onOpacity = { annotAlpha.value = it }, body = true)
+                opacity = annotAlpha.value, onOpacity = { annotAlpha.value = it }, body = true)
+            // zona libre: sin diagrama, pero las marcas (inyecciones, lesiones, anotaciones) se eligen igual
+            else if (!fullscreen) androidx.compose.foundation.layout.Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp)) {
+                com.photomed.app.ui.compare.MarksMenu()
+            }
             // análisis en curso: barra de proceso visible
             val analyzing = (showLayers || bodyDiagram) && annotsByUri[current.uri.toString()] == null || traceBusy
             if (analyzing) androidx.compose.foundation.layout.Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 2.dp),
@@ -561,7 +572,7 @@ fun PhotoViewerScreen(expId: String, zone: Zone, initialName: String, onBack: ()
             // controles de abajo: anotación y edición
             @Composable fun bottomControls() {
             if (inking && !fullscreen) InkOptions(inkStyle, { inkStyle = it }, Modifier.fillMaxWidth().navigationBarsPadding(), marks = markChoices,
-                onChooseProduct = { catalogOpen = true })
+                onChooseProduct = { catalogOpen = true }, onChooseLesion = { lesionOpen = true })
             if (editing) androidx.compose.foundation.layout.Column(Modifier.fillMaxWidth().background(Color.Black.copy(alpha = 0.55f))) {
                 // la edición se lee al pulsar (no la de la última composición) para encadenar giro, espejo…
                 fun now() = com.photomed.app.align.PhotoEdits.of(context, current.uri.toString())
@@ -717,6 +728,21 @@ fun PhotoViewerScreen(expId: String, zone: Zone, initialName: String, onBack: ()
         )
     }
 
+    if (lesionOpen) markChoices?.let { ch ->
+        // lesión de la marca: elegir, crear con descripción o editarla (se guardan en el expediente al momento)
+        fun save(list: List<com.photomed.app.data.Lesion>, what: String, then: () -> Unit = {}) = scope.launch {
+            withContext(Dispatchers.IO) { repo.getExpediente(expId)?.let { e -> repo.saveLesions(e, list, what) } }
+            inkVersion++; then()
+        }
+        LesionPickerDialog(lesionsAll.filter { it.removedAt == null }, ch.nextLesion, inkStyle.markRef.toIntOrNull(), onDismiss = { lesionOpen = false },
+            onPick = { n -> inkStyle = inkStyle.copy(markRef = "$n"); lesionOpen = false },
+            onCreate = { label ->
+                val n = ch.nextLesion
+                save(lesionsAll + com.photomed.app.data.Lesion(n, current.zone, 0.5f, 0.5f, label, current.takenAt), "L$n creada") {
+                    inkStyle = inkStyle.copy(markRef = "$n"); lesionOpen = false }
+            },
+            onRename = { l, label -> save(lesionsAll.map { if (it.number == l.number) it.copy(label = label) else it }, "${l.code} descripción") })
+    }
     if (catalogOpen) markChoices?.let { ch ->
         ProductCatalogDialog(ch.products, inkStyle.markRef, onDismiss = { catalogOpen = false },
             onSave = { p -> com.photomed.app.data.ProductCatalog.upsert(context, p); markChoices = MarkChoices(com.photomed.app.data.ProductCatalog.read(context), ch.lesions, ch.nextLesion) },
