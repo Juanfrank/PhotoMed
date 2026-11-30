@@ -3,14 +3,13 @@ package com.photomed.app.align
 import com.photomed.app.BuildConfig
 
 /**
- * Uso previsto (panel de expertos, recomendación 36; ver docs/USO_PREVISTO.md). PhotoMed se publica como herramienta
- * de documentación fotográfica: toma, ordena, compara y mide la imagen, pero no valora la piel ni detecta lesiones.
- * Lo que interpretaría (grados de arrugas y de alopecia, escalas clínicas, «tipo probable» de ojeras, profundidad
- * estimada por sombreado, hallazgos de la piel) queda en un módulo apagado en la compilación
- * (`CLINICAL_INTERPRETATION`), sin borrarlo, por si algún día se sigue la vía de software médico.
+ * Uso previsto (ver docs/USO_PREVISTO.md). Lo que interpreta la imagen (grados de arrugas y de alopecia, escalas
+ * calculadas, «tipo probable» de ojeras, profundidad estimada por sombreado, hallazgos de la piel) está en un módulo
+ * con interruptor de compilación (`CLINICAL_INTERPRETATION`). Encendido desde 2.77, siempre con el aviso de
+ * resultado orientativo (`InterpretationNotice`, términos y pie de los informes).
  */
 object IntendedUse {
-    /** Módulo de interpretación clínica: apagado en esta vía. Variable solo para las pruebas. */
+    /** Módulo de interpretación clínica (orientativo). Variable solo para las pruebas. */
     @Volatile var interpretation: Boolean = BuildConfig.CLINICAL_INTERPRETATION
 
     /** Capas que solo existen con interpretación (detección de hallazgos de la piel). */

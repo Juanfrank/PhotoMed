@@ -126,8 +126,8 @@ object Report {
         val small = TextPaint(text).apply { textSize = 8f; color = android.graphics.Color.DKGRAY }
         val bold = TextPaint(text).apply { isFakeBoldText = true }
         val big = TextPaint(bold).apply { textSize = 16f }
-        val footer = if (c.forPatient) tr("Las fotos muestran cómo se ve la zona en cada visita; la valoración es de su médico.")
-            else tr("Trazos y medidas orientativos, no diagnósticos. No sustituyen la valoración clínica.")
+        val footer = if (c.forPatient) tr("Las fotos y cifras muestran cómo se ve la zona en cada visita; son orientativas y la valoración es de su médico.")
+            else tr("Trazos, medidas y resultados automáticos orientativos, no diagnósticos ni validados clínicamente. No sustituyen la valoración clínica.")
         fun finish() { page?.let { cv ->
             cv.drawLine(M, PH - 44f, PW - M, PH - 44f, small)
             cv.drawText(footer, M, PH - 32f, small)

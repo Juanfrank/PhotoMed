@@ -26,6 +26,7 @@ import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.outlined.Description
 import androidx.compose.material.icons.outlined.NewReleases
 import androidx.compose.material.icons.outlined.Gavel
+import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Palette
 import androidx.compose.material.icons.outlined.PrivacyTip
 import androidx.compose.material3.Button
@@ -195,6 +196,7 @@ fun LegalDocScreen(doc: LegalDoc, onBack: () -> Unit) {
 fun TermsGate(onAccept: () -> Unit) {
     var open by remember { mutableStateOf<LegalDoc?>(null) }
     var checked by rememberSaveable { mutableStateOf(false) }
+    var checkedResults by rememberSaveable { mutableStateOf(false) }
     open?.let { doc ->
         LegalDocScreen(doc, onBack = { open = null })
         return
@@ -217,6 +219,7 @@ fun TermsGate(onAccept: () -> Unit) {
                 tr("Las fotos aparecen en la galería, en un álbum por paciente, con sus datos incrustados como metadatos."),
                 tr("Usted es responsable de obtener el consentimiento informado y de cumplir la normativa de datos de salud."),
                 tr("Las guías y la alineación automática son ayudas visuales; no es un dispositivo médico."),
+                tr("Los grados, tipos, escalas y hallazgos de la piel que calcula la app son estimaciones automáticas orientativas: no son un diagnóstico, pueden ser inexactos y no sustituyen su valoración clínica."),
             ).forEach { line ->
                 Row { Text("•  ", style = MaterialTheme.typography.bodyMedium); Text(line, style = MaterialTheme.typography.bodyMedium) }
             }
@@ -234,7 +237,16 @@ fun TermsGate(onAccept: () -> Unit) {
                 Text(tr("He leído y acepto los Términos y condiciones y la Política de privacidad."),
                     style = MaterialTheme.typography.bodyMedium)
             }
-            Button(onClick = onAccept, enabled = checked, modifier = Modifier.fillMaxWidth()) { Text(tr("Aceptar y continuar")) }
+            Row(
+                Modifier.fillMaxWidth().toggleable(checkedResults, role = Role.Checkbox) { checkedResults = it }.padding(vertical = Md3Spacing.s2),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Checkbox(checked = checkedResults, onCheckedChange = null)
+                Spacer(Modifier.width(Md3Spacing.s3))
+                Text(tr("Entiendo que los resultados automáticos son orientativos y que la interpretación y las decisiones clínicas son responsabilidad exclusiva mía como profesional."),
+                    style = MaterialTheme.typography.bodyMedium)
+            }
+            Button(onClick = onAccept, enabled = checked && checkedResults, modifier = Modifier.fillMaxWidth()) { Text(tr("Aceptar y continuar")) }
             Text("$AUTHOR · $AUTHOR_EMAIL", style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
@@ -321,6 +333,25 @@ private fun MarkdownBlockView(block: MdBlock) {
                 }
             }
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+        }
+    }
+}
+
+/** Texto breve del aviso que acompaña a todo resultado automático interpretativo (grado, tipo, escala, hallazgo). */
+val INTERPRETATION_DISCLAIMER: String get() = tr("Resultado automático orientativo, no validado clínicamente: no es un diagnóstico, " +
+    "puede ser inexacto y no sustituye la valoración del profesional, que es quien interpreta y decide.")
+
+/** Aviso visible junto a los resultados interpretativos (solo si el módulo está encendido). */
+@Composable
+fun InterpretationNotice(modifier: Modifier = Modifier) {
+    if (!com.photomed.app.align.IntendedUse.interpretation) return
+    androidx.compose.material3.Surface(modifier.fillMaxWidth(), shape = MaterialTheme.shapes.small,
+        color = MaterialTheme.colorScheme.tertiaryContainer) {
+        Row(Modifier.padding(horizontal = 12.dp, vertical = 8.dp), verticalAlignment = Alignment.Top) {
+            Icon(androidx.compose.material.icons.Icons.Outlined.Info, null, Modifier.size(18.dp).padding(top = 1.dp),
+                tint = MaterialTheme.colorScheme.onTertiaryContainer)
+            Spacer(Modifier.width(8.dp))
+            Text(INTERPRETATION_DISCLAIMER, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onTertiaryContainer)
         }
     }
 }

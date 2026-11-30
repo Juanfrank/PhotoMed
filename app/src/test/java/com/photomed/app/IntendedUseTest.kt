@@ -17,14 +17,14 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
-/** Recomendación 36: vía «no dispositivo», sin interpretación clínica en la compilación publicada. */
+/** Módulo de interpretación: encendido en la compilación publicada, con avisos; el interruptor sigue funcionando. */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
 class IntendedUseTest {
     private val default = IntendedUse.interpretation
     @After fun reset() { IntendedUse.interpretation = default }
 
-    @Test fun publishedBuildHasNoInterpretation() = assertFalse(BuildConfig.CLINICAL_INTERPRETATION)
+    @Test fun publishedBuildHasInterpretationOn() = assertTrue(BuildConfig.CLINICAL_INTERPRETATION)
 
     @Test
     fun gradesTypesShadingDepthAndFindingsAreRemoved() {

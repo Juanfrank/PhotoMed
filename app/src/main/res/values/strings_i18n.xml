@@ -157,6 +157,7 @@
     <string name="t_15b0180f2f50" formatted="false">Informe PDF (clínico)</string>
     <string name="t_15cd998637d6" formatted="false">(Escala: distancia interpupilar de 63 mm; iris no fiable.)</string>
     <string name="t_15edd287617b" formatted="false">Gire la cabeza un poco, despacio</string>
+    <string name="t_1602fa5f3f13" formatted="false">Trazos, medidas y resultados automáticos orientativos, no diagnósticos ni validados clínicamente. No sustituyen la valoración clínica.</string>
     <string name="t_1631c0359f81" formatted="false">Puntos anatómicos + contornos</string>
     <string name="t_16347a056990" formatted="false">falanges</string>
     <string name="t_1634bd942619" formatted="false">Sin ella no se puede restaurar: no hay forma de recuperarla.</string>
@@ -243,7 +244,6 @@
     <string name="t_22a218ce75b1" formatted="false">Datos de %1$s en PhotoMed</string>
     <string name="t_22d70e41ace7" formatted="false">Editar protocolo</string>
     <string name="t_22f7fb923994" formatted="false">sin máscara de categorías</string>
-    <string name="t_23112d462ae2" formatted="false">Las fotos muestran cómo se ve la zona en cada visita; la valoración es de su médico.</string>
     <string name="t_232096b3c083" formatted="false">Borrar todo</string>
     <string name="t_2329c6542404" formatted="false">Overlay (fechas y rótulos)</string>
     <string name="t_23337146cf27" formatted="false">PhotoMed usa la cámara solo para tomar las fotografías clínicas del expediente. En esta versión de Android también necesita permiso para guardar en la galería.</string>
@@ -581,7 +581,6 @@
     <string name="t_5300f4fae710" formatted="false">Alineado: %1$s · contornos %2$d%%</string>
     <string name="t_5399bc7a2fbf" formatted="false">Medidas (CSV)</string>
     <string name="t_539c668f5cf4" formatted="false">Rellenar</string>
-    <string name="t_53c58bbb5c48" formatted="false">Trazos y medidas orientativos, no diagnósticos. No sustituyen la valoración clínica.</string>
     <string name="t_544b4eaef233" formatted="false">Paciente: %1$s</string>
     <string name="t_5464ada4f9fd" formatted="false">Más opciones de la cámara</string>
     <string name="t_54e45a9bdf50" formatted="false">Ficha dermatológica</string>
@@ -709,6 +708,7 @@
     <string name="t_670e1266954a" formatted="false">muslos</string>
     <string name="t_6730b4a55d0f" formatted="false">Cambiar la referencia</string>
     <string name="t_67328f50e2e3" formatted="false">Desplegar los controles</string>
+    <string name="t_67a43ff31344" formatted="false">Medidas orientativas desde una sola foto: escala por el diámetro del iris (11,7 mm), ancho y profundidad por el perfil de sombra (forma a partir del sombreado) y grado al estilo de Lemperle. Dependen de la luz y la pose: compare fotos tomadas igual. No son un diagnóstico ni sustituyen a la perfilometría ni a la valoración clínica.</string>
     <string name="t_67a6a8875837" formatted="false">Relieve: no se encontró la cara</string>
     <string name="t_67af0e3a6195" formatted="false">Glúteos en reposo</string>
     <string name="t_67c0e341e3b1" formatted="false">Editar %1$s</string>
@@ -742,6 +742,7 @@
     <string name="t_6b04d1843add" formatted="false">Mirada: misma dirección</string>
     <string name="t_6b126b27526c" formatted="false">pulgar</string>
     <string name="t_6b3af8c86a49" formatted="false">Contraseña de la copia</string>
+    <string name="t_6b404a168943" formatted="false">Las fotos y cifras muestran cómo se ve la zona en cada visita; son orientativas y la valoración es de su médico.</string>
     <string name="t_6c107d8b7f81" formatted="false">Foto %1$d, %2$s</string>
     <string name="t_6c2e3fb5685d" formatted="false">Cuero visible en la franja central, %</string>
     <string name="t_6c3e1993c082" formatted="false">Diagrama del cuerpo</string>
@@ -943,6 +944,7 @@
     <string name="t_8919dc27cc0f" formatted="false">recorte común</string>
     <string name="t_891dbe279c2c" formatted="false">Puntos coincidentes (%)</string>
     <string name="t_891f467b3875" formatted="false">del recorrido</string>
+    <string name="t_8979d6005a05" formatted="false">Los grados, tipos, escalas y hallazgos de la piel que calcula la app son estimaciones automáticas orientativas: no son un diagnóstico, pueden ser inexactos y no sustituyen su valoración clínica.</string>
     <string name="t_89a8ce292406" formatted="false">Cabeza inclinada: contorno, ojos, cejas y línea del pelo; no se pudo medir el cabeceo y las alturas de la frente van sin corregir.</string>
     <string name="t_89d8bfc90c14" formatted="false">Ceja derecha</string>
     <string name="t_89e7216c0a76" formatted="false">Protocolo del %1$s</string>
@@ -1044,6 +1046,7 @@
     <string name="t_984627c39112" formatted="false">La referencia de una toma guarda solo puntos, pose, contornos y surcos de la foto elegida (no la imagen): quien use el protocolo deberá coincidir con ella.</string>
     <string name="t_98758df61c0e" formatted="false">oreja derecha</string>
     <string name="t_98cf4c2e20a5" formatted="false">Área, mm²</string>
+    <string name="t_991428742f46" formatted="false">Entiendo que los resultados automáticos son orientativos y que la interpretación y las decisiones clínicas son responsabilidad exclusiva mía como profesional.</string>
     <string name="t_992c617f83b0" formatted="false">iris (11,7 mm)</string>
     <string name="t_9963bcd72735" formatted="false">mentoniano</string>
     <string name="t_99f7b7bb288a" formatted="false">Tratamientos: %1$d</string>
@@ -1368,6 +1371,7 @@
     <string name="t_c9add3494705" formatted="false">Facial</string>
     <string name="t_c9d42f7586bf" formatted="false">suba la barbilla %1$s°</string>
     <string name="t_ca4ce866b946" formatted="false">Consentimiento registrado</string>
+    <string name="t_ca72227b7c68" formatted="false">Resultado automático orientativo, no validado clínicamente: no es un diagnóstico, puede ser inexacto y no sustituye la valoración del profesional, que es quien interpreta y decide.</string>
     <string name="t_ca77f7fe1cdb" formatted="false">Adjuntar logo</string>
     <string name="t_ca8573b2c7f1" formatted="false">Anotaciones</string>
     <string name="t_caaba254857c" formatted="false">Entrada temporal izquierda, mm</string>
@@ -1712,7 +1716,6 @@
     <string name="t_f892ea479f7e" formatted="false">pliegues glúteos</string>
     <string name="t_f8c2c6c3d17b" formatted="false">Contorno</string>
     <string name="t_f8c6d2c8e9f1" formatted="false">Nota</string>
-    <string name="t_f90294325f09" formatted="false">Medidas orientativas desde una sola foto: escala por el diámetro del iris (11,7 mm), ancho y profundidad por el perfil de sombra (forma a partir del sombreado) y grado al estilo de Lemperle. Dependen de la luz y la pose: compare fotos tomadas igual. No sustituyen a la perfilometría ni a la valoración clínica.</string>
     <string name="t_f97234567a18" formatted="false">contorno del cráneo, raya, vértice y patrón del cabello</string>
     <string name="t_f988427901ff" formatted="false">Vuelva a alinear para aplicar los cambios.</string>
     <string name="t_f9a57bc18458" formatted="false">Encuadre la zona dentro de la guía</string>

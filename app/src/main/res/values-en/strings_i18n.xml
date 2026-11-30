@@ -157,6 +157,7 @@
     <string name="t_15b0180f2f50" formatted="false">PDF report (clinical)</string>
     <string name="t_15cd998637d6" formatted="false">(Scale: interpupillary distance of 63 mm; iris not reliable.)</string>
     <string name="t_15edd287617b" formatted="false">Turn your head a little, slowly</string>
+    <string name="t_1602fa5f3f13" formatted="false">Indicative traces, measurements and automatic results, not diagnostic or clinically validated. They do not replace clinical assessment.</string>
     <string name="t_1631c0359f81" formatted="false">Anatomical landmarks + contours</string>
     <string name="t_16347a056990" formatted="false">phalanges</string>
     <string name="t_1634bd942619" formatted="false">Without it the backup can\'t be restored: there is no way to recover it.</string>
@@ -243,7 +244,6 @@
     <string name="t_22a218ce75b1" formatted="false">Data of %1$s in PhotoMed</string>
     <string name="t_22d70e41ace7" formatted="false">Edit protocol</string>
     <string name="t_22f7fb923994" formatted="false">no category mask</string>
-    <string name="t_23112d462ae2" formatted="false">The photos show how the area looks at each visit; the assessment is your doctor\'s.</string>
     <string name="t_232096b3c083" formatted="false">Clear all</string>
     <string name="t_2329c6542404" formatted="false">Overlay (dates and labels)</string>
     <string name="t_23337146cf27" formatted="false">PhotoMed uses the camera only to take the clinical photos for the patient record. On this Android version it also needs permission to save to the gallery.</string>
@@ -581,7 +581,6 @@
     <string name="t_5300f4fae710" formatted="false">Aligned: %1$s · contours %2$d%%</string>
     <string name="t_5399bc7a2fbf" formatted="false">Measurements (CSV)</string>
     <string name="t_539c668f5cf4" formatted="false">Fill in</string>
-    <string name="t_53c58bbb5c48" formatted="false">Lines and measurements are indicative, not diagnostic. They don\'t replace clinical assessment.</string>
     <string name="t_544b4eaef233" formatted="false">Patient: %1$s</string>
     <string name="t_5464ada4f9fd" formatted="false">More camera options</string>
     <string name="t_54e45a9bdf50" formatted="false">Dermatology record</string>
@@ -709,6 +708,7 @@
     <string name="t_670e1266954a" formatted="false">thighs</string>
     <string name="t_6730b4a55d0f" formatted="false">Change the reference</string>
     <string name="t_67328f50e2e3" formatted="false">Expand controls</string>
+    <string name="t_67a43ff31344" formatted="false">Indicative measurements from a single photo: scale from the iris diameter (11.7 mm), width and depth from the shadow profile (shape from shading) and Lemperle-style grade. They depend on lighting and pose: compare photos taken the same way. They are not a diagnosis and do not replace profilometry or clinical assessment.</string>
     <string name="t_67a6a8875837" formatted="false">Relief: face not found</string>
     <string name="t_67af0e3a6195" formatted="false">Buttocks at rest</string>
     <string name="t_67c0e341e3b1" formatted="false">Edit %1$s</string>
@@ -742,6 +742,7 @@
     <string name="t_6b04d1843add" formatted="false">Gaze: same direction</string>
     <string name="t_6b126b27526c" formatted="false">thumb</string>
     <string name="t_6b3af8c86a49" formatted="false">Backup password</string>
+    <string name="t_6b404a168943" formatted="false">The photos and figures show how the area looks at each visit; they are indicative and the assessment is your doctor\'s.</string>
     <string name="t_6c107d8b7f81" formatted="false">Photo %1$d, %2$s</string>
     <string name="t_6c2e3fb5685d" formatted="false">Visible scalp in the central strip, %</string>
     <string name="t_6c3e1993c082" formatted="false">Body diagram</string>
@@ -943,6 +944,7 @@
     <string name="t_8919dc27cc0f" formatted="false">common crop</string>
     <string name="t_891dbe279c2c" formatted="false">Matching points (%)</string>
     <string name="t_891f467b3875" formatted="false">of its length</string>
+    <string name="t_8979d6005a05" formatted="false">The grades, types, scales and skin findings computed by the app are indicative automatic estimates: they are not a diagnosis, may be inaccurate and do not replace your clinical assessment.</string>
     <string name="t_89a8ce292406" formatted="false">Tilted head: contour, eyes, brows and hairline; the head pitch could not be measured, so forehead heights are uncorrected.</string>
     <string name="t_89d8bfc90c14" formatted="false">Right brow</string>
     <string name="t_89e7216c0a76" formatted="false">Protocol of %1$s</string>
@@ -1044,6 +1046,7 @@
     <string name="t_984627c39112" formatted="false">A shot\'s reference stores only the landmarks, pose, contours and folds of the chosen photo (not the image): whoever uses the protocol will have to match it.</string>
     <string name="t_98758df61c0e" formatted="false">right ear</string>
     <string name="t_98cf4c2e20a5" formatted="false">Area, mm²</string>
+    <string name="t_991428742f46" formatted="false">I understand that the automatic results are indicative and that interpretation and clinical decisions are my sole responsibility as a professional.</string>
     <string name="t_992c617f83b0" formatted="false">iris (11.7 mm)</string>
     <string name="t_9963bcd72735" formatted="false">mentalis</string>
     <string name="t_99f7b7bb288a" formatted="false">Treatments: %1$d</string>
@@ -1368,6 +1371,7 @@
     <string name="t_c9add3494705" formatted="false">Facial</string>
     <string name="t_c9d42f7586bf" formatted="false">raise your chin %1$s°</string>
     <string name="t_ca4ce866b946" formatted="false">Consent recorded</string>
+    <string name="t_ca72227b7c68" formatted="false">Indicative automatic result, not clinically validated: it is not a diagnosis, may be inaccurate and does not replace the assessment of the professional, who interprets and decides.</string>
     <string name="t_ca77f7fe1cdb" formatted="false">Attach logo</string>
     <string name="t_ca8573b2c7f1" formatted="false">Annotations</string>
     <string name="t_caaba254857c" formatted="false">Left temporal recession, mm</string>
@@ -1712,7 +1716,6 @@
     <string name="t_f892ea479f7e" formatted="false">gluteal folds</string>
     <string name="t_f8c2c6c3d17b" formatted="false">Contour</string>
     <string name="t_f8c6d2c8e9f1" formatted="false">Note</string>
-    <string name="t_f90294325f09" formatted="false">Indicative measurements from a single photo: scale from the iris diameter (11.7 mm), width and depth from the shadow profile (shape from shading) and Lemperle-style grade. They depend on lighting and pose: compare photos taken the same way. They do not replace profilometry or clinical assessment.</string>
     <string name="t_f97234567a18" formatted="false">skull contour, part, vertex and hair pattern</string>
     <string name="t_f988427901ff" formatted="false">Align again to apply the changes.</string>
     <string name="t_f9a57bc18458" formatted="false">Frame the area inside the guide</string>

@@ -2,7 +2,7 @@ _This is a convenience translation. In case of discrepancy, the Spanish version 
 
 # PhotoMed Terms and Conditions of Use
 
-**Effective as of:** November 18, 2026
+**Effective as of:** November 30, 2026
 **Author:** Juan Medina — juanfrank11@gmail.com
 
 By installing or using PhotoMed you accept these terms. If you do not agree, do not use the application.
@@ -30,10 +30,26 @@ using the images in reports, publications or promotional material.
 
 **Intended use.** To document with standardized photographs the appearance of a body area before, during
 and after an aesthetic procedure, and to store, organize and compare them and measure distances, areas and
-color **in the image**. PhotoMed does **not** grade or classify wrinkles, hair loss, cellulite or other conditions,
-does **not** detect skin lesions, does **not** estimate severity or risk and does **not** propose or adjust
-treatments. Any clinical scales recorded are those entered by the professional, not a calculation by the app.
-It must not be used to diagnose, screen for or monitor diseases.
+color **in the image**, as support for the professional. It must not be used to diagnose, screen for or monitor
+diseases, nor as the sole basis to indicate, choose or adjust a treatment.
+
+**Indicative automatic results.** The app automatically computes some results from a single photograph:
+wrinkle grade (0–5, Lemperle-style), depth estimated from shading, «probable type» and intensity of dark
+circles, indicative hair grades (BASP, Norwood, Ludwig, Sinclair), skin findings (dark areas, reddish or
+bluish streaks, irregular texture), computed scales and facial type, and patient-report phrases based on
+those grades. These results:
+
+1. are **indicative estimates**, not a diagnosis, a validated clinical classification or a certified
+   measurement; they have not been clinically validated;
+2. depend on lighting, pose, camera, make-up, hair and other factors, and **may be inaccurate, incomplete or
+   inconsistent** between photos;
+3. **do not replace** the examination, assessment or judgement of the professional, who must review them and
+   decide whether to use them;
+4. a marked finding does not mean that a lesion or disease exists, and the absence of findings does **not**
+   mean that there is none.
+
+The professional is solely responsible for interpreting the images and results, for clinical decisions and
+for what is communicated to the patient. If a result seems doubtful, discard it.
 
 ## 4. User obligations
 
@@ -71,6 +87,11 @@ INCLUDING THOSE OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NON-INF
 EXTENT PERMITTED BY LAW, THE AUTHOR SHALL NOT BE LIABLE FOR ANY DIRECT, INDIRECT,
 INCIDENTAL OR CONSEQUENTIAL DAMAGES (INCLUDING THE LOSS OF PHOTOGRAPHS OR DATA, OR THIRD-PARTY CLAIMS)
 ARISING FROM THE USE OF OR INABILITY TO USE THE APPLICATION. Back up your data.
+
+In particular, and to the same extent, the author is not liable for clinical, diagnostic or therapeutic
+decisions, or their consequences, made wholly or partly on the basis of the indicative automatic results
+(section 3), the measurements in the image or the alignment, nor for patient claims arising from them. You
+agree to hold the author harmless against such claims where they result from use contrary to these terms.
 
 ## 8. Changes
 

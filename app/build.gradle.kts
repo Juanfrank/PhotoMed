@@ -15,10 +15,10 @@ android {
         applicationId = "com.photomed.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = 76
-        versionName = "2.76"
+        versionCode = 77
+        versionName = "2.77"
         // uso previsto: documentación fotográfica, sin interpretación clínica (ver docs/USO_PREVISTO.md)
-        buildConfigField("boolean", "CLINICAL_INTERPRETATION", "false")
+        buildConfigField("boolean", "CLINICAL_INTERPRETATION", "true")
     }
 
     // ML Kit incluye bibliotecas nativas por arquitectura: un APK por ABI para instalación directa

@@ -117,7 +117,7 @@ fun gradeLabel(g: Int) = tr(listOf(trn("sin arruga"), trn("apenas perceptible"),
 
 val METRICS_NOTE: String get() = tr("Medidas orientativas desde una sola foto: escala por el diámetro del iris (11,7 mm), " +
     "ancho y profundidad por el perfil de sombra (forma a partir del sombreado) y grado al estilo de Lemperle. " +
-    "Dependen de la luz y la pose: compare fotos tomadas igual. No sustituyen a la perfilometría ni a la valoración clínica.")
+    "Dependen de la luz y la pose: compare fotos tomadas igual. No son un diagnóstico ni sustituyen a la perfilometría ni a la valoración clínica.")
 
 /**
  * Línea con medidas más cercana a [p] (unidades del ancho) entre las capas visibles, a menos de [tol];
@@ -212,6 +212,8 @@ fun MetricsCard(line: AnnotLine, onTable: () -> Unit, onClose: () -> Unit, modif
                 val label = g.label.substringBeforeLast(" ").substringBeforeLast(" ").replaceFirstChar { it.uppercase() }
                 row(label, g.label.removePrefix(g.label.substringBeforeLast(" ").substringBeforeLast(" ")).trim(), styles[gi])
             }
+            if (m.grade != null || m.type != null || line.layer in com.photomed.app.align.IntendedUse.INTERPRETIVE_LAYERS)
+                com.photomed.app.ui.legal.InterpretationNotice(Modifier.padding(end = 12.dp, top = 8.dp))
             TextButton(onClick = onTable) {
                 Icon(Icons.Default.TableChart, null, Modifier.size(18.dp)); Text(tr("Tabla de medidas"), Modifier.padding(start = 6.dp))
             }
@@ -513,6 +515,8 @@ private fun MetricsBody(columns: List<Pair<String, List<AnnotLine>>>, layers: Se
     val all = ordered.flatMap { it.value.second }.filterNotNull()
     val scale = all.firstOrNull()?.scale
     val relief = all.any { it.depthSource == "relieve" }
+    if (all.any { it.grade != null || it.type != null } || columns.any { (_, ls) -> ls.any { it.layer in com.photomed.app.align.IntendedUse.INTERPRETIVE_LAYERS } })
+        com.photomed.app.ui.legal.InterpretationNotice(Modifier.padding(top = 12.dp))
     Text(METRICS_NOTE + (if (scale == "interpupilar") " " + tr("(Escala: distancia interpupilar de 63 mm; iris no fiable.)") else "") +
         (if (scale == "sensor de profundidad") " " + tr("Escala medida con el sensor de profundidad del teléfono.") else "") +
         (if (relief) " " + tr("Profundidad medida en el relieve (estéreo fotométrico con la pantalla).") else "") +

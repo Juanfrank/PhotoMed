@@ -122,7 +122,7 @@ class UsageFlowsTest {
         // Doble toque en "Atrás" (o toque durante la animación de salida): antes se sacaban dos
         // pantallas de la pila, se vaciaba y la app se cerraba. Ahora solo regresa una.
         ApplicationProvider.getApplicationContext<Context>().getSharedPreferences("photomed", Context.MODE_PRIVATE)
-            .edit().putBoolean("terms_accepted_v1", true).commit()
+            .edit().putBoolean("terms_accepted_v2", true).commit()
         setContent { com.photomed.app.ui.AppNavigation() }
         waitText("Paciente Prueba")
         compose.onNodeWithText("Paciente Prueba").performClick()

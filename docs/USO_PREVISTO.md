@@ -7,6 +7,26 @@ Recomendación 36 del panel de expertos. **Decisión:** vía de herramienta de d
 > final (Reglamento (UE) 2017/745, regla 11 y guía MDCG 2019-11; FDA; normativa local) debe confirmarla un asesor
 > regulatorio, sobre todo antes de anunciar la app o venderla a hospitales.
 
+## Estado actual (2.77): módulo de interpretación encendido
+
+A petición del titular, desde la versión 2.77 el módulo de interpretación vuelve a estar encendido
+(`CLINICAL_INTERPRETATION = true`). Para limitar la responsabilidad se añadieron:
+
+- **Términos** (sección 3 y 7): los resultados automáticos son estimaciones orientativas, no validadas clínicamente,
+  pueden ser inexactos, no son un diagnóstico y no sustituyen la valoración del profesional, que es el único
+  responsable de interpretarlos y de las decisiones; exclusión de responsabilidad e indemnidad por decisiones
+  tomadas a partir de ellos.
+- **Aceptación en el primer uso** con una segunda casilla específica sobre los resultados orientativos (los usuarios
+  existentes vuelven a aceptar: clave `terms_accepted_v2`).
+- **Aviso visible** junto a cada resultado interpretativo (ficha de la línea y tabla de medidas).
+- **Pie de los informes** clínico y del paciente con la mención «orientativo».
+
+**Advertencia:** un aviso de responsabilidad **no cambia la clasificación regulatoria**. Con el módulo encendido, la
+app gradúa y detecta hallazgos de la piel, lo que puede encajarla como software dispositivo médico (regla 11 del
+Reglamento (UE) 2017/745, FDA u otra normativa local) aunque los términos digan lo contrario. Debe confirmarlo un
+asesor regulatorio antes de distribuirla o anunciar esas funciones. El resto de este documento describe la vía
+«no dispositivo» (módulo apagado), que sigue disponible poniendo el interruptor en `false`.
+
 ## Uso previsto (texto de referencia)
 
 Documentar con fotografías estandarizadas el aspecto de una zona del cuerpo antes, durante y después de un

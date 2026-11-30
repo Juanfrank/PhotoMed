@@ -33,7 +33,7 @@ import com.photomed.app.ui.legal.TermsGate
 import com.photomed.app.ui.theme.Md3Motion
 
 private const val PREFS = "photomed"
-private const val KEY_TERMS = "terms_accepted_v1"
+private const val KEY_TERMS = "terms_accepted_v2"
 
 @Composable
 fun AppNavigation() {

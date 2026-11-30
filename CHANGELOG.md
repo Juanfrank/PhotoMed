@@ -2,6 +2,16 @@
 
 Registro de cambios de cada versión, de la más reciente a la más antigua.
 
+## 2.77 — 30 de noviembre de 2026
+
+- **Vuelven los resultados automáticos**: grado de arrugas, profundidad por sombreado, tipo e intensidad de ojeras,
+  grados capilares, hallazgos de la piel, escalas y tipo facial calculados, y las frases del informe del paciente.
+- **Avisos de responsabilidad**: recuadro «Resultado automático orientativo» en la ficha y la tabla de medidas
+  cuando hay un grado, un tipo o un hallazgo; pie de los informes ampliado; términos con una sección sobre los
+  resultados orientativos y una cláusula de responsabilidad sobre las decisiones clínicas.
+- **Nueva aceptación**: al abrir la app se vuelven a aceptar los términos, con una segunda casilla que confirma que
+  los resultados son orientativos y que la interpretación es del profesional.
+
 ## 2.76 — 30 de noviembre de 2026
 
 - **Marcas en Comparar y en el visor**: desplegable «Marcas» (como los de contornos) para ver u ocultar las anotaciones
