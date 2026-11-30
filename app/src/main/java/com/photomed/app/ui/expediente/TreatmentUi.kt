@@ -72,6 +72,8 @@ val CONTROL_DAYS = listOf(7, 14, 30, 90)
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun TreatmentDialog(initial: Treatment?, previousProducts: List<String>, onDismiss: () -> Unit, onDelete: (() -> Unit)?,
+                    /** Catálogo de productos (el mismo del modo anotación): al elegir uno se rellenan su unidad y su lote. */
+                    catalog: List<com.photomed.app.data.Product> = emptyList(),
                     onSave: (Treatment) -> Unit) {
     var at by remember { mutableStateOf(initial?.at ?: System.currentTimeMillis()) }
     var product by remember { mutableStateOf(initial?.product ?: "") }
@@ -94,9 +96,13 @@ fun TreatmentDialog(initial: Treatment?, previousProducts: List<String>, onDismi
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 TextButton(onClick = { pickDate = true }) { Text(tr("Fecha: %1\$s", formatDate(at))) }
                 OutlinedTextField(product, { product = it.take(80) }, Modifier.fillMaxWidth(), singleLine = true, label = { Text(tr("Producto o procedimiento")) })
-                val sugg = previousProducts.filter { it.isNotBlank() && it != product && (product.isBlank() || it.contains(product, true)) }.take(4)
+                val sugg = (catalog.map { it.name } + previousProducts).distinct()
+                    .filter { it.isNotBlank() && it != product && (product.isBlank() || it.contains(product, true)) }.take(6)
                 if (sugg.isNotEmpty()) FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    sugg.forEach { p -> androidx.compose.material3.AssistChip(onClick = { product = p }, label = { Text(p) }) }
+                    sugg.forEach { p -> androidx.compose.material3.AssistChip(onClick = {
+                        product = p
+                        catalog.firstOrNull { it.name == p }?.let { c -> unit = c.unit; if (c.lot.isNotBlank()) lot = c.lot }
+                    }, label = { Text(p) }) }
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedTextField(dose, { dose = it.take(12) }, Modifier.weight(1f), singleLine = true, label = { Text(tr("Dosis")) })

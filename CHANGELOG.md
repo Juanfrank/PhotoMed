@@ -2,6 +2,15 @@
 
 Registro de cambios de cada versión, de la más reciente a la más antigua.
 
+## 2.73 — 30 de noviembre de 2026
+
+- **Catálogo de productos reutilizable**: en la herramienta de inyección, el botón «Producto» abre el catálogo (común a
+  todos los pacientes) para elegir, añadir o editar un producto con su unidad, dosis por punto y lote. Antes la lista
+  salía de los tratamientos ya registrados en el expediente.
+- Al marcar el primer punto con un producto, se crea solo el tratamiento de ese día (o se usa el que ya exista), y su
+  dosis total es la suma de los puntos. El formulario de tratamiento del expediente también ofrece el catálogo. El
+  catálogo va en la copia de seguridad.
+
 ## 2.72 — 30 de noviembre de 2026
 
 - **Icono del punto de inyección**: se elige como en los símbolos (jeringa, punto, cruz, X, triángulo o estrella), con

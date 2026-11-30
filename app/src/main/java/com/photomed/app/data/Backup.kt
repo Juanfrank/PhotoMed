@@ -87,6 +87,8 @@ object Backup {
             fun put(name: String, bytes: ByteArray) { zip.putNextEntry(ZipEntry(name)); zip.write(bytes); zip.closeEntry() }
             put("manifest.json", JSONObject().put("format", "photomed.backup").put("version", 1).put("created", System.currentTimeMillis())
                 .put("app", com.photomed.app.BuildConfig.VERSION_NAME).put("expedientes", JSONArray(ids)).toString(2).toByteArray())
+            // catálogo de productos (común a todos los pacientes)
+            put("app/" + ProductCatalog.FILE, ProductCatalog.toJson(ProductCatalog.read(context)).toByteArray())
             ids.forEachIndexed { i, id ->
                 onProgress(i, ids.size)
                 val dir = repo.metaDirOf(id)
@@ -121,6 +123,7 @@ object Backup {
             while (true) {
                 val e = zip.nextEntry ?: break
                 val parts = e.name.split('/')
+                if (e.name == "app/" + ProductCatalog.FILE) { ProductCatalog.merge(context, ProductCatalog.fromJson(String(zip.readBytes()))); continue }
                 if (parts.size < 4 || parts[0] != "exp" || parts.any { it == ".." }) continue
                 val id = parts[1]
                 when (parts[2]) {

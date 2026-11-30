@@ -262,6 +262,7 @@ fun ExpedienteScreen(
         val cur = current ?: return@let
         val isNew = t0.at == 0L
         TreatmentDialog(if (isNew) null else t0, treatments.map { it.product }.distinct(), onDismiss = { editingTreatment = null },
+            catalog = remember { com.photomed.app.data.ProductCatalog.read(context) },
             onDelete = if (isNew) null else ({
                 editingTreatment = null
                 scope.launch { withContext(Dispatchers.IO) { repo.deleteTreatment(cur, t0.id) }; reload++ }

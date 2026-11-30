@@ -25,6 +25,7 @@
     <string name="t_0331735e67f0" formatted="false">No patient records yet</string>
     <string name="t_038af6ebd772" formatted="false">“before” without confirmed framing</string>
     <string name="t_03cf1d61d165" formatted="false">Clinical mode: photos only inside PhotoMed</string>
+    <string name="t_042870124362" formatted="false">Add product</string>
     <string name="t_045d54cec137" formatted="false">Area, cm²</string>
     <string name="t_04718ba0af9f" formatted="false">Delete photo?</string>
     <string name="t_04ba8712add8" formatted="false">Plays back and forth: the jump is not noticeable when it loops.</string>
@@ -145,6 +146,7 @@
     <string name="t_145687c7dfc5" formatted="false">Strokes saved in the app; could not be written to %1$d photo(s)</string>
     <string name="t_14627a06347f" formatted="false">Folds confirmed in all %1$d photos</string>
     <string name="t_149b3b193a92" formatted="false">Unlock PhotoMed</string>
+    <string name="t_14abc1f09530" formatted="false">Saved for all patients; the dose per point is suggested when marking and can be changed for each point.</string>
     <string name="t_1534ef8d044e" formatted="false">Could not get the full face mesh%1$s: only the folds are measured (nasolabial, marionette, tear trough); forehead, glabellar lines, crow\'s feet and dark circles need the mesh.</string>
     <string name="t_15609a434b4a" formatted="false">Expression: %1$s</string>
     <string name="t_156b6e765065" formatted="false">Adjust the pose</string>
@@ -320,6 +322,7 @@
     <string name="t_2f5805dbb3fc" formatted="false">No jewellery or clothing on the area</string>
     <string name="t_2fa4eae4aa41" formatted="false">nape and shoulders</string>
     <string name="t_2fdb93149db5" formatted="false">your right</string>
+    <string name="t_2fe50cf30485" formatted="false">Injection point product</string>
     <string name="t_2ff4a8dbde9b" formatted="false">Pixels per mm in the photo, px</string>
     <string name="t_2ff695f0d3cc" formatted="false">superficial</string>
     <string name="t_3019e9b1bd62" formatted="false">View</string>
@@ -402,6 +405,7 @@
     <string name="t_3ae27b1a37f0" formatted="false">Clear all annotations?</string>
     <string name="t_3b09575e9940" formatted="false">Photo not sharp (motion or out of focus): better retake it.</string>
     <string name="t_3b369d2fe9d5" formatted="false">occiput</string>
+    <string name="t_3b3e9b9e2c5a" formatted="false">Edit product</string>
     <string name="t_3b4a959db9a1" formatted="false">Display</string>
     <string name="t_3b4b1c48f4b4" formatted="false">Expression: smile as in the reference</string>
     <string name="t_3b73592a2710" formatted="false">Indicative traces and measurements, not diagnostic</string>
@@ -611,6 +615,7 @@
     <string name="t_5a0a125ae748" formatted="false">Confirm</string>
     <string name="t_5abac2001f87" formatted="false">Treatments (%1$d)</string>
     <string name="t_5abd6d28b8b0" formatted="false">Off</string>
+    <string name="t_5ad54558d569" formatted="false">Name (brand or active ingredient)</string>
     <string name="t_5bf224773b49" formatted="false">They will be deleted from the phone\'s gallery and from the patient record.</string>
     <string name="t_5bf4eb7779eb" formatted="false">What\'s new (changelog)</string>
     <string name="t_5c151ba1ec8f" formatted="false">Save the protocol</string>
@@ -695,6 +700,7 @@
     <string name="t_67328f50e2e3" formatted="false">Expand controls</string>
     <string name="t_67a6a8875837" formatted="false">Relief: face not found</string>
     <string name="t_67af0e3a6195" formatted="false">Buttocks at rest</string>
+    <string name="t_67c0e341e3b1" formatted="false">Edit %1$s</string>
     <string name="t_67e5f6907cd8" formatted="false">Date corrected</string>
     <string name="t_67e619c9a05e" formatted="false">Analyzing…</string>
     <string name="t_67e91749d9da" formatted="false">Skin point</string>
@@ -706,6 +712,7 @@
     <string name="t_6893cf009de6" formatted="false">Preparing the reference…</string>
     <string name="t_68b9fdf93487" formatted="false">Close-up of the left eye, gaze straight ahead; pupil on the crosshair, tail of the eyebrow and crow\'s feet within the framing (on the right); at rest and smiling.</string>
     <string name="t_69040ec55544" formatted="false">"  points %1$d %% / %2$d %%"</string>
+    <string name="t_695ac6c6e41b" formatted="false">Lot in use</string>
     <string name="t_69622b117aa4" formatted="false">No new PhotoMed albums were found</string>
     <string name="t_6964e04e3b7f" formatted="false">Wrong password or damaged backup.</string>
     <string name="t_69992725c6e2" formatted="false">Protocol «%1$s» saved</string>
@@ -764,6 +771,7 @@
     <string name="t_7243410808b9" formatted="false">Forehead</string>
     <string name="t_72897329cff3" formatted="false">Grade (0–5)</string>
     <string name="t_728a9c36eeb5" formatted="false">Sort: %1$s</string>
+    <string name="t_73123ec6daaa" formatted="false">Dose per point</string>
     <string name="t_735083a35c5c" formatted="false">crow\'s feet</string>
     <string name="t_73676362f60a" formatted="false">Raise your eyebrows as high as you can, as if surprised</string>
     <string name="t_738a2619c3e1" formatted="false">Draw the fold…</string>
@@ -1050,6 +1058,7 @@
     <string name="t_9ee1b812c554" formatted="false">Some photos could not be shared</string>
     <string name="t_9f0a54155487" formatted="false">Crown</string>
     <string name="t_9f2977f609e7" formatted="false">oily</string>
+    <string name="t_9f34a3f7d588" formatted="false">Choose or add the product</string>
     <string name="t_9f494a0c7bc4" formatted="false">Expand</string>
     <string name="t_9feef613aeb8" formatted="false">Share</string>
     <string name="t_a01bdd27a45d" formatted="false">Confirm folds</string>
@@ -1071,6 +1080,7 @@
     <string name="t_a2eeab6cf8ab" formatted="false">Match · capturing</string>
     <string name="t_a31c8c44fee8" formatted="false">Navel</string>
     <string name="t_a33f6bbbba66" formatted="false">Record treatment</string>
+    <string name="t_a37e1cf19ffb" formatted="false">%1$s %2$s per point</string>
     <string name="t_a3980dd32780" formatted="false">The name is required</string>
     <string name="t_a3a63542cc63" formatted="false">Requested white balance</string>
     <string name="t_a3b22b3308b5" formatted="false">Waist / chest (armpits), %</string>
@@ -1228,6 +1238,7 @@
     <string name="t_b9b78451e24f" formatted="false">Right eye</string>
     <string name="t_ba1855345cf7" formatted="false">Width/height ratio</string>
     <string name="t_ba263021112e" formatted="false">Lesion</string>
+    <string name="t_ba2b5ed1f7a2" formatted="false">Remove %1$s from the catalog</string>
     <string name="t_baf06b3da531" formatted="false">After (adjusted)</string>
     <string name="t_baf29b04a9c1" formatted="false">Forehead, line</string>
     <string name="t_bb0a63a6a973" formatted="false">Share results with patient data</string>
@@ -1471,6 +1482,7 @@
     <string name="t_dbfb8661fa53" formatted="false">No face was detected in the photo%1$s.</string>
     <string name="t_dc0c88748110" formatted="false">Phototype %1$s</string>
     <string name="t_dc7670b16dcb" formatted="false">Could not trace there; draw a line along the fold or circle it</string>
+    <string name="t_dc837336c7e8" formatted="false">New product</string>
     <string name="t_dc86bf0f8274" formatted="false">Not recorded</string>
     <string name="t_dc8f372e00c2" formatted="false">↑ Raise the camera</string>
     <string name="t_dd0596b6970d" formatted="false">Left arm</string>
@@ -1695,7 +1707,6 @@
     <string name="t_fbb4a7f35c17" formatted="false">Head: turn left %1$s°</string>
     <string name="t_fc0999e5ff4d" formatted="false">Photo protocols</string>
     <string name="t_fc30b467bc43" formatted="false">Hide details</string>
-    <string name="t_fc4b022b3604" formatted="false">Record the treatment in the patient record to link the points; they are still marked on the photo.</string>
     <string name="t_fc737fa77cae" formatted="false">Move later</string>
     <string name="t_fcb326592a25" formatted="false">Camera</string>
     <string name="t_fcbdb9ea5b27" formatted="false">Move shot %1$d down</string>

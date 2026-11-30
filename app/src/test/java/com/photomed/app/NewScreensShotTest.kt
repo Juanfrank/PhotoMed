@@ -65,9 +65,9 @@ class NewScreensShotTest {
             }
             com.photomed.app.ui.gallery.InkRail(com.photomed.app.ui.gallery.InkStyle(tool = tool), {}, true, {}, {}, {},
                 androidx.compose.ui.Modifier.align(androidx.compose.ui.Alignment.CenterEnd).padding(8.dp))
-            com.photomed.app.ui.gallery.InkOptions(com.photomed.app.ui.gallery.InkStyle(tool = tool, markValue = if (tool == com.photomed.app.ui.gallery.InkTool.INJECTION) "4 U" else "", lesionArea = tool == com.photomed.app.ui.gallery.InkTool.LESION), {},
+            com.photomed.app.ui.gallery.InkOptions(com.photomed.app.ui.gallery.InkStyle(tool = tool, markRef = if (tool == com.photomed.app.ui.gallery.InkTool.INJECTION) "p1" else "", markValue = if (tool == com.photomed.app.ui.gallery.InkTool.INJECTION) "4 U" else "", lesionArea = tool == com.photomed.app.ui.gallery.InkTool.LESION), {},
                 androidx.compose.ui.Modifier.align(androidx.compose.ui.Alignment.BottomCenter).fillMaxWidth(),
-                marks = com.photomed.app.ui.gallery.MarkChoices(listOf(tox.id to "Toxina botulínica A · 1 nov 2025", filler.id to "Ácido hialurónico · 18 sept 2025"),
+                marks = com.photomed.app.ui.gallery.MarkChoices(listOf(com.photomed.app.data.Product(id = "p1", name = "Toxina botulínica A", dosePerPoint = "4", lot = "C3412")),
                     listOf(1 to "nevus", 2 to ""), 3))
         }
     }
@@ -79,6 +79,11 @@ class NewScreensShotTest {
     @Test fun fichaDermatologica() = shot("ficha_dermatologica") {
         com.photomed.app.ui.expediente.SkinRecordDialog(com.photomed.app.data.SkinRecord(phototype = 3, glogau = 2, skinType = "mixta",
             flags = setOf("anticoagulantes"), allergies = "lidocaína"), {}) {}
+    }
+    @Test fun catalogoProductos() = shot("catalogo_productos") {
+        com.photomed.app.ui.gallery.ProductCatalogDialog(listOf(com.photomed.app.data.Product(id = "p1", name = "Toxina botulínica A", dosePerPoint = "4", lot = "C3412"),
+            com.photomed.app.data.Product(id = "p2", name = "Ácido hialurónico 20 mg/ml", unit = "ml", dosePerPoint = "0,1", lot = "HA-77"),
+            com.photomed.app.data.Product(id = "p3", name = "Bioestimulador", unit = "ml")), "p1", {}, {}, {}, {})
     }
     @Test fun consentimiento() = shot("consentimiento") {
         com.photomed.app.ui.expediente.ConsentDialog(exp, null, {}) { _, _ -> }

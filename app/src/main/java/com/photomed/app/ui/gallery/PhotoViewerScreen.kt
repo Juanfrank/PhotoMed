@@ -165,6 +165,7 @@ fun PhotoViewerScreen(expId: String, zone: Zone, initialName: String, onBack: ()
     LaunchedEffect(polyMode) { if (!polyMode) polyDraft = emptyList() }
     var inkVersion by remember { mutableIntStateOf(0) }
     var markChoices by remember { mutableStateOf<MarkChoices?>(null) }
+    var catalogOpen by remember { mutableStateOf(false) }
     val inkUndo = remember { androidx.compose.runtime.mutableStateMapOf<String, List<com.photomed.app.align.InkSet>>() }
     var metricsSheet by remember { mutableStateOf(false) }
     // horizontal o tableta apaisada: la tabla de medidas va a la derecha de la foto
@@ -205,10 +206,8 @@ fun PhotoViewerScreen(expId: String, zone: Zone, initialName: String, onBack: ()
         if (!inking) return@LaunchedEffect
         markChoices = withContext(Dispatchers.IO) { runCatching {
             val e = repo.getExpediente(expId) ?: return@runCatching null
-            val ts = repo.treatments(e).filter { it.zones.isEmpty() || current.zone in it.zones }
-            val first = com.photomed.app.data.Treatments.lastBefore(ts, current.takenAt, current.zone)
             val les = repo.lesions(e)
-            MarkChoices((listOfNotNull(first) + ts.sortedByDescending { it.at }.filter { it != first }).map { it.id to "${it.product} · ${com.photomed.app.ui.formatDate(it.at)}" },
+            MarkChoices(com.photomed.app.data.ProductCatalog.read(context),
                 les.filter { it.removedAt == null }.map { it.number to it.label }, com.photomed.app.data.Lesions.nextNumber(les))
         }.getOrNull() }
     }
@@ -310,11 +309,14 @@ fun PhotoViewerScreen(expId: String, zone: Zone, initialName: String, onBack: ()
                     InkTool.INJECTION, InkTool.LESION -> {
                         val p0 = orig.last(); val ch = markChoices
                         val inj = st.tool == InkTool.INJECTION
-                        val ref = if (inj) st.markRef.ifBlank { ch?.treatments?.firstOrNull()?.first.orEmpty() }
+                        // inyección: el tratamiento del producto elegido en el día de la foto (se crea si no existe)
+                        val product = if (inj) ch?.products?.firstOrNull { it.id == st.markRef } else null
+                        val exp0 = if (product != null) repo.getExpediente(expId) else null
+                        val ref = if (inj) (if (product != null && exp0 != null) com.photomed.app.data.MarkSync.treatmentFor(repo, exp0, ph, product).id else "")
                             else st.markRef.takeIf { it.isNotBlank() && it != com.photomed.app.data.MarkSync.NEW_LESION }
                                 ?: (maxOf(ch?.nextLesion ?: 1, (old.strokes.filter { it.mark == com.photomed.app.align.InkStroke.LESION }
                                     .mapNotNull { it.ref?.toIntOrNull() }.maxOrNull() ?: 0) + 1)).toString()
-                        val v = st.markValue.trim()
+                        val v = st.markValue.trim().ifEmpty { if (inj) product?.dosePerPoint?.let { d -> "$d ${product.unit}".trim() }.orEmpty() else "" }
                         // lesión como zona: el contorno arrastrado (se cierra solo con una recta entre los extremos)
                         val dragged = path.maxOf { kotlin.math.hypot(it.x - path[0].x, it.y - path[0].y) } > 0.02f
                         val area = !inj && st.lesionArea && dragged && orig.size >= 3
@@ -558,7 +560,8 @@ fun PhotoViewerScreen(expId: String, zone: Zone, initialName: String, onBack: ()
             }
             // controles de abajo: anotación y edición
             @Composable fun bottomControls() {
-            if (inking && !fullscreen) InkOptions(inkStyle, { inkStyle = it }, Modifier.fillMaxWidth().navigationBarsPadding(), marks = markChoices)
+            if (inking && !fullscreen) InkOptions(inkStyle, { inkStyle = it }, Modifier.fillMaxWidth().navigationBarsPadding(), marks = markChoices,
+                onChooseProduct = { catalogOpen = true })
             if (editing) androidx.compose.foundation.layout.Column(Modifier.fillMaxWidth().background(Color.Black.copy(alpha = 0.55f))) {
                 // la edición se lee al pulsar (no la de la última composición) para encadenar giro, espejo…
                 fun now() = com.photomed.app.align.PhotoEdits.of(context, current.uri.toString())
@@ -714,6 +717,13 @@ fun PhotoViewerScreen(expId: String, zone: Zone, initialName: String, onBack: ()
         )
     }
 
+    if (catalogOpen) markChoices?.let { ch ->
+        ProductCatalogDialog(ch.products, inkStyle.markRef, onDismiss = { catalogOpen = false },
+            onSave = { p -> com.photomed.app.data.ProductCatalog.upsert(context, p); markChoices = MarkChoices(com.photomed.app.data.ProductCatalog.read(context), ch.lesions, ch.nextLesion) },
+            onDelete = { p -> com.photomed.app.data.ProductCatalog.delete(context, p.id); markChoices = MarkChoices(com.photomed.app.data.ProductCatalog.read(context), ch.lesions, ch.nextLesion)
+                if (inkStyle.markRef == p.id) inkStyle = inkStyle.copy(markRef = "") },
+            onPick = { p -> inkStyle = inkStyle.copy(markRef = p.id, markValue = p.dosePerPoint.let { d -> if (d.isBlank()) "" else "$d ${p.unit}".trim() }); catalogOpen = false })
+    }
     editDate?.let { ph ->
         com.photomed.app.ui.components.DateTimePickerDialog(ph.takenAt, onDismiss = { editDate = null }, onPick = { t ->
             editDate = null

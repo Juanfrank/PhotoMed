@@ -767,5 +767,17 @@
   "Zona (dibuje el contorno; se cierra solo)": "Area (draw the outline; it closes itself)",
   "Icono del punto de inyección": "Injection point icon",
   "Forma de marcar la lesión": "How to mark the lesion",
-  "Radio de la lesión": "Lesion radius"
+  "Radio de la lesión": "Lesion radius",
+  "Elegir o añadir el producto": "Choose or add the product",
+  "Nuevo producto": "New product",
+  "Editar producto": "Edit product",
+  "Nombre (marca o principio activo)": "Name (brand or active ingredient)",
+  "Dosis por punto": "Dose per point",
+  "Lote en uso": "Lot in use",
+  "Se guarda para todos los pacientes; la dosis por punto se propone al marcar y se puede cambiar en cada punto.": "Saved for all patients; the dose per point is suggested when marking and can be changed for each point.",
+  "Producto del punto de inyección": "Injection point product",
+  "%1$s %2$s por punto": "%1$s %2$s per point",
+  "Editar %1$s": "Edit %1$s",
+  "Quitar %1$s del catálogo": "Remove %1$s from the catalog",
+  "Añadir producto": "Add product"
 }

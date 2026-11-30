@@ -12,6 +12,21 @@ object MarkSync {
     /** Lesión nueva: en el modo anotación se elige «nueva» y el número se asigna al colocarla. */
     const val NEW_LESION = "nueva"
 
+    /**
+     * Tratamiento al que van los puntos de [product] marcados en [photo]: el del mismo producto ese día (y esa zona, o
+     * sin zonas); si no hay, se crea con el producto, su unidad y su lote.
+     */
+    fun treatmentFor(repo: PhotoRepository, exp: Expediente, photo: Photo, product: Product): Treatment {
+        val day = java.text.SimpleDateFormat("yyyyMMdd", java.util.Locale.US)
+        val d = day.format(java.util.Date(photo.takenAt))
+        repo.treatments(exp).firstOrNull { it.product.equals(product.name, true) && day.format(java.util.Date(it.at)) == d &&
+            (it.zones.isEmpty() || photo.zone in it.zones) }?.let { t ->
+            return if (photo.zone in t.zones || t.zones.isEmpty()) t else t.copy(zones = t.zones + photo.zone).also { repo.saveTreatment(exp, it) }
+        }
+        return Treatment(at = photo.takenAt, product = product.name, unit = product.unit, lot = product.lot, zones = setOf(photo.zone))
+            .also { repo.saveTreatment(exp, it) }
+    }
+
     fun sync(repo: PhotoRepository, exp: Expediente, photo: Photo, ink: InkSet?) {
         val strokes = ink?.strokes.orEmpty()
         val name = photo.displayName
@@ -35,7 +50,13 @@ object MarkSync {
         repo.treatments(exp).forEach { t ->
             val mine = inj.filter { it.ref == t.id }.mapNotNull { s -> s.points.firstOrNull()?.let { p -> InjectionPoint(photo.zone, p.x, p.y, s.value.orEmpty(), photo = name) } }
             val next = t.points.filterNot { it.photo == name } + mine
-            if (next != t.points) repo.saveTreatment(exp, t.copy(points = next))
+            if (next != t.points) {
+                // dosis total: la suma de los puntos, si todos tienen dosis numérica
+                val nums = next.map { ProductCatalog.number(it.dose) }
+                val total = if (next.isNotEmpty() && nums.all { it != null }) nums.sumOf { it!! }.let { v ->
+                    if (v % 1.0 == 0.0) v.toLong().toString() else String.format(java.util.Locale.getDefault(), "%.2f", v) } else t.dose
+                repo.saveTreatment(exp, t.copy(points = next, dose = total))
+            }
         }
     }
 }

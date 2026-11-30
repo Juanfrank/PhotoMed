@@ -173,11 +173,13 @@ private fun IconPicker(icons: Map<String, ImageVector>, labels: Map<String, Stri
  * Opciones de las marcas clínicas de la foto: tratamientos de su zona (id → nombre y fecha; el primero, el último
  * anterior a la foto) y lesiones del expediente (números) con el siguiente número libre.
  */
-class MarkChoices(val treatments: List<Pair<String, String>>, val lesions: List<Pair<Int, String>>, val nextLesion: Int)
+class MarkChoices(val products: List<com.photomed.app.data.Product>, val lesions: List<Pair<Int, String>>, val nextLesion: Int)
 
 /** Ajustes de la herramienta elegida (abajo): iconos en lugar de textos (más sitio para la foto). */
 @Composable
-fun InkOptions(style: InkStyle, onStyle: (InkStyle) -> Unit, modifier: Modifier = Modifier, marks: MarkChoices? = null) {
+fun InkOptions(style: InkStyle, onStyle: (InkStyle) -> Unit, modifier: Modifier = Modifier, marks: MarkChoices? = null,
+               /** Abre el catálogo de productos (elegir, añadir, editar). */
+               onChooseProduct: () -> Unit = {}) {
     Column(modifier.background(Color.Black.copy(alpha = 0.7f)).padding(horizontal = 8.dp, vertical = 2.dp)) {
         @Composable fun field(value: String, label: String, onChange: (String) -> Unit) =
             androidx.compose.material3.OutlinedTextField(value, { onChange(it.take(12)) }, singleLine = true,
@@ -188,10 +190,13 @@ fun InkOptions(style: InkStyle, onStyle: (InkStyle) -> Unit, modifier: Modifier 
                 items.forEach { (k, l) -> androidx.compose.material3.FilterChip(selected == k, { onPick(k) }, label = { Text(l, color = Color.White) }) }
             }
         if (style.tool == InkTool.INJECTION) {
-            val ts = marks?.treatments.orEmpty()
-            if (ts.isEmpty()) Text(tr("Registre el tratamiento en el expediente para vincular los puntos; se marcan igual en la foto."),
-                color = Color.LightGray, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(vertical = 4.dp))
-            else chips(ts, style.markRef.ifBlank { ts.first().first }) { onStyle(style.copy(markRef = it)) }
+            // producto del catálogo (reutilizable entre pacientes): el botón abre el catálogo para elegir o añadir
+            val prod = marks?.products?.firstOrNull { it.id == style.markRef }
+            androidx.compose.material3.OutlinedButton(onClick = onChooseProduct, modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp)) {
+                Icon(Icons.Default.Vaccines, null, tint = Color.White)
+                Text("  " + (prod?.let { listOf(it.name, it.lot.takeIf { l -> l.isNotBlank() }?.let { l -> tr("lote %1\$s", l) }).filterNotNull().joinToString(" · ") }
+                    ?: tr("Elegir o añadir el producto")), color = Color.White, maxLines = 1)
+            }
             IconPicker(INJECTION_ICONS, INJECTION_LABELS, style.injShape, { onStyle(style.copy(injShape = it)) }, tr("Icono del punto de inyección"))
             field(style.markValue, tr("Dosis del punto (p. ej. 4 U)")) { onStyle(style.copy(markValue = it)) }
         }

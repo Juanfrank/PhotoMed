@@ -94,3 +94,31 @@ class LesionMapTest {
         assertTrue(com.photomed.app.data.AuditLog.entries(e.metaDir).any { it.action == com.photomed.app.data.AuditLog.LESIONS })
     }
 }
+
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34])
+class ProductCatalogTest {
+    private val ctx = androidx.test.core.app.ApplicationProvider.getApplicationContext<android.content.Context>()
+
+    @Test
+    fun catalogIsReusableAndMarksCreateTheDayTreatment() {
+        val tox = com.photomed.app.data.Product(name = "Toxina A", unit = "U", dosePerPoint = "4", lot = "C1")
+        com.photomed.app.data.ProductCatalog.upsert(ctx, tox)
+        assertEquals(listOf(tox), com.photomed.app.data.ProductCatalog.read(ctx))
+        val tmp = java.nio.file.Files.createTempDirectory("cat").toFile()
+        val r = com.photomed.app.data.PhotoRepository(java.io.File(tmp, "p"), com.photomed.app.data.FilePhotoStore(java.io.File(tmp, "g")))
+        val e = r.createExpediente("Ana", "1", "", consent = true)
+        val ph = com.photomed.app.data.Photo(android.net.Uri.parse("file:///f.jpg"), "tercio_superior_x.jpg", Zone.FOREHEAD, 1_700_000_100_000L)
+        val t = com.photomed.app.data.MarkSync.treatmentFor(r, e, ph, tox)
+        assertEquals("Toxina A", t.product); assertEquals("C1", t.lot); assertEquals(setOf(Zone.FOREHEAD), t.zones)
+        // la misma foto otra vez: el mismo tratamiento (no se duplica)
+        assertEquals(t.id, com.photomed.app.data.MarkSync.treatmentFor(r, e, ph, tox).id)
+        fun pt(x: Float, d: String) = com.photomed.app.align.InkStroke(0, 0.004f, listOf(com.photomed.app.align.Pt(x, 0.3f)), kind = com.photomed.app.align.InkStroke.SYMBOL,
+            shape = "dot", mark = com.photomed.app.align.InkStroke.INJECTION, ref = t.id, value = d)
+        com.photomed.app.data.MarkSync.sync(r, e, ph, com.photomed.app.align.InkSet(1.33f, listOf(pt(0.3f, "4 U"), pt(0.5f, "4 U"), pt(0.7f, "6 U"))))
+        val after = r.treatments(e).single()
+        assertEquals(3, after.points.size); assertEquals("14", after.dose)
+        com.photomed.app.data.ProductCatalog.delete(ctx, tox.id)
+        assertTrue(com.photomed.app.data.ProductCatalog.read(ctx).isEmpty())
+    }
+}
