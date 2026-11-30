@@ -13,7 +13,7 @@ Registro de cambios de cada versión, de la más reciente a la más antigua.
   erróneo y 2 sin hallar). Las marcas manuales se revisaron con cuadrícula: varias estaban mal puestas.
 - **Pies como las manos**: uñas por la dirección y el ancho de cada dedo (de sus surcos) y el color, en la foto a
   más resolución, solo en la toma de dorso (por la planta, las yemas se confundían con uñas); valles entre dedos
-  como puntos de referencia; cada dedo del esqueleto nace entre sus dos valles. En las fotos de prueba del dorso,
+  en el diagrama (no en la alineación: varían entre cuadros); cada dedo del esqueleto nace entre sus dos valles. En las fotos de prueba del dorso,
   2,6 uñas por pie (antes 1,3).
 
 ## 2.77 — 30 de noviembre de 2026

@@ -31,7 +31,7 @@ object BodyPoints {
     private val SIDES = listOf('a', 'b')
     /** Alturas (en anchos de pie desde la punta) de los bordes del pie. */
     private val FOOT_ROWS = listOf(0.25f, 0.5f, 0.75f, 1.0f, 1.25f)
-    private val FOOT_PARTS = listOf("punta", "centro") + FOOT_ROWS.indices.flatMap { listOf("izq_${it + 1}", "der_${it + 1}") } + (1..5).map { "dedo_$it" } + (1..4).map { "valle_$it" }
+    private val FOOT_PARTS = listOf("punta", "centro") + FOOT_ROWS.indices.flatMap { listOf("izq_${it + 1}", "der_${it + 1}") } + (1..5).map { "dedo_$it" }
     private val TS = listOf(25, 50, 75)
     /** Alturas (%) de los bordes del tronco, de los hombros a las caderas: más puntos que en los miembros. */
     private val TORSO_TS = listOf(10, 25, 40, 55, 70, 85)
@@ -73,7 +73,8 @@ object BodyPoints {
     private fun d(a: Pt, b: Pt) = hypot(a.x - b.x, a.y - b.y)
 
     /** Puntos adicionales de la zona con lo que se ve en la escena (vacío si faltan datos). */
-    fun of(zone: Zone, s: ZoneCriteria.Scene): Map<String, Pt> {
+    /** [valleys]: añade los valles entre los dedos de los pies (solo para dibujar: no para alinear). */
+    fun of(zone: Zone, s: ZoneCriteria.Scene, valleys: Boolean = false): Map<String, Pt> {
         val out = HashMap<String, Pt>()
         when (zone.guide) {
             GuideType.HANDS -> s.hands?.let { hs ->
@@ -95,7 +96,7 @@ object BodyPoints {
                 val clash = sides.size == 2 && sides[0] == sides[1]
                 fs.forEachIndexed { i, f ->
                     val side = if (s.single) 'a' else if (clash) "ab"[i] else sides[i]
-                    out.putAll(footPoints(f, c, side))
+                    out.putAll(footPoints(f, c, side, valleys))
                 }
             }
             else -> {}
@@ -136,7 +137,7 @@ object BodyPoints {
      * entre los bordes a ¾. Todo referido a la punta y al ancho del antepié, no a la caja del pie (que cambia
      * según cuánta pierna entra en el cuadro).
      */
-    private fun footPoints(f: ZoneCriteria.Foot, c: ZoneCriteria.Classes, side: Char): Map<String, Pt> {
+    private fun footPoints(f: ZoneCriteria.Foot, c: ZoneCriteria.Classes, side: Char, withValleys: Boolean = false): Map<String, Pt> {
         val o = f.outline; if (o.size < 6) return emptyMap()
         val k = c.width.toFloat()
         // filas del contorno: y → (x mínima, x máxima)
@@ -157,8 +158,9 @@ object BodyPoints {
         // la punta de cada dedo, de izquierda a derecha de la imagen, solo con los cinco distinguidos (con
         // menos, el número de cada uno cambiaría entre cuadros)
         if (f.toeCount == 5 && f.toes.size == 5) f.toes.sortedBy { it.x }.forEachIndexed { i, t -> out[foot(side, "dedo_${i + 1}")] = t }
-        // el fondo de cada espacio entre dedos (como los valles de la mano), con los cuatro surcos hallados
-        if (f.toeCount == 5 && f.toeLines.size == 4) f.toeLines.map { it.first }.sortedBy { it.x }.forEachIndexed { i, v -> out[foot(side, "valle_${i + 1}")] = v }
+        // el fondo de cada espacio entre dedos (como los valles de la mano), con los cuatro surcos hallados: solo para el
+        // diagrama y el esqueleto (aparecen y desaparecen entre cuadros: no sirven para alinear)
+        if (withValleys && f.toeCount == 5 && f.toeLines.size == 4) f.toeLines.map { it.first }.sortedBy { it.x }.forEachIndexed { i, v -> out[foot(side, "valle_${i + 1}")] = v }
         return out
     }
 

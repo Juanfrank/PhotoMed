@@ -41,7 +41,7 @@ object BodyDiagram {
         val digits = zone.guide == GuideType.HANDS || zone.guide == GuideType.FEET
         // tamaño de los puntos: proporcional a lo que se ve (manos y pies, más pequeños)
         val r = if (digits) 0.006f else 0.008f
-        val pts = runCatching { BodyPoints.of(zone, s) }.getOrDefault(emptyMap())
+        val pts = runCatching { BodyPoints.of(zone, s, valleys = true) }.getOrDefault(emptyMap())
         // esqueleto al estilo de las manos (articulaciones, falanges transversales y medidas en grados y proporciones)
         val skeleton = if (zone.guide == GuideType.HANDS) emptyList() else runCatching { BodySkeleton.lines(zone, s, pts, r) }.getOrDefault(emptyList())
         schema?.let { sc ->
