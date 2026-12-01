@@ -2,6 +2,12 @@
 
 Registro de cambios de cada versión, de la más reciente a la más antigua.
 
+## 2.83 — 1 de diciembre de 2026
+
+- **Ojeras sin «tipo probable» ni intensidad**: en la auditoría a ciegas no se correspondían con lo que se ve (casi
+  todas salían «vasculares»). Quedan las medidas de color frente a la mejilla (ΔL*, ΔE*ab, ITA) y el área, para
+  comparar fotos de la misma persona tomadas igual.
+
 ## 2.82 — 1 de diciembre de 2026
 
 - **Ojeras más fiables**: la zona empieza por debajo de las pestañas inferiores (el borde del párpado y el delineador

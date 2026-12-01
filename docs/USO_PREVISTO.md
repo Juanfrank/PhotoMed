@@ -53,7 +53,7 @@ El código se conserva tras un interruptor de compilación (`app/build.gradle.kt
 |---|---|
 | Grado de arrugas 0–5 (estilo Lemperle) | gradúa una condición |
 | Profundidad «estimada por sombreado» | estima anatomía a partir de la imagen; la del relieve capturado se conserva como medida de superficie |
-| «Tipo probable» de ojeras e intensidad | clasifica una condición |
+| «Tipo probable» de ojeras e intensidad (retirados en 2.83: no se correspondían con lo que se ve) | clasifica una condición |
 | Grados capilares (BASP, Norwood, Ludwig, Sinclair) | clasifican la alopecia, que es una enfermedad |
 | Hallazgos de la piel (manchas, arañitas, varices, celulitis) | detección de lesiones: lo más cercano a un dispositivo |
 | «Escalas clínicas» calculadas y tipo facial | clasificación automática |

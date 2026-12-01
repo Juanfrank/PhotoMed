@@ -32,8 +32,8 @@ color **en la imagen**, como apoyo al profesional. No debe usarse para diagnosti
 enfermedades, ni como única base para indicar, elegir o ajustar un tratamiento.
 
 **Resultados automáticos orientativos.** La app calcula de forma automática algunos resultados a partir de una
-sola fotografía: grado de arrugas (0–5, al estilo de Lemperle), profundidad estimada por el sombreado, «tipo
-probable» e intensidad de las ojeras, grados capilares orientativos (BASP, Norwood, Ludwig, Sinclair),
+sola fotografía: grado de arrugas (0–5, al estilo de Lemperle), profundidad estimada por el sombreado, diferencia
+de color de las ojeras frente a la mejilla, grados capilares orientativos (BASP, Norwood, Ludwig, Sinclair),
 hallazgos de la piel (zonas oscuras, trazos rojizos o azulados, textura irregular), escalas y tipo facial
 calculados y frases del informe del paciente basadas en esos grados. Estos resultados:
 

@@ -34,8 +34,8 @@ color **in the image**, as support for the professional. It must not be used to 
 diseases, nor as the sole basis to indicate, choose or adjust a treatment.
 
 **Indicative automatic results.** The app automatically computes some results from a single photograph:
-wrinkle grade (0–5, Lemperle-style), depth estimated from shading, «probable type» and intensity of dark
-circles, indicative hair grades (BASP, Norwood, Ludwig, Sinclair), skin findings (dark areas, reddish or
+wrinkle grade (0–5, Lemperle-style), depth estimated from shading, colour difference of dark
+circles against the cheek, indicative hair grades (BASP, Norwood, Ludwig, Sinclair), skin findings (dark areas, reddish or
 bluish streaks, irregular texture), computed scales and facial type, and patient-report phrases based on
 those grades. These results:
 

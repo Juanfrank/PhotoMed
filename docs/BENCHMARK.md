@@ -286,6 +286,8 @@ valorables, sin gafas de sol ni fotos demasiado oscuras). Prueba: `DarkCircleAud
   pesa más que la ojera. El ΔE y el «tipo probable» (casi siempre «vascular») no se corresponden con lo que se ve.
 - Lectura: la diferencia de color con la mejilla es una medida válida para **comparar la misma persona en fotos
   tomadas igual** (antes/después con la misma luz), no para decidir si hay ojera en una foto suelta.
+- Desde 2.83 la app ya no muestra el «tipo probable» (vascular, pigmentaria, estructural) ni la intensidad 0–4 de la
+  ojera; quedan ΔL*, ΔE*ab, ITA y el área frente a la mejilla.
 
 ## 2. Puntos anatómicos y proporciones: AFW (300-W)
 

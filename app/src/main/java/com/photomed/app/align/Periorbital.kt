@@ -14,8 +14,8 @@ import kotlin.math.roundToInt
  *   iluminación lateral (antes se comparaba con un punto fijo de la mejilla, a veces en otra luz). La
  *   colorimetría clínica mide lo mismo: ΔL* y ΔE*ab de la zona periocular frente a la mejilla. El
  *   contorno es el de la zona oscura (mediana entre columnas), no un polígono fijo; las gafas, el pelo
- *   y el fondo (segmentación) la cortan. Tipo probable (Huang et al.): pigmentaria, vascular o
- *   estructural (sombra, p. ej. de una bolsa), e intensidad 0–4 por ΔE*ab.
+ *   y el fondo (segmentación) la cortan. Sin «tipo probable» ni intensidad: no se correspondían con lo que se
+ *   ve (auditoría a ciegas, docs/BENCHMARK.md); quedan ΔL*, ΔE*ab, ITA y área para comparar fotos tomadas igual.
  * - **Bolsa** (pseudohernia de la grasa orbitaria): relieve convexo bajo el párpado. En el perfil, un
  *   claro (la bolsa recibe la luz) y debajo un surco (su borde inferior) con piel más clara bajo él. Se
  *   acepta si el surco aparece en la mayoría de las columnas y forma una curva suave casi paralela al
@@ -215,11 +215,10 @@ object Periorbital {
                 val cl = m.lab?.let { LineMeasure.meanLab(it, refPoly) }
                 val base = if (rl != null && cl != null) LineMeasure.darkCircle(name, rl, cl, LineMeasure.area(polyImg), s)
                     else LineMetrics(name, areaMm2 = LineMeasure.area(polyImg) * s.first * s.first, deltaL = dls.average().toFloat(), scale = s.second)
-                val de = base.deltaE ?: base.deltaL ?: 0f
-                val grade = when { de < 3f -> 0; de < 6f -> 1; de < 9f -> 2; de < 12f -> 3; else -> 4 }
-                // con bolsa y la parte más oscura en su surco: estructural (sombra de la bolsa)
-                val shadow = bag != null && base.type?.startsWith("estructural") == true
-                base.copy(grade = grade, type = (if (shadow) "estructural (sombra de la bolsa)" else base.type ?: "—") + " · intensidad $grade/4")
+                // sin «tipo probable» ni intensidad 0–4: en la auditoría a ciegas (docs/BENCHMARK.md, 2.82) no se
+                // correspondían con lo que se ve; quedan las medidas de color frente a la mejilla, para comparar
+                // fotos de la misma persona tomadas igual
+                base.copy(grade = null, type = null)
             }
             val guides = sc?.let { s ->
                 val mm = s.first / wf

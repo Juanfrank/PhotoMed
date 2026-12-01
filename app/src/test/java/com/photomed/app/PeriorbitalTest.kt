@@ -56,7 +56,8 @@ class PeriorbitalTest {
         assertTrue("borde a $bottom px", bottom in 32f..46f)
         val m = dc[0].metrics!!
         assertTrue("ΔL* ${m.deltaL}", m.deltaL!! in 6f..10f)
-        assertTrue(m.type!!.contains("intensidad")); assertTrue(m.grade!! >= 2)
+        // sin «tipo probable» ni intensidad (auditoría a ciegas, 2.83): solo las medidas de color
+        assertTrue(m.type == null && m.grade == null); assertTrue(m.deltaE != null || m.deltaL != null)
         // la montura de unas gafas (segmentación: accesorio) corta la zona
         val glasses = FaceLabels(w, w, ByteArray(w * w) { i -> if (i / w in lidY + 20..lidY + 26) FaceLabels.OTHER.toByte() else FaceLabels.FACE_SKIN.toByte() })
         val cut = run(image(dark = 8f), glasses).filter { it.layer == AnnotLayer.DARK_CIRCLES }
