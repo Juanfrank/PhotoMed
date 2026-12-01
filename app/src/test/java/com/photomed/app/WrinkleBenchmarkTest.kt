@@ -124,13 +124,19 @@ class WrinkleBenchmarkTest {
         val T = com.photomed.app.align.WrinkleTuning
         T.paperTexture = true; T.freeSigma = 0.06f; T.textureW = 0f; T.extend = false; T.strongCapK = 1f
         T.cheekDist = 0.07f; T.cheekAgree = 0.85f; T.cheekLen = 0.06f; T.freeBias = T.freeBias + ("surcos" to 0.6f)
-        T.apply(com.photomed.app.align.WrinkleTuning.Level.BALANCED)
+        T.apply(com.photomed.app.align.WrinkleTuning.Level.BALANCED); T.posW = 0f
+        T.posSigma = mapOf("frente" to 0.3f, "ceño" to 0.1f, "patas" to 0.08f, "surcos" to 0.04f, "infraorbital" to 0.07f, "perioral" to 0.05f)
     }
 
     private val EXPERIMENTS: Map<String, () -> Unit> = linkedMapOf(
         "base" to { val T = com.photomed.app.align.WrinkleTuning; T.cheeks = false; T.extend = false; T.foreheadAgree = 0.8f; T.infraCap = 3
             T.freeBias = T.freeBias + ("frente" to 1.0f) },
         "actual" to { },
+        "P05" to { com.photomed.app.align.WrinkleTuning.posW = 0.5f },
+        "P1" to { com.photomed.app.align.WrinkleTuning.posW = 1f },
+        "P2" to { com.photomed.app.align.WrinkleTuning.posW = 2f },
+        "P1w" to { val T = com.photomed.app.align.WrinkleTuning; T.posW = 1f; T.posSigma = T.posSigma + ("patas" to 0.15f) + ("frente" to 0.4f) },
+        "P2w" to { val T = com.photomed.app.align.WrinkleTuning; T.posW = 2f; T.posSigma = T.posSigma + ("patas" to 0.15f) + ("frente" to 0.4f) },
         "sin_simetria" to { com.photomed.app.align.WrinkleTuning.symRelax = 1f },
         "S08" to { com.photomed.app.align.WrinkleTuning.symRelax = 0.8f },
         "S065" to { com.photomed.app.align.WrinkleTuning.symRelax = 0.65f },

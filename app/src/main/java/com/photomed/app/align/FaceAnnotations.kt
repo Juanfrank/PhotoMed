@@ -420,12 +420,31 @@ object FaceAnnotations {
                 if (skin?.invoke(q) != false) { sum += t[x, y]; n++ }
             }
             if (n > 0) (sum / n).toFloat() else 0f } ?: 0f
+        // peso por posición dentro de cada zona (anatomía, no aprendido): dónde suele estar cada tipo de línea
+        val canthi = listOf(mesh[33], mesh[263]); val lids = listOf(mesh[145], mesh[374])
+        val alae = listOf(mesh[129] to mesh[61], mesh[358] to mesh[291])
+        fun gs(d: Float, s: Float) = kotlin.math.exp(-(d * d) / (2 * s * s))
+        fun segD(q: Pt, a: Pt, b: Pt): Float {
+            val vx = b.x - a.x; val vy = b.y - a.y; val l2 = (vx * vx + vy * vy).coerceAtLeast(1e-9f)
+            val t = (((q.x - a.x) * vx + (q.y - a.y) * vy) / l2).coerceIn(0f, 1f)
+            return hypot(q.x - (a.x + vx * t), q.y - (a.y + vy * t))
+        }
+        fun prior(region: String, q: Pt): Float = when (region) {
+            "frente" -> gs(proj(q, mid).first, WrinkleTuning.posSigma["frente"]!! * faceW)          // más en el centro de la frente
+            "ceño" -> gs(proj(q, mid).first, WrinkleTuning.posSigma["ceño"]!! * faceW)              // junto a la línea media
+            "patas" -> gs(canthi.minOf { dist(q, it) } - 0.12f * faceW, WrinkleTuning.posSigma["patas"]!! * faceW)   // a ~1 cm del canto
+            "surcos" -> gs(alae.minOf { segD(q, it.first, it.second) }, WrinkleTuning.posSigma["surcos"]!! * faceW) // junto al eje ala–comisura
+            "infraorbital" -> gs(lids.minOf { dist(q, along(it, 0f, -0.05f * faceW)) }, WrinkleTuning.posSigma["infraorbital"]!! * faceW)
+            "perioral" -> gs(segD(q, mesh[61], mesh[291]), WrinkleTuning.posSigma["perioral"]!! * faceW)     // junto a los labios
+            else -> 1f
+        }
         fun scoreOf(r: RidgeTracker.Result, region: String, dir: Pt?): Float {
             val (ms, mc) = regionMin(region)
             val f = WrinkleField.Features(r.contrast, r.strength, LineMeasure.length(r.points) / faceW,
                 dir?.let { WrinkleField.agreement(r.points, it) } ?: 1f, WrinkleField.straightness(r.points),
                 tex?.let { WrinkleField.textureRatio(it, r.points, texBg) } ?: 1f)
-            return WrinkleField.score(f, ms * WrinkleTuning.k, mc * WrinkleTuning.kc)
+            val pos = if (WrinkleTuning.posW == 0f) 0f else WrinkleTuning.posW * (r.points.map { prior(region, it) }.average().toFloat() - 1f)
+            return WrinkleField.score(f, ms * WrinkleTuning.k, mc * WrinkleTuning.kc) + pos
         }
         fun accepted(r: RidgeTracker.Result, region: String, dir: Pt?) = scoreOf(r, region, dir) > WrinkleTuning.scoreT
         /** Candidatos libres: más exigentes donde hay bordes que se confunden (pelo y cejas, labios). */
@@ -1489,6 +1508,9 @@ object WrinkleTuning {
     /** Frente: acuerdo mínimo con la horizontal de los candidatos libres. Infraorbitarias: tope por lado. */
     /** Surco contralateral: factor de los umbrales al buscar el de un lado cuando el del otro sí se halló (1 = sin simetría). */
     @Volatile var symRelax = 0.65f
+    /** Peso de la posición dentro de la zona en la puntuación (0 = sin usar) y anchura de cada zona (fracción de la cara). */
+    @Volatile var posW = 0f
+    @Volatile var posSigma: Map<String, Float> = mapOf("frente" to 0.3f, "ceño" to 0.1f, "patas" to 0.08f, "surcos" to 0.04f, "infraorbital" to 0.07f, "perioral" to 0.05f)
     @Volatile var foreheadAgree = 0.8f
     @Volatile var infraCap = 3
     /** Exigencia extra (puntuación) para los candidatos libres por zona. */
@@ -1522,6 +1544,6 @@ object WrinkleTuning {
     }.getOrDefault(Level.BALANCED))
 
     /** Clave para las cachés del análisis (cambia con la sensibilidad). */
-    val key: String get() = "$k|$kc|$capK|$scoreT|$free|$flat|$textureW|$freeSigma|$paperTexture|$cheeks|$cheekDist|$cheekAgree|$cheekLen|$foreheadAgree|$infraCap|${freeBias["frente"]}|${freeBias["surcos"]}|$extend|$strongCapK"
+    val key: String get() = "$k|$kc|$capK|$scoreT|$free|$flat|$textureW|$freeSigma|$paperTexture|$cheeks|$cheekDist|$cheekAgree|$cheekLen|$foreheadAgree|$infraCap|${freeBias["frente"]}|${freeBias["surcos"]}|$extend|$strongCapK|$symRelax|$posW"
     fun cap(n: Int) = (n * capK).toInt().coerceAtLeast(1)
 }

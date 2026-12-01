@@ -247,6 +247,26 @@ Total (6 regiones), partición de prueba: F1 0,548 → 0,554 (P 0,626 → 0,624,
 fotos no usadas para calibrar (en la calibración no pierde nada; en la prueba, 1,8 puntos en nasogenianos). Queda
 de serie en la sensibilidad equilibrada (0,65), en la exhaustiva con 0,5 y desactivada en la conservadora.
 
+### Peso por posición dentro de cada zona (probado, desactivado)
+
+El motor ya usa la posición y el ángulo por zona: cada zona se define con la malla (cejas, cantos, nariz, boca) y
+cada una tiene su dirección esperada (frente horizontal siguiendo el arco de las cejas, ceño vertical, patas de gallo
+en abanico desde el canto, surcos a lo largo del eje ala–comisura). Se probó además un **peso gradual por posición
+dentro de la zona**, construido con la anatomía (no con las marcas de FFHQ-Wrinkle, que son de uso no comercial):
+centro de la frente, línea media del ceño, ~1 cm del canto en las patas de gallo, eje ala–comisura, bajo el párpado
+inferior y junto a los labios (`WrinkleTuning.posW`, `posSigma`). Muestra de calibración, total 6 regiones:
+
+| Variante | Precisión | Exhaustividad | F1 |
+|---|---|---|---|
+| Sin peso (de serie) | 0,611 | 0,503 | 0,551 |
+| Premio y castigo (peso 0,5–2) | 0,583–0,594 | 0,508–0,513 | 0,546–0,548 |
+| Solo castigo fuera del sitio típico (peso 1) | 0,621 | 0,496 | 0,551 |
+| Solo castigo (peso 2) | **0,629** | 0,491 | 0,551 |
+
+No mejora el F1: cambia exhaustividad por precisión, la misma frontera que la sensibilidad. La posición ya está
+recogida por la geometría de cada zona; queda implementado y desactivado (`posW = 0`). Los nasogenianos no cambian
+(se buscan en su pasillo, no por esta puntuación).
+
 ## 2. Puntos anatómicos y proporciones: AFW (300-W)
 
 - **Datos**: AFW de [300-W (iBUG)](https://ibug.doc.ic.ac.uk/resources/300-W/): 337 caras con **68 puntos
