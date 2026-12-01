@@ -15,8 +15,8 @@ android {
         applicationId = "com.photomed.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = 78
-        versionName = "2.78"
+        versionCode = 79
+        versionName = "2.79"
         // uso previsto: documentación fotográfica, sin interpretación clínica (ver docs/USO_PREVISTO.md)
         buildConfigField("boolean", "CLINICAL_INTERPRETATION", "true")
     }

@@ -157,7 +157,8 @@ object BodyPoints {
         rowAt(tipY - 0.75f * fw)?.let { (l, r) -> out[foot(side, "centro")] = Pt((l + r) / 2, tipY - 0.75f * fw) }
         // la punta de cada dedo, de izquierda a derecha de la imagen, solo con los cinco distinguidos (con
         // menos, el número de cada uno cambiaría entre cuadros)
-        if (f.toeCount == 5 && f.toes.size == 5) f.toes.sortedBy { it.x }.forEachIndexed { i, t -> out[foot(side, "dedo_${i + 1}")] = t }
+        // (en el diagrama, todas las halladas: el esqueleto anatómico asigna cada una a su dedo)
+        if (f.toeCount == 5 && f.toes.size == 5 || withValleys && f.toes.size in 1..5) f.toes.sortedBy { it.x }.forEachIndexed { i, t -> out[foot(side, "dedo_${i + 1}")] = t }
         // el fondo de cada espacio entre dedos (como los valles de la mano), con los cuatro surcos hallados: solo para el
         // diagrama y el esqueleto (aparecen y desaparecen entre cuadros: no sirven para alinear)
         if (withValleys && f.toeCount == 5 && f.toeLines.size == 4) f.toeLines.map { it.first }.sortedBy { it.x }.forEachIndexed { i, v -> out[foot(side, "valle_${i + 1}")] = v }

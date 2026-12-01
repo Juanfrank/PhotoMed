@@ -29,6 +29,7 @@ class NailsPhotosTest {
     private val root = File("src/test/resources/stock/zones")
     private val tiles = ArrayList<Bitmap>()
     private val plateTiles = ArrayList<Bitmap>()
+    private var jointsIn = 0; private var jointsAll = 0
 
     private fun mark(img: Bitmap, nails: List<Nails.Nail>, tips: List<Pair<Float, Float>>, label: String) {
         val out = img.copy(Bitmap.Config.ARGB_8888, true); val c = Canvas(out)
@@ -95,6 +96,10 @@ class NailsPhotosTest {
                 // diagrama completo del pie (como se ve en la app): esqueleto, valles, uñas
                 val zone = if ("planta" in f.name) com.photomed.app.data.Zone.FEET_PLANTAR else com.photomed.app.data.Zone.FEET_DORSAL
                 val lines = com.photomed.app.align.BodyDiagram.lines(zone, ZoneCriteria.Scene(emptyMap(), null, c, h / w.toFloat(), hi = hi))
+                // articulaciones (puntos del esqueleto) dentro de la piel del pie
+                lines.filter { it.layer == com.photomed.app.align.AnnotLayer.FINGERS && it.closed && it.filled }.forEach { l ->
+                    val cx = l.points.map { it.x }.average().toFloat() * w; val cy = l.points.map { it.y }.average().toFloat() * w
+                    jointsAll++; if (cx.toInt() in 0 until w && cy.toInt() in 0 until h && Color.red(m[cy.toInt() * w + cx.toInt()]).let { it == 2 || it == 3 }) jointsIn++ }
                 lines.forEach { l ->
                     val col = when (l.layer) { com.photomed.app.align.AnnotLayer.NAILS -> Color.MAGENTA; com.photomed.app.align.AnnotLayer.FINGERS -> Color.GREEN
                         com.photomed.app.align.AnnotLayer.BODY_POINTS -> Color.YELLOW; else -> Color.CYAN }
@@ -107,6 +112,7 @@ class NailsPhotosTest {
             rep.append("$dir/${f.nameWithoutExtension}: ${per.joinToString()}\n")
             mark(img, all, tips, "$dir ${per.joinToString()}")
         }
+        rep.append("ARTICULACIONES DEL PIE DENTRO DE LA PIEL: $jointsIn/$jointsAll\n")
         counts.forEach { (k, v) -> rep.append("RESUMEN $k: media %.1f uñas, con ≥3: %d/%d, con ≤1: %d/%d\n".format(v.average(), v.count { it >= 3 }, v.size, v.count { it <= 1 }, v.size)) }
         println(rep)
         val dir = File("build/reports/zone_criteria").apply { mkdirs() }

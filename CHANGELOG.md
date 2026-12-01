@@ -2,6 +2,16 @@
 
 Registro de cambios de cada versión, de la más reciente a la más antigua.
 
+## 2.79 — 1 de diciembre de 2026
+
+- **Esqueleto del pie construido con la anatomía**: no hay un modelo abierto de articulaciones del pie como el de la
+  mano (y no se entrena ninguno), así que se arma con las longitudes medias de cada metatarsiano y falange
+  (radiografías de 60 adultos, Patil et al., J Clin Diagn Res 2017) y se ajusta a cada pie: escala por el ancho del
+  antepié, cabezas metatarsianas en su fila más ancha con la parábola metatarsal, metatarsianos en abanico y, en
+  cada dedo, las interfalángicas por la longitud de sus falanges hasta su punta (la detectada o, si falta, la
+  anatómica, marcada como estimada). Usa también las puntas halladas aunque no sean cinco. En las fotos de prueba,
+  83 % de las articulaciones dentro de la piel del pie (antes 80 %).
+
 ## 2.78 — 30 de noviembre de 2026
 
 - **Areolas** (antes llamadas «pezones»): el detector halla la areola y marca su centro, no el pezón; las medidas
