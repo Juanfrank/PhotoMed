@@ -2,6 +2,14 @@
 
 Registro de cambios de cada versión, de la más reciente a la más antigua.
 
+## 2.81 — 1 de diciembre de 2026
+
+- **Surcos por simetría**: el nasogeniano, la marioneta y el valle lagrimal son bilaterales; si se halla el de un lado
+  y no el del otro, el del otro se busca de nuevo con un umbral menor. Medido con fotos marcadas a mano
+  (FFHQ-Wrinkle, partición de prueba del artículo): nasogenianos, exhaustividad 0,38 → 0,42 y F1 0,49 → 0,52, con la
+  precisión casi igual (0,69 → 0,68). Sensibilidad equilibrada (de serie) con factor 0,65; exhaustiva, 0,5;
+  conservadora, sin cambio.
+
 ## 2.80 — 1 de diciembre de 2026
 
 - **Areolas en la toma de mamas, por su color**: en un primer plano la areola es una mancha grande, más oscura y más

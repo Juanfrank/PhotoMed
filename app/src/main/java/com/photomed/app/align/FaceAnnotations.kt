@@ -270,7 +270,7 @@ object FaceAnnotations {
             else { q: Pt -> (skinLab?.invoke(q) ?: true) && !hair[q] }
         val sc = scaleOf(mesh, extras)
         // un surco por núcleo (independientes; mismo orden que en serie)
-        val folds = Par.map(FOLD_CORRIDORS.withIndex().toList()) { (i, corridor) -> run foldOne@{
+        fun trackFold(i: Int, corridor: Pair<String, IntArray>, relax: Float): AnnotLine? = run foldOne@{
             val (name, idx) = corridor
             val label = "${name.replaceFirstChar { it.uppercase() }} ${if (i % 2 == 0) "derecho" else "izquierdo"}"
             val full = curve(*idx.map { mesh[it] }.toTypedArray(), perSeg = 6)
@@ -284,8 +284,8 @@ object FaceAnnotations {
             val naso = name == "nasogeniano"
             // nasogeniano más sensible (umbrales menores): es el surco clínico de referencia
             RidgeTracker.track(lum, axis, corridorHalf(name) * faceW, stations = if (axis === full) 28 else 20, skin = skin,
-                minStrength = if (naso) NASO_MIN_STRENGTH else RidgeTracker.MIN_STRENGTH,
-                minContrast = if (naso) NASO_MIN_CONTRAST else RidgeTracker.MIN_CONTRAST,
+                minStrength = relax * (if (naso) NASO_MIN_STRENGTH else RidgeTracker.MIN_STRENGTH),
+                minContrast = relax * (if (naso) NASO_MIN_CONTRAST else RidgeTracker.MIN_CONTRAST),
                 anchorStart = naso)?.let { r ->
                 // sin colas sobre el vello (el trazado se mueve a los lados del eje)
                 val pts0 = hair?.let { offHair(r.points, it, fromStart = name == "nasogeniano") } ?: r.points
@@ -297,7 +297,13 @@ object FaceAnnotations {
                 AnnotLine(AnnotLayer.FOLDS, pts, false,
                     metrics = sc?.let { LineMeasure.line(label, pts, lum, it, halfMm = if (name == "nasogeniano") 5f else 4f, relief = extras?.relief).copy(note = note) })
             }
-        } }.filterNotNull()
+        }
+        val found = Par.map(FOLD_CORRIDORS.withIndex().toList()) { (i, corridor) -> trackFold(i, corridor, 1f) }.toMutableList()
+        // simetría: los surcos son bilaterales; si se halló el de un lado y no el del otro, el del otro se busca con un
+        // umbral menor (el contralateral confirma que el surco existe)
+        if (WrinkleTuning.symRelax < 1f) for (i in found.indices) if (found[i] == null && found[i xor 1] != null)
+            found[i] = trackFold(i, FOLD_CORRIDORS[i], WrinkleTuning.symRelax)
+        val folds = found.filterNotNull()
         return folds + wrinkles(mesh, lum, labels, faceW, lab, extras, existing = folds)
     }
 
@@ -1481,6 +1487,8 @@ object WrinkleTuning {
     @Volatile var cheekAgree = 0.85f
     @Volatile var cheekLen = 0.06f
     /** Frente: acuerdo mínimo con la horizontal de los candidatos libres. Infraorbitarias: tope por lado. */
+    /** Surco contralateral: factor de los umbrales al buscar el de un lado cuando el del otro sí se halló (1 = sin simetría). */
+    @Volatile var symRelax = 0.65f
     @Volatile var foreheadAgree = 0.8f
     @Volatile var infraCap = 3
     /** Exigencia extra (puntuación) para los candidatos libres por zona. */
@@ -1502,9 +1510,9 @@ object WrinkleTuning {
         cheeks = extra; foreheadAgree = if (extra) 0.9f else 0.8f; infraCap = if (extra) 5 else 3
         freeBias = freeBias + ("frente" to (if (extra) 0.6f else 1.0f))
         when (level) {
-            Level.CONSERVATIVE -> { k = 1.15f; kc = 1.1f; capK = 0.8f; scoreT = 0.6f }
-            Level.BALANCED -> { k = 1f; kc = 1f; capK = 1f; scoreT = 0f }
-            Level.EXHAUSTIVE -> { k = 0.85f; kc = 0.92f; capK = 1.3f; scoreT = -0.3f }
+            Level.CONSERVATIVE -> { k = 1.15f; kc = 1.1f; capK = 0.8f; scoreT = 0.6f; symRelax = 1f }
+            Level.BALANCED -> { k = 1f; kc = 1f; capK = 1f; scoreT = 0f; symRelax = 0.65f }
+            Level.EXHAUSTIVE -> { k = 0.85f; kc = 0.92f; capK = 1.3f; scoreT = -0.3f; symRelax = 0.5f }
         }
     }
 

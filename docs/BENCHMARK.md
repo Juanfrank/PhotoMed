@@ -228,6 +228,25 @@ pasan al nivel **exhaustiva**:
 Subir la exhaustividad manteniendo la precisión requiere un criterio aprendido de datos anotados (el
 modelo de la recomendación 5); sin entrenamiento, el límite está en este equilibrio.
 
+### Simetría de los surcos (versión 2.81)
+
+Al revisar las superposiciones, el fallo más frecuente de los surcos era trazar solo uno de los dos lados: el
+nasogeniano (y la marioneta, el valle lagrimal) se busca en cada lado por separado, con su umbral, y en un lado más
+tenue o en sombra no llegaba. Como son bilaterales, ahora, si se halla el de un lado y no el del otro, el del otro se
+busca de nuevo con los umbrales del rastreador multiplicados por un factor (`WrinkleTuning.symRelax`). Calibrado con
+la muestra aleatoria y confirmado una sola vez con la partición de prueba del artículo:
+
+| Nasogenianos | Muestra de calibración (P / R / F1) | Partición de prueba (P / R / F1) |
+|---|---|---|
+| Sin simetría (2.80) | 0,695 / 0,372 / 0,484 | 0,693 / 0,382 / 0,493 |
+| **Factor 0,65 (equilibrada)** | 0,696 / 0,409 / 0,515 | 0,675 / **0,418** / **0,517** |
+| Factor 0,5 (exhaustiva) | 0,680 / 0,425 / 0,523 | 0,665 / 0,425 / 0,518 |
+
+Total (6 regiones), partición de prueba: F1 0,548 → 0,554 (P 0,626 → 0,624, R 0,487 → 0,499); F1 estricto 0,295 →
+0,299. Es la primera idea sin entrenamiento que sube la exhaustividad de los surcos sin perder apenas precisión en
+fotos no usadas para calibrar (en la calibración no pierde nada; en la prueba, 1,8 puntos en nasogenianos). Queda
+de serie en la sensibilidad equilibrada (0,65), en la exhaustiva con 0,5 y desactivada en la conservadora.
+
 ## 2. Puntos anatómicos y proporciones: AFW (300-W)
 
 - **Datos**: AFW de [300-W (iBUG)](https://ibug.doc.ic.ac.uk/resources/300-W/): 337 caras con **68 puntos

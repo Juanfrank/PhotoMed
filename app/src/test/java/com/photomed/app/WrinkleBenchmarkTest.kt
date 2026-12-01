@@ -131,6 +131,11 @@ class WrinkleBenchmarkTest {
         "base" to { val T = com.photomed.app.align.WrinkleTuning; T.cheeks = false; T.extend = false; T.foreheadAgree = 0.8f; T.infraCap = 3
             T.freeBias = T.freeBias + ("frente" to 1.0f) },
         "actual" to { },
+        "sin_simetria" to { com.photomed.app.align.WrinkleTuning.symRelax = 1f },
+        "S08" to { com.photomed.app.align.WrinkleTuning.symRelax = 0.8f },
+        "S065" to { com.photomed.app.align.WrinkleTuning.symRelax = 0.65f },
+        "S05" to { com.photomed.app.align.WrinkleTuning.symRelax = 0.5f },
+        "S035" to { com.photomed.app.align.WrinkleTuning.symRelax = 0.35f },
         "nivel_conservadora" to { com.photomed.app.align.WrinkleTuning.apply(com.photomed.app.align.WrinkleTuning.Level.CONSERVATIVE) },
         "nivel_exhaustiva" to { com.photomed.app.align.WrinkleTuning.apply(com.photomed.app.align.WrinkleTuning.Level.EXHAUSTIVE) },
         "solo_frente" to { val T = com.photomed.app.align.WrinkleTuning; T.cheeks = false; T.infraCap = 3 },
