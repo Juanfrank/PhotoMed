@@ -2,6 +2,15 @@
 
 Registro de cambios de cada versión, de la más reciente a la más antigua.
 
+## 2.80 — 1 de diciembre de 2026
+
+- **Areolas en la toma de mamas, por su color**: en un primer plano la areola es una mancha grande, más oscura y más
+  roja que la piel de alrededor (en fotos clínicas, −11 de L* y +6 de a* de mediana). Un detector nuevo la busca así,
+  a escala de areola, y empareja las dos por simetría; si hay ropa en el centro del tronco (bikini, sujetador), no
+  marca nada. Evaluado con 28 fotos clínicas de tórax de Wikimedia Commons marcadas a mano: 19 dentro de la areola
+  (antes 4); con el pecho tapado, 1 pareja falsa de 6 (antes 6 de 6). El detector de cuerpo entero sigue para las
+  demás tomas.
+
 ## 2.79 — 1 de diciembre de 2026
 
 - **Esqueleto del pie construido con la anatomía**: no hay un modelo abierto de articulaciones del pie como el de la

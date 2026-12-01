@@ -42,6 +42,16 @@ object TorsoMarks {
     private val L = Landmarks
 
     fun of(guide: GuideType, c: ZoneCriteria.Classes, pose: Map<String, Pt>, hi: ZoneCriteria.Hi?): Map<String, Pt> {
+        // toma de mamas (primer plano): las areolas por su color ([AreolaCloseup]); lo demás, como siempre
+        if (guide == GuideType.BREASTS) {
+            val rest = ofBody(guide, c, pose, hi).filterKeys { it != NIPPLE_A && it != NIPPLE_B }
+            val ar = runCatching { AreolaCloseup.find(c, hi) }.getOrNull() ?: return ofBody(guide, c, pose, hi)
+            return rest + mapOf(NIPPLE_A to ar.first, NIPPLE_B to ar.second)
+        }
+        return ofBody(guide, c, pose, hi)
+    }
+
+    private fun ofBody(guide: GuideType, c: ZoneCriteria.Classes, pose: Map<String, Pt>, hi: ZoneCriteria.Hi?): Map<String, Pt> {
         val sl = pose[L.SHOULDER_L]; val sr = pose[L.SHOULDER_R]; val hl = pose[L.HIP_L]; val hr = pose[L.HIP_R]
         // primer plano sin hombros ni caderas (abdomen, tórax): pezones y ombligo solo por la piel
         if (sl == null || sr == null || hl == null || hr == null)
@@ -134,12 +144,6 @@ object TorsoMarks {
         if (rows.size < 10) return emptyMap()
         val swW = if (sw != null) sw * k0 * sc else rows.map { (it.third - it.second).toFloat() }.sorted()[rows.size / 2]
         val cands = candidates(lab, skin, w, h, swW)
-        // areolas: también manchas grandes (en un primer plano de mamas la areola mide ≈ 10–15 % del ancho del tórax);
-        // solo para emparejar areolas, no para el ombligo (ahí las grandes se confunden con el vientre en sombra)
-        val areolaCands = (cands + candidates(lab, skin, w, h, swW, LARGE_SCALES)).let { all ->
-            val keep = ArrayList<Blob>()
-            for (b in all.sortedByDescending { it.score }) if (keep.none { hypot(it.x - b.x, it.y - b.y) <= 1.2f * max(it.r, b.r) }) keep += b
-            keep }
         val out = HashMap<String, Pt>()
         var navel: Blob? = null
         if (ms != null && mh != null && sw != null) {
@@ -153,7 +157,7 @@ object TorsoMarks {
                 .maxByOrNull { (it.score * it.r.pow(0.3f) - 0.5f * max(0f, it.red)) * (1f - abs(lat(it)) / (0.4f * swW)) }
             // pareja en el eje del tronco (vale con el tronco inclinado): a la misma altura del eje, uno a cada lado y
             // simétricos respecto de la línea media; la ventana anatómica deja bajar el contraste mínimo
-            val win = areolaCands.filter { t(it) in 0.1f..0.55f && abs(lat(it)) in 0.1f * swW..0.5f * swW && it.score >= POSE_NIPPLE_MIN }
+            val win = cands.filter { t(it) in 0.1f..0.55f && abs(lat(it)) in 0.1f * swW..0.5f * swW && it.score >= POSE_NIPPLE_MIN }
             var best: Triple<Float, Blob, Blob>? = null
             for (i in win.indices) for (j in i + 1 until win.size) {
                 val p = win[i]; val q = win[j]
@@ -174,7 +178,7 @@ object TorsoMarks {
             val top = rows.first().first; val bot = rows.last().first
             navel = cands.filter { (mid == null || abs(it.x - mid) < 0.12f * swW) && it.y > top + 0.2f * (bot - top) && it.score >= NAVEL_MIN }
                 .maxByOrNull { it.score * it.r.pow(0.3f) - 0.5f * max(0f, it.red) }
-            pair(areolaCands, swW, mid, navel)?.let { (l, r) -> out[NIPPLE_A] = toPt(l.x, l.y); out[NIPPLE_B] = toPt(r.x, r.y) }
+            pair(cands, swW, mid, navel)?.let { (l, r) -> out[NIPPLE_A] = toPt(l.x, l.y); out[NIPPLE_B] = toPt(r.x, r.y) }
         }
         navel?.let { out[NAVEL] = toPt(it.x, it.y) }
         return out
@@ -182,8 +186,6 @@ object TorsoMarks {
 
     /** Radios de búsqueda (fracción del ancho del tronco): de la mancha pequeña a la areola entera de cuerpo entero. */
     private val SCALES = floatArrayOf(0.012f, 0.02f, 0.03f)
-    /** Radios de las areolas de un primer plano (fracción del ancho del tórax). */
-    private val LARGE_SCALES = floatArrayOf(0.045f, 0.065f)
     const val SEP_MAX = 0.9f
 
     /** Pezones: contraste (L*) y exceso de rojo (a*) mínimos de cada uno. */
@@ -219,9 +221,9 @@ object TorsoMarks {
      * Manchas redondas más oscuras que la piel en las ocho direcciones (a 1,9 radios; el mínimo de las ocho), con la
      * piel alrededor en todas, a tres escalas (1,2 %, 2 % y 3 % del ancho del tronco); máximos locales, sin repetir.
      */
-    fun candidates(lab: LabImage, skin: BooleanArray, w: Int, h: Int, sw: Float, scales: FloatArray = SCALES): List<Blob> {
+    fun candidates(lab: LabImage, skin: BooleanArray, w: Int, h: Int, sw: Float): List<Blob> {
         val all = ArrayList<Blob>()
-        for (f in scales) {
+        for (f in SCALES) {
             val r = max(1.5f, f * sw); val sg = max(0.8f, 0.6f * r)
             val lb = SkinLesions.blurNorm(lab.l, skin, w, h, sg); val ab = SkinLesions.blurNorm(lab.a, skin, w, h, sg)
             val dirs = (0 until 8).map { val t = it * Math.PI / 4; Math.round(1.9f * r * cos(t).toFloat()) to Math.round(1.9f * r * sin(t).toFloat()) }
