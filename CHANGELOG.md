@@ -2,6 +2,13 @@
 
 Registro de cambios de cada versión, de la más reciente a la más antigua.
 
+## 2.82 — 1 de diciembre de 2026
+
+- **Ojeras más fiables**: la zona empieza por debajo de las pestañas inferiores (el borde del párpado y el delineador
+  daban falsas ojeras), no se valoran ojos cerrados o mirando hacia abajo y el oscurecimiento mínimo sube de 4 a 6 L*.
+  Auditoría con 35 caras valoradas a ciegas: ojeras marcadas en caras sin ojera, de 11 de 15 a 7 de 15 (con ojera,
+  de 15 a 13 de 20). La medida sigue siendo útil sobre todo para comparar fotos de la misma persona tomadas igual.
+
 ## 2.81 — 1 de diciembre de 2026
 
 - **Surcos por simetría**: el nasogeniano, la marioneta y el valle lagrimal son bilaterales; si se halla el de un lado

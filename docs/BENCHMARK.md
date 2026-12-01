@@ -267,6 +267,26 @@ No mejora el F1: cambia exhaustividad por precisión, la misma frontera que la s
 recogida por la geometría de cada zona; queda implementado y desactivado (`posW = 0`). Los nasogenianos no cambian
 (se buscan en su pasillo, no por esta puntuación).
 
+### Ojeras: auditoría con valoración a ciegas (versión 2.82)
+
+No hay un conjunto público con ojeras marcadas a mano. Se pasaron 40 caras de FFHQ (uso no comercial, solo
+evaluación) por el motor y se valoró a ciegas cada cara antes de ver el resultado (sin ojera / leve / marcada; 35
+valorables, sin gafas de sol ni fotos demasiado oscuras). Prueba: `DarkCircleAuditTest` (hojas en
+`build/reports/ojeras/`).
+
+| | Caras con ojera (20) | Caras sin ojera (15) |
+|---|---|---|
+| 2.81: la app marca ojera | 15 | **11** |
+| 2.82: desde debajo de las pestañas, sin ojos cerrados, umbral 6 L* | 13 | 7 |
+
+- La app marcaba ojera en casi todas las caras: el borde del párpado, las pestañas inferiores y el delineador entraban
+  en la zona, y los ojos cerrados o mirando hacia abajo daban «ojeras» de pestañas.
+- Ningún rasgo colorimétrico simple separa las caras valoradas con y sin ojera en estas fotos (AUC 0,48–0,56 para ΔL*,
+  Δa*, Δb*, ΔC* y L* relativo, ojo bajo el párpado frente al pómulo): con luz no controlada la sombra de la órbita
+  pesa más que la ojera. El ΔE y el «tipo probable» (casi siempre «vascular») no se corresponden con lo que se ve.
+- Lectura: la diferencia de color con la mejilla es una medida válida para **comparar la misma persona en fotos
+  tomadas igual** (antes/después con la misma luz), no para decidir si hay ojera en una foto suelta.
+
 ## 2. Puntos anatómicos y proporciones: AFW (300-W)
 
 - **Datos**: AFW de [300-W (iBUG)](https://ibug.doc.ic.ac.uk/resources/300-W/): 337 caras con **68 puntos

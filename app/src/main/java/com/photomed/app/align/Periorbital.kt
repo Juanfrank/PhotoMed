@@ -34,7 +34,13 @@ object Periorbital {
     private const val BAG0 = 0.035f; private const val BAG1 = 0.15f
 
     /** Umbral de oscurecimiento de la ojera (L*). */
-    const val DARK_DL = 4f
+    @Volatile var DARK_DL = 6f
+    /** La ojera se busca desde esta distancia al borde del párpado (fracción del ancho de la cara): por encima están las
+     *  pestañas inferiores, el borde del párpado y el delineador, más oscuros que la piel aunque no haya ojera. */
+    @Volatile var DC_T0 = 0.025f
+    /** Apertura mínima del ojo (alto / ancho de la hendidura): con el ojo cerrado o mirando hacia abajo, las pestañas
+     *  tapan el borde y la zona no se puede valorar. */
+    @Volatile var OPEN_MIN = 0.18f
 
     class Maps(val fine: GrayImage, val broad: GrayImage, val lab: LabImage?)
 
@@ -167,11 +173,15 @@ object Periorbital {
 
         // --- ojera ---
         val tEnd = (T1 * fpx).roundToInt() - t0
+        val s0 = ((DC_T0 * fpx).roundToInt() - t0).coerceAtLeast(0)
+        val upperIdx = if (right) 159 else 386; val lowerIdx = if (right) 145 else 374
+        val aperture = hypot(mesh[upperIdx].x - mesh[lowerIdx].x, mesh[upperIdx].y - mesh[lowerIdx].y) * wf / en
+        if (aperture < OPEN_MIN) return out
         val ends = FloatArray(NC) { Float.NaN }; val dls = ArrayList<Float>()
         for (c in 0 until NC) {
             val ref = refs[c]; if (ref.isNaN()) continue
             var end = -1; var gap = 0; var sum = 0f; var cnt = 0
-            for (j in 0 until tEnd) {
+            for (j in s0 until tEnd) {
                 if (!cols[c].skin[j]) break
                 val d = ref - cols[c].fine[j]
                 if (d > DARK_DL) { end = j; gap = 0; sum += d; cnt++ } else { gap++; if (gap > 2) break }
@@ -180,7 +190,7 @@ object Periorbital {
         }
         val e = medFilter(ends)
         val med = e.filter { !it.isNaN() }.let { if (it.isEmpty()) Float.NaN else median(it) }
-        val deep = e.count { !it.isNaN() && it > t0 + 0.03f * fpx }
+        val deep = e.count { !it.isNaN() && it > t0 + s0 + 0.03f * fpx }
         // borde inferior suave: ajuste cuadrático robusto de la profundidad de la zona oscura
         val dfit = run {
             val idx = (0 until NC).filter { !e[it].isNaN() }
@@ -189,12 +199,13 @@ object Periorbital {
             val inl = idx.filter { abs(e[it] - f1(it.toFloat())) < 0.025f * fpx }.takeIf { it.size >= 4 } ?: idx
             quadFit(inl.map { it.toFloat() }, inl.map { e[it] })?.let { it to (inl.first()..inl.last()) }
         }
-        if (deep >= NC / 2 && dls.isNotEmpty() && dls.average() >= 4.0 && !med.isNaN() && dfit != null) {
+        if (deep >= NC / 2 && dls.isNotEmpty() && dls.average() >= DARK_DL && !med.isNaN() && dfit != null) {
             val (fitD, spanD) = dfit
             // media luna bajo el párpado (forma característica de la ojera): profundidad ajustada que se
             // cierra hacia los cantos, sin picos de columnas sueltas
-            val (poly, deepest) = crescent(lidPts, down, spanD.first - 0.5f, spanD.last + 0.5f, t0.toFloat()) { cf ->
-                fitD(cf).coerceIn(t0 + 0.02f * fpx, T1 * fpx) }
+            val top = (t0 + s0).toFloat()
+            val (poly, deepest) = crescent(lidPts, down, spanD.first - 0.5f, spanD.last + 0.5f, top) { cf ->
+                fitD(cf).coerceIn(top + 0.02f * fpx, T1 * fpx) }
             val name = "Ojera $side"
             val polyImg = poly.map(::toImg)
             val metrics = sc?.let { s ->
