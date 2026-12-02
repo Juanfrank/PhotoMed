@@ -302,7 +302,9 @@ object FaceAnnotations {
         val found = Par.map(FOLD_CORRIDORS.withIndex().toList()) { (i, corridor) -> trackFold(i, corridor, 1f) }.toMutableList()
         // simetría: los surcos son bilaterales; si se halló el de un lado y no el del otro, el del otro se busca con un
         // umbral menor (el contralateral confirma que el surco existe)
-        if (WrinkleTuning.symRelax < 1f) for (i in found.indices) if (found[i] == null && found[i xor 1] != null)
+        // (solo si el hallado es claro: un surco tenue en un lado no basta para buscar el otro con menos exigencia)
+        if (WrinkleTuning.symRelax < 1f) for (i in found.indices) if (found[i] == null &&
+            (found[i xor 1]?.metrics?.contrastL ?: 0f) >= WrinkleTuning.symMinContrast)
             found[i] = trackFold(i, FOLD_CORRIDORS[i], WrinkleTuning.symRelax)
         val folds = found.filterNotNull()
         return folds + wrinkles(mesh, lum, labels, faceW, lab, extras, existing = folds)
@@ -1540,6 +1542,8 @@ object WrinkleTuning {
     /** Frente: acuerdo mínimo con la horizontal de los candidatos libres. Infraorbitarias: tope por lado. */
     /** Surco contralateral: factor de los umbrales al buscar el de un lado cuando el del otro sí se halló (1 = sin simetría). */
     @Volatile var symRelax = 0.65f
+    /** Contraste mínimo (ΔL*) del surco hallado para buscar el contralateral con menos exigencia. */
+    @Volatile var symMinContrast = 8f
     /** Peso de la posición dentro de la zona en la puntuación (0 = sin usar) y anchura de cada zona (fracción de la cara). */
     @Volatile var posW = 0f
     @Volatile var posSigma: Map<String, Float> = mapOf("frente" to 0.3f, "ceño" to 0.1f, "patas" to 0.08f, "surcos" to 0.04f, "infraorbital" to 0.07f, "perioral" to 0.05f)

@@ -124,7 +124,7 @@ class WrinkleBenchmarkTest {
         val T = com.photomed.app.align.WrinkleTuning
         T.paperTexture = true; T.freeSigma = 0.06f; T.textureW = 0f; T.extend = false; T.strongCapK = 1f
         T.cheekDist = 0.07f; T.cheekAgree = 0.85f; T.cheekLen = 0.06f; T.freeBias = T.freeBias + ("surcos" to 0.6f)
-        T.apply(com.photomed.app.align.WrinkleTuning.Level.BALANCED); T.posW = 0f
+        T.apply(com.photomed.app.align.WrinkleTuning.Level.BALANCED); T.posW = 0f; T.symMinContrast = 8f
         T.posSigma = mapOf("frente" to 0.3f, "ceño" to 0.1f, "patas" to 0.08f, "surcos" to 0.04f, "infraorbital" to 0.07f, "perioral" to 0.05f)
     }
 
@@ -137,6 +137,10 @@ class WrinkleBenchmarkTest {
         "P2" to { com.photomed.app.align.WrinkleTuning.posW = 2f },
         "P1w" to { val T = com.photomed.app.align.WrinkleTuning; T.posW = 1f; T.posSigma = T.posSigma + ("patas" to 0.15f) + ("frente" to 0.4f) },
         "P2w" to { val T = com.photomed.app.align.WrinkleTuning; T.posW = 2f; T.posSigma = T.posSigma + ("patas" to 0.15f) + ("frente" to 0.4f) },
+        "SC0" to { com.photomed.app.align.WrinkleTuning.symMinContrast = 0f },
+        "SC6" to { com.photomed.app.align.WrinkleTuning.symMinContrast = 6f },
+        "SC8" to { com.photomed.app.align.WrinkleTuning.symMinContrast = 8f },
+        "SC10" to { com.photomed.app.align.WrinkleTuning.symMinContrast = 10f },
         "sin_simetria" to { com.photomed.app.align.WrinkleTuning.symRelax = 1f },
         "S08" to { com.photomed.app.align.WrinkleTuning.symRelax = 0.8f },
         "S065" to { com.photomed.app.align.WrinkleTuning.symRelax = 0.65f },
