@@ -16,6 +16,9 @@ Registro de cambios de cada versión, de la más reciente a la más antigua.
   buscan en las siguientes del mismo paciente con más peso (umbrales al 70 % y pasillo más ancho), y lo eliminado como
   falso positivo no se vuelve a proponer en el mismo sitio. Antes la memoria solo recordaba lo detectado por el
   análisis. La orientación de la cara se fija con la nariz, así que funciona también con fotos giradas o en espejo.
+- **Surcos por simetría, solo con un surco claro**: el contralateral se busca con menos exigencia solo si el hallado
+  tiene un contraste de al menos 8 L*; en una cara joven y lisa la simetría añadía un nasogeniano tenue. En la muestra
+  de calibración se conserva casi toda la mejora (nasogenianos, exhaustividad 0,37 → 0,40, misma precisión).
 
 ## 2.83 — 1 de diciembre de 2026
 

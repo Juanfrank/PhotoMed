@@ -242,6 +242,10 @@ la muestra aleatoria y confirmado una sola vez con la partición de prueba del a
 | **Factor 0,65 (equilibrada)** | 0,696 / 0,409 / 0,515 | 0,675 / **0,418** / **0,517** |
 | Factor 0,5 (exhaustiva) | 0,680 / 0,425 / 0,523 | 0,665 / 0,425 / 0,518 |
 
+Desde 2.84 solo si el surco hallado es claro (contraste ≥ 8 L*): en el retrato joven de control la simetría añadía un
+nasogeniano tenue. Muestra de calibración: nasogenianos P 0,695 / R 0,404 / F1 0,511 (sin simetría 0,695 / 0,372 /
+0,484). Con la regla de 2.81 tal cual: 0,696 / 0,409 / 0,515.
+
 Total (6 regiones), partición de prueba: F1 0,548 → 0,554 (P 0,626 → 0,624, R 0,487 → 0,499); F1 estricto 0,295 →
 0,299. Es la primera idea sin entrenamiento que sube la exhaustividad de los surcos sin perder apenas precisión en
 fotos no usadas para calibrar (en la calibración no pierde nada; en la prueba, 1,8 puntos en nasogenianos). Queda
