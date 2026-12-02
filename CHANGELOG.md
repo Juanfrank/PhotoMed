@@ -2,6 +2,22 @@
 
 Registro de cambios de cada versión, de la más reciente a la más antigua.
 
+## 2.85 — 2 de diciembre de 2026
+
+- **Calidad de la detección según sus revisiones** (Ajustes → Detección de arrugas): por capa, el **acierto** (de lo
+  que propuso la app, lo que usted dejó tal cual o redibujado) y lo **encontrado** (de lo que había, lo que la app halló
+  sin que lo añadiera a mano), con la sensibilidad sugerida (botón «Aplicar», desde 20 líneas revisadas) y la
+  exportación de los datos (CSV) para medir la app con sus propias fotos.
+- **Cambio entre visitas**: en la tabla de medidas de Comparar, un resumen del cambio de cada surco, arruga u ojera de la
+  primera a la última foto en que aparece (largo, ancho, profundidad y área en %, color de la ojera); el mismo surco se
+  empareja entre visitas por la memoria del paciente.
+- **Control de la luz para ojeras y surcos**: al tomar la foto, aviso si la luz de la cara es mayor, menor o llega de
+  otro lado que en la foto de referencia; en la tabla de Comparar, aviso de que las diferencias de ojeras y surcos
+  pueden deberse a la luz cuando cambió entre las fotos.
+- **Más exigencia por zona para cada paciente**: si en las fotos anteriores de un paciente usted eliminó en una capa
+  al menos 2 líneas y tantas o más de las que conservó, en esa capa solo se proponen las marcadas (contraste ≥ 6 L*).
+- **Copia de seguridad**: la memoria del paciente con sus correcciones viaja con cada foto y se restaura (prueba nueva).
+
 ## 2.84 — 2 de diciembre de 2026
 
 - **Menú contextual en la tabla de medidas** (⋮ en cada fila): redibujar el trazo **o la zona** (ojeras, bolsas: se

@@ -1013,6 +1013,22 @@ private fun CameraContent(expId: String, zone: Zone, onBack: () -> Unit, sequenc
         }
         return null
     }
+    /**
+     * Luz distinta de la de la foto de referencia (aviso, no impide disparar): ojeras (color) y surcos (contraste,
+     * profundidad) solo se comparan bien con la misma luz.
+     */
+    fun refLightHint(f: LiveFrame?): String? {
+        if (!zone.isFaceZone() || refCond.isEmpty()) return null
+        val l = f?.light ?: return null
+        val ref = refCond["LightFace"]?.toFloatOrNull()
+        if (ref != null && kotlin.math.abs(l.face - ref) > 0.15f)
+            return if (l.face > ref) tr("Más luz que en la foto de referencia: ojeras y surcos no serán comparables")
+                else tr("Menos luz que en la foto de referencia: ojeras y surcos no serán comparables")
+        val ra = refCond["LightAsymmetry"]?.toFloatOrNull(); val m = maxOf(l.leftCheek, l.rightCheek)
+        if (ra != null && m > 0f && kotlin.math.abs(kotlin.math.abs(l.leftCheek - l.rightCheek) / m - ra) > 0.15f)
+            return tr("La luz llega de otro lado que en la foto de referencia")
+        return null
+    }
     fun readyNow(e: com.photomed.app.align.MatchEval?) =
         // la expresión pedida es obligatoria (también con «casi alineada»); con protocolo, también su luz
         com.photomed.app.align.AutoCapture.ready(e, lightOk = lightIssue(live) == null, nearCapture = nearCapture, protocol = step != null,
@@ -1332,7 +1348,8 @@ private fun CameraContent(expId: String, zone: Zone, onBack: () -> Unit, sequenc
                 step.minLight?.let { tr("luz ≥ %1\$d %%", (it * 100).toInt()) },
                 if (protoRef != null) (protoRef.sourceTakenAt?.let { tr("igual a la referencia del %1\$s", formatDate(it)) } ?: tr("igual a la referencia")) else null)
             Text(tr("Exige: %1\$s", req.joinToString(" · ")), color = Color.LightGray, style = MaterialTheme.typography.labelSmall)
-            Isolated { lightIssue(live)?.let { Text(it, color = GuideTone.FAR.color, style = MaterialTheme.typography.labelMedium) } }
+            Isolated { lightIssue(live)?.let { Text(it, color = GuideTone.FAR.color, style = MaterialTheme.typography.labelMedium) }
+                ?: refLightHint(live)?.let { Text(it, color = GuideTone.CLOSE.color, style = MaterialTheme.typography.labelMedium) } }
         }
         if (expressions.size > 1 && step == null) {
             Row(

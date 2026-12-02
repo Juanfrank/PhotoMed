@@ -501,6 +501,12 @@ private fun MetricsBody(columns: List<Pair<String, List<AnnotLine>>>, layers: Se
             }
         }
     }
+    // cambio de cada surco, arruga u ojera entre la primera y la última foto en que aparece (mismo nombre: la memoria del
+    // paciente lo empareja entre visitas)
+    if (columns.size >= 2) changeSummary(ordered.map { it.key to it.value.second })?.let { lines ->
+        Text(tr("Cambio de la primera a la última foto"), style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(top = 12.dp))
+        lines.forEach { Text(it, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 2.dp)) }
+    }
     if (dismissedCount > 0 && onRestore != null) TextButton(onClick = onRestore) {
         Text(tr("Restaurar líneas eliminadas (%1\$d)", dismissedCount))
     }
@@ -642,4 +648,25 @@ private fun DeleteLineButton(name: String, photos: List<Pair<Int, String>>, size
             if (photos.size > 1) androidx.compose.material3.DropdownMenuItem(text = { Text(tr("En todas")) }, onClick = { menu = false; onDelete(null) })
         }
     }
+}
+
+
+/**
+ * Resumen del cambio de cada línea o zona entre la primera y la última foto en que aparece (porcentaje de largo, ancho,
+ * profundidad y área; diferencia de color de la ojera), las mayores primero; null si no hay ninguna en dos fotos.
+ */
+fun changeSummary(rows: List<Pair<String, List<LineMetrics?>>>, max: Int = 8): List<String>? {
+    fun pct(a: Float?, b: Float?) = if (a != null && b != null && a > 1e-3f) (b - a) / a * 100f else null
+    val out = rows.mapNotNull { (name, ms) ->
+        val a = ms.firstOrNull { it != null } ?: return@mapNotNull null; val b = ms.lastOrNull { it != null } ?: return@mapNotNull null
+        if (ms.count { it != null } < 2) return@mapNotNull null
+        val parts = listOfNotNull(
+            pct(a.lengthMm, b.lengthMm)?.let { tr("largo %1\$+.0f %%", it) to it },
+            pct(a.widthMm, b.widthMm)?.let { tr("ancho %1\$+.0f %%", it) to it },
+            pct(a.depthMm, b.depthMm)?.let { tr("profundidad %1\$+.0f %%", it) to it },
+            pct(a.areaMm2, b.areaMm2)?.let { tr("área %1\$+.0f %%", it) to it },
+            if (a.deltaE != null && b.deltaE != null) tr("color frente a la mejilla ΔE %1\$.1f → %2\$.1f", a.deltaE, b.deltaE) to (b.deltaE - a.deltaE) * 5f else null)
+        if (parts.isEmpty()) null else Triple(name, parts.joinToString(", ") { it.first }, parts.maxOf { kotlin.math.abs(it.second) })
+    }.sortedByDescending { it.third }.take(max)
+    return out.takeIf { it.isNotEmpty() }?.map { (n, t, _) -> "${trData(n)}: $t" }
 }

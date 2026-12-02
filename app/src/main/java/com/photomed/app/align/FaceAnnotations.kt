@@ -353,6 +353,8 @@ object FaceAnnotations {
     }
     /** Factor de los umbrales con una línea revisada por el usuario en una foto anterior. */
     const val CONFIRMED_PRIOR_K = 0.7f
+    /** Contraste mínimo (ΔL*) de una línea nueva en una capa donde el paciente suele eliminar las propuestas. */
+    const val PATIENT_STRICT_CONTRAST = 6f
 
     /**
      * Sin las líneas que el usuario eliminó (falso positivo) en una foto anterior del paciente: lo detectado en el mismo
@@ -361,13 +363,19 @@ object FaceAnnotations {
     fun withoutRemoved(mesh: List<Pt>, lines: List<AnnotLine>, priors: List<PriorLine>): List<AnnotLine> {
         val removed = priors.filter { it.removed }.mapNotNull { p -> FaceFrame.fromFace(mesh, p.points)?.takeIf { it.size >= 2 }?.let { p.layer to it } }
         if (removed.isEmpty()) return lines
+        // más exigencia por zona para este paciente: si en sus fotos anteriores eliminó en una capa al menos 2 líneas y
+        // tantas o más de las que conservó, en esa capa solo se proponen las marcadas (contraste alto)
+        val strict = priors.filter { it.removed }.groupBy { it.layer }.filter { (ly, rm) ->
+            rm.size >= 2 && rm.size >= priors.count { it.confirmed && it.layer == ly } }.keys
         val kept = priors.filter { it.confirmed }.mapNotNull { p -> FaceFrame.fromFace(mesh, p.points)?.takeIf { it.size >= 2 }?.let { p.layer to it } }
         val faceW = dist(mesh[234], mesh[454]).coerceAtLeast(1e-3f)
         fun meanDist(a: List<Pt>, b: List<Pt>) = a.map { p -> b.minOf { dist(p, it) } }.average().toFloat()
         return lines.filter { l ->
             if (l.layer !in LineMemory.LAYERS || l.points.size < 2 || l.metrics?.name?.startsWith("Surco añadido") == true) return@filter true
             val near = { set: List<Pair<AnnotLayer, List<Pt>>> -> set.any { (ly, pts) -> ly == l.layer && meanDist(l.points, pts) < 0.02f * faceW } }
-            !near(removed) || near(kept)
+            val fromRef = l.metrics?.note?.contains("referencia") == true
+            val weak = l.layer in strict && !fromRef && (l.metrics?.contrastL ?: 0f) < PATIENT_STRICT_CONTRAST
+            near(kept) || (!near(removed) && !weak)
         }
     }
 

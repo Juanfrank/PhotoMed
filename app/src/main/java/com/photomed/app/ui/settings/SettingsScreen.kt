@@ -164,6 +164,9 @@ fun SettingsScreen(onBack: () -> Unit) {
                     }
                 }
             }
+            // calidad de la detección según las revisiones del usuario (y sensibilidad sugerida)
+            ReviewStatsCard(onApply = { lv -> sensitivity = lv; prefs.edit().putString(com.photomed.app.align.WrinkleTuning.PREF, lv.name).apply()
+                com.photomed.app.align.WrinkleTuning.apply(lv) }, current = sensitivity)
             HorizontalDivider()
             SectionHeader(tr("Alineación automática (comparar)"), Modifier.padding(horizontal = Md3Spacing.s6))
             listOf(
@@ -269,6 +272,52 @@ private fun WatermarkSetting() {
                     com.photomed.app.export.Watermark.clear(context); version++
                 }) { Text(tr("Quitar")) }
             }
+        }
+    }
+}
+
+
+/**
+ * Calidad de la detección según sus revisiones ([com.photomed.app.align.CorrectionStats]): por capa, el acierto (lo que
+ * propuso el análisis y usted conservó) y lo encontrado (lo que había y no tuvo que añadir a mano); la sensibilidad
+ * sugerida y la exportación de los datos (CSV).
+ */
+@Composable
+private fun ReviewStatsCard(onApply: (com.photomed.app.align.WrinkleTuning.Level) -> Unit, current: com.photomed.app.align.WrinkleTuning.Level) {
+    val context = LocalContext.current
+    val stats by androidx.compose.runtime.produceState<com.photomed.app.align.CorrectionStats.Summary?>(null) {
+        value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { runCatching { com.photomed.app.align.CorrectionStats.collect(context) }.getOrNull() }
+    }
+    val s = stats ?: return
+    val export = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.CreateDocument("text/csv")) { uri ->
+        if (uri != null) runCatching { context.contentResolver.openOutputStream(uri)?.use { it.write(com.photomed.app.align.CorrectionStats.csv(s).toByteArray()) } }
+    }
+    androidx.compose.material3.OutlinedCard(Modifier.fillMaxWidth().padding(horizontal = Md3Spacing.s6, vertical = 8.dp)) {
+        Column(Modifier.padding(12.dp)) {
+            Text(tr("Según sus revisiones"), style = androidx.compose.material3.MaterialTheme.typography.titleSmall)
+            if (s.photos == 0) {
+                Text(tr("Aún no hay fotos revisadas. Al confirmar, eliminar, redibujar o añadir trazos, aquí verá con qué frecuencia acierta la detección."),
+                    style = androidx.compose.material3.MaterialTheme.typography.bodySmall, color = androidx.compose.material3.MaterialTheme.colorScheme.onSurfaceVariant)
+                return@Column
+            }
+            Text(tr("%1\$d fotos revisadas. Acierto: de lo que propuso la app, lo que usted dejó. Encontradas: de lo que había, lo que la app halló sin que lo añadiera.", s.photos),
+                style = androidx.compose.material3.MaterialTheme.typography.bodySmall, color = androidx.compose.material3.MaterialTheme.colorScheme.onSurfaceVariant)
+            fun pct(v: Float?) = v?.let { "%.0f %%".format(it * 100) } ?: "—"
+            (s.rows + listOf(s.total)).forEachIndexed { i, r ->
+                val name = if (i < s.rows.size) r.layer.label else tr("Total")
+                Text(tr("%1\$s: acierto %2\$s · encontradas %3\$s", name, pct(r.precision), pct(r.recall)),
+                    style = androidx.compose.material3.MaterialTheme.typography.bodyMedium,
+                    fontWeight = if (i == s.rows.size) androidx.compose.ui.text.font.FontWeight.SemiBold else null, modifier = Modifier.padding(top = 2.dp))
+            }
+            val sug = s.suggestion()
+            if (sug != null && sug != current) {
+                Text(tr("Sugerencia: sensibilidad «%1\$s» (%2\$s).", sug.label, sug.desc), style = androidx.compose.material3.MaterialTheme.typography.bodySmall,
+                    modifier = Modifier.padding(top = 6.dp))
+                androidx.compose.material3.TextButton(onClick = { onApply(sug) }) { Text(tr("Aplicar")) }
+            } else if (s.total.let { it.kept + it.edited + it.removed + it.added } < com.photomed.app.align.CorrectionStats.MIN_LINES)
+                Text(tr("Con al menos %1\$d líneas revisadas se sugerirá la sensibilidad.", com.photomed.app.align.CorrectionStats.MIN_LINES),
+                    style = androidx.compose.material3.MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 6.dp))
+            androidx.compose.material3.TextButton(onClick = { export.launch("photomed_revisiones.csv") }) { Text(tr("Exportar datos (CSV)")) }
         }
     }
 }

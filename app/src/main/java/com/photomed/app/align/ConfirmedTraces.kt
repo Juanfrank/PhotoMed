@@ -206,6 +206,10 @@ object ConfirmedTraces {
     private fun tombstone(context: Context, uri: String) = File(dir(context), key(uri) + ".removed")
 
     /** Conjunto confirmado de la foto, o null. Si solo está en el XMP (otra instalación), se recupera. */
+    /** Todos los conjuntos de trazos confirmados guardados en la app (para las estadísticas de revisión). */
+    fun all(context: Context): List<TraceSet> = dir(context).listFiles { f -> f.name.endsWith(".json") }.orEmpty()
+        .mapNotNull { f -> runCatching { TraceJson.read(f.readText()) }.getOrNull() }
+
     fun of(context: Context, uri: String): TraceSet? = PhotoLocks.on(uri) {
         val f = file(context, uri)
         // marca tomada antes de leer: una escritura posterior invalida la caché aunque la lectura fuera anterior

@@ -196,6 +196,8 @@ fun CompareScreen(expId: String, initialZone: Zone?, onBack: () -> Unit, initial
     val shownColors: Map<String, ColorAdjust> = if (useColor) colorAdjusts else emptyMap()
     var contourOutlines by remember { mutableStateOf<Map<String, List<Pt>>>(emptyMap()) }
     var conditionsWarning by remember { mutableStateOf<String?>(null) }
+    /** Luz distinta entre las fotos comparadas (ojeras y surcos dependen de ella). */
+    var lightDiffers by remember { mutableStateOf(false) }
     // medidas no comparables entre fotos (recomendación 29): giro de la cabeza o escala distintos
     var yawIssue by remember { mutableStateOf<String?>(null) }
     // modo presentación al paciente (recomendación 33)
@@ -348,6 +350,7 @@ fun CompareScreen(expId: String, initialZone: Zone?, onBack: () -> Unit, initial
         nearCaptured = infos.any { it["Status"] == "CLOSE" }
         // tricología: altura de la frente (cejas → línea de implantación) en cada foto
         hairlineInfo = hairlineSummary(infos)
+        lightDiffers = infos.drop(1).any { c -> lightConditionsDiffer(infos[0], c) }
         conditionsWarning = infos.drop(1).mapIndexedNotNull { i, c ->
             captureConditionsWarning(infos[0], c)?.let { w -> if (s.size > 2) tr("Foto %1\$d: %2\$s", i + 2, w) else w }
         }.joinToString("\n").ifEmpty { null }
@@ -637,6 +640,9 @@ fun CompareScreen(expId: String, initialZone: Zone?, onBack: () -> Unit, initial
                 val panelNote by androidx.compose.runtime.produceState<String?>(null, seqKeys, userVersion) {
                     value = withContext(Dispatchers.IO) { seq.firstNotNullOfOrNull { photoAnnotationNote(context, it.uri, previousOf(it)) } }
                 }
+                // luz distinta: lo que cambie en ojeras (color) y surcos (contraste, profundidad) puede ser la luz
+                val lightNote = if (lightDiffers && seq.size >= 2) tr("La luz cambió entre estas fotos: las diferencias de ojeras (color) y de surcos " +
+                    "(contraste, profundidad) pueden deberse a la luz y no a un cambio real.") else null
                 val traceSummary by androidx.compose.runtime.produceState(0 to false, seqKeys, userVersion) {
                     value = withContext(Dispatchers.IO) {
                         seq.sumOf { p -> com.photomed.app.align.ConfirmedTraces.of(context, p.uri.toString())?.removed?.size
@@ -647,7 +653,7 @@ fun CompareScreen(expId: String, initialZone: Zone?, onBack: () -> Unit, initial
                 val stamps = stampLabels(seq, treatments)
                 MetricsPanel(seq.mapIndexed { i, p -> stamps[i] to annots[p.key].orEmpty() }, layersState.value,
                     onClose = { metricsSheet = false }, loading = seq.any { annots[it.key] == null },
-                    note = panelNote,
+                    note = listOfNotNull(lightNote, panelNote).joinToString("\n").ifEmpty { null },
                     onShowLayers = { layersState.value = it },
                     selected = selLine?.let { n -> seq.firstNotNullOfOrNull { p -> annots[p.key]?.firstOrNull { it.metrics?.name == n } } },
                     // fila tocada: la línea se selecciona en todas las fotos y el zoom la centra
@@ -1435,6 +1441,16 @@ fun scaleNotComparable(lines: List<List<com.photomed.app.align.AnnotLine>>): Str
     val per = lines.map { l -> l.firstNotNullOfOrNull { it.metrics?.scale?.takeIf { s -> s != "foto" } } }
     val distinct = per.filterNotNull().distinct()
     return if (distinct.size > 1) tr("Medidas no comparables en mm: escala distinta entre fotos (%1\$s)", distinct.joinToString(" / ") { scaleLabel(it) }) else null
+}
+
+/** ¿Cambió la luz entre dos tomas (intensidad o lado en la cara, flash, balance de blancos)? */
+fun lightConditionsDiffer(b: Map<String, String>, a: Map<String, String>): Boolean {
+    fun f(m: Map<String, String>, k: String) = m[k]?.toFloatOrNull()
+    val lf = f(b, "LightFace")?.let { x -> f(a, "LightFace")?.let { kotlin.math.abs(x - it) > 0.15f } } ?: false
+    val la = f(b, "LightAsymmetry")?.let { x -> f(a, "LightAsymmetry")?.let { kotlin.math.abs(x - it) > 0.15f } } ?: false
+    val fb = b["FlashFired"] ?: b["FlashMode"]; val fa = a["FlashFired"] ?: a["FlashMode"]
+    val wb = b["WhiteBalanceMode"]; val wa = a["WhiteBalanceMode"]
+    return lf || la || (fb != null && fa != null && fb != fa) || (wb != null && wa != null && wb != wa)
 }
 
 fun captureConditionsWarning(b: Map<String, String>, a: Map<String, String>): String? {
