@@ -250,6 +250,7 @@ object FaceAnnotations {
         if (lum != null) {
             out += folds(mesh, lum, labels, lab, extras, info, hairOf = { hairM })
             out += withReference(mesh, lum, labels, lab, extras, out, priors, added, hairOf = { hairM })
+            if (priors.any { it.removed }) { val f = withoutRemoved(mesh, out, priors); out.clear(); out += f }
         }
         // arrugas y surcos: el ancho medido, como segmento perpendicular en el centro de la línea
         sc?.let { (mm, _) -> for (i in out.indices) out[i] = withWidthGuide(out[i], mm) }
@@ -325,17 +326,21 @@ object FaceAnnotations {
         val names = found.mapNotNull { it.metrics?.name }.toMutableSet()
         fun meanDist(a: List<Pt>, b: List<Pt>) = a.map { p -> b.minOf { dist(p, it) } }.average().toFloat()
         for (p in priors) {
+            if (p.removed) continue
             val mapped = FaceFrame.fromFace(mesh, p.points) ?: continue
             if (mapped.size < 3) continue
             // ya encontrada (misma capa, cerca)
             if (found.any { it.layer == p.layer && it.points.size >= 2 && meanDist(mapped, it.points) < 0.025f * faceW }) continue
-            val r = RidgeTracker.track(lum, mapped, 0.025f * faceW, stations = 20, offsets = 6,
-                minStrength = PRIOR_MIN_STRENGTH, minContrast = PRIOR_MIN_CONTRAST, skin = skin) ?: continue
+            // revisada por el usuario en una foto anterior (confirmada, redibujada o añadida a mano): más peso, umbrales
+            // más bajos y un pasillo algo más ancho
+            val k = if (p.confirmed) CONFIRMED_PRIOR_K else 1f
+            val r = RidgeTracker.track(lum, mapped, (if (p.confirmed) 0.035f else 0.025f) * faceW, stations = 20, offsets = 6,
+                minStrength = k * PRIOR_MIN_STRENGTH, minContrast = k * PRIOR_MIN_CONTRAST, skin = skin) ?: continue
             val name = if (p.name in names) "${p.name} (ref.)" else p.name
             names += name
             val half = if (p.layer == AnnotLayer.FOLDS) 4f else 2f
             out += AnnotLine(p.layer, r.points, false, metrics = LineMeasure.line(name, r.points, lum, sc, halfMm = half, relief = extras?.relief)
-                .copy(note = trn("Hallada con la foto anterior como referencia")))
+                .copy(note = if (p.confirmed) trn("Hallada con su trazo revisado de una foto anterior como referencia") else trn("Hallada con la foto anterior como referencia")))
         }
         added.forEachIndexed { i, pts ->
             if (pts.size < 2) return@forEachIndexed
@@ -344,6 +349,26 @@ object FaceAnnotations {
         }
         return out
     }
+    /** Factor de los umbrales con una línea revisada por el usuario en una foto anterior. */
+    const val CONFIRMED_PRIOR_K = 0.7f
+
+    /**
+     * Sin las líneas que el usuario eliminó (falso positivo) en una foto anterior del paciente: lo detectado en el mismo
+     * sitio y de la misma capa no se vuelve a proponer (salvo que también esté entre sus líneas revisadas).
+     */
+    fun withoutRemoved(mesh: List<Pt>, lines: List<AnnotLine>, priors: List<PriorLine>): List<AnnotLine> {
+        val removed = priors.filter { it.removed }.mapNotNull { p -> FaceFrame.fromFace(mesh, p.points)?.takeIf { it.size >= 2 }?.let { p.layer to it } }
+        if (removed.isEmpty()) return lines
+        val kept = priors.filter { it.confirmed }.mapNotNull { p -> FaceFrame.fromFace(mesh, p.points)?.takeIf { it.size >= 2 }?.let { p.layer to it } }
+        val faceW = dist(mesh[234], mesh[454]).coerceAtLeast(1e-3f)
+        fun meanDist(a: List<Pt>, b: List<Pt>) = a.map { p -> b.minOf { dist(p, it) } }.average().toFloat()
+        return lines.filter { l ->
+            if (l.layer !in LineMemory.LAYERS || l.points.size < 2 || l.metrics?.name?.startsWith("Surco añadido") == true) return@filter true
+            val near = { set: List<Pair<AnnotLayer, List<Pt>>> -> set.any { (ly, pts) -> ly == l.layer && meanDist(l.points, pts) < 0.02f * faceW } }
+            !near(removed) || near(kept)
+        }
+    }
+
     const val PRIOR_MIN_STRENGTH = 0.012f
     const val PRIOR_MIN_CONTRAST = 1.4f
 
@@ -987,9 +1012,13 @@ class PhotoAnnotator(private val context: Context) {
                         /** Arrugas y surcos de fotos anteriores del paciente, como referencia. */
                         priors: List<PriorLine> = emptyList(),
                         /** Foto cuya memoria de líneas se guarda (para las fotos posteriores); null = no guardar. */
-                        memoryUri: String? = null): Pair<List<AnnotLine>, String?> =
+                        memoryUri: String? = null,
+                        /** Lleva puntos de [bmp] a la foto original (normalizada) y su alto / ancho: para que las correcciones
+                         *  del usuario, guardadas en la original, también pasen a la memoria del paciente. */
+                        memoryToOriginal: ((List<Pt>) -> List<Pt>)? = null, memoryAspect0: Float = 0f): Pair<List<AnnotLine>, String?> =
         if (!enabled) emptyList<AnnotLine>() to tr("Análisis no disponible")
-        else analyzeSplit(bmp, zone, extras, user, priors, memoryUri).let { (l, why) -> IntendedUse.lines(l) to why }
+        else analyzeSplit(bmp, zone, extras, user, priors, memoryUri, memoryToOriginal = memoryToOriginal, memoryAspect0 = memoryAspect0)
+            .let { (l, why) -> IntendedUse.lines(l) to why }
 
     /** Lo que dan los modelos nativos para una cara: malla con su recorte y segmentación, o puntos de ML Kit. */
     private class NativeFace(val mesh: List<Pt>? = null, val crop: FaceCrop.Crop? = null, val cropBmp: Bitmap? = null,
@@ -1007,7 +1036,8 @@ class PhotoAnnotator(private val context: Context) {
                                      /** Ajuste de la malla antes de medir (primer plano del ojo: párpados e iris con el modelo de ojo). */
                                      meshFix: ((Bitmap, List<Pt>) -> List<Pt>)? = null,
                                      /** Lo que no es foto real (relleno de la compuesta del ojo), unidades del ancho de [bmp]. */
-                                     invalid: ((Pt) -> Boolean)? = null): Pair<List<AnnotLine>, String?> = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
+                                     invalid: ((Pt) -> Boolean)? = null,
+                                     memoryToOriginal: ((List<Pt>) -> List<Pt>)? = null, memoryAspect0: Float = 0f): Pair<List<AnnotLine>, String?> = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
         val spec = ZoneAlignment.of(zone)
         // primer plano de un ojo: con la sección del ojo de la malla facial (foto + su espejo, ver EyeComposite)
         if (zone.guide == com.photomed.app.data.GuideType.EYE) return@withContext analyzeEye(bmp, zone, user, extras?.onlyAdded == true)
@@ -1053,7 +1083,9 @@ class PhotoAnnotator(private val context: Context) {
                 }
                 // falsos positivos eliminados por el usuario
                 val lines = all.filter { l -> l.metrics?.name?.let { it in user?.dismissed.orEmpty() } != true }
-                if (memoryUri != null) LineMemory.save(context, memoryUri, mesh, lines)
+                if (memoryUri != null) LineMemory.save(context, memoryUri, mesh, lines,
+                    memoryToOriginal?.let { f -> FaceFrame.pupils(mesh)?.let { p -> runCatching { f(p) }.getOrNull() } },
+                    memoryAspect0)
                 val note = if (lines.none { it.metrics != null }) tr("No se encontraron arrugas ni surcos medibles en esta foto (piel lisa, " +
                     "poca resolución de la cara o luz muy plana).") else beardNote(info)
                 // de perfil: además, el cuello y la papada por la silueta (la papada de frente no aplica)

@@ -312,8 +312,10 @@ fun rememberPhotoAnnotations(uri: Uri, zone: Zone, phiDeg: Float, enabled: Boole
         val base = PhotoAnnotator.cached(key) ?: if (!PhotoAnnotator.enabled) emptyList() else runCatching {
             val extras = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { PhotoAnnotator.extrasFor(context, uri, 1080, crop34 = true) }
             val priors = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { com.photomed.app.align.LineMemory.priors(context, previous) }
+            val a0 = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { com.photomed.app.align.ConfirmedTraces.originalAspect(context, uri) }
             PhotoAnnotator(context.applicationContext).analyze(ImageOps.load34(context, uri, 1080), zone, extras,
-                user = user, priors = priors, memoryUri = u)
+                user = user, priors = priors, memoryUri = u,
+                memoryToOriginal = { pts -> com.photomed.app.align.TraceMap.fromView(edit, a0, com.photomed.app.align.TraceFrame.C34, pts) }, memoryAspect0 = a0)
         }.getOrNull()?.let { (lines, note) -> PhotoAnnotator.put(key, lines); PhotoAnnotator.putNote(key, note); lines }
             ?: emptyList<AnnotLine>().also { PhotoAnnotator.putNote(key, tr("No se pudo analizar la foto.")) }
         value = base?.map { l -> if (phiDeg == 0f) l else l.mapped { Perspective.mapPt(it, phiDeg) } }

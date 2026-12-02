@@ -2,6 +2,21 @@
 
 Registro de cambios de cada versión, de la más reciente a la más antigua.
 
+## 2.84 — 2 de diciembre de 2026
+
+- **Menú contextual en la tabla de medidas** (⋮ en cada fila): redibujar el trazo **o la zona** (ojeras, bolsas: se
+  rodea con el dedo y el área se recalcula), usar mi trazo / volver al ajuste automático, revertir el redibujado y
+  eliminar (con varias fotos, en cuál o en todas).
+- **Deshacer el ajuste automático**: al dibujar un surco que se ajusta a la sombra de la piel, el aviso ofrece «Usar mi
+  trazo»; se guardan las dos versiones con sus medidas y se puede cambiar de una a otra desde el menú.
+- **Más peso al trazo del usuario**: el ajuste a la sombra se busca más cerca del trazo (±8 % de su longitud en vez de
+  ±15 %) y solo se acepta si conserva su dirección, al menos el 75 % de su longitud y no se aparta de él; si no, se usa
+  el trazo tal cual.
+- **La memoria del paciente aprende de sus correcciones**: los trazos confirmados, redibujados o añadidos en una foto se
+  buscan en las siguientes del mismo paciente con más peso (umbrales al 70 % y pasillo más ancho), y lo eliminado como
+  falso positivo no se vuelve a proponer en el mismo sitio. Antes la memoria solo recordaba lo detectado por el
+  análisis. La orientación de la cara se fija con la nariz, así que funciona también con fotos giradas o en espejo.
+
 ## 2.83 — 1 de diciembre de 2026
 
 - **Ojeras sin «tipo probable» ni intensidad**: en la auditoría a ciegas no se correspondían con lo que se ve (casi

@@ -353,7 +353,9 @@ class UsageFlowsTest {
         assertTrue(compose.onAllNodesWithText("Frente, línea 1", substring = true).fetchSemanticsNodes().isNotEmpty()) // en la tabla
         // eliminar la línea (falso positivo) desde la tabla y restaurarla
         compose.onNodeWithText("Trazar surco").assertExists()
-        compose.onNodeWithContentDescription("Eliminar Frente, línea 1 (falso positivo)").performClick()
+        // menú contextual de la fila (⋮) → Eliminar
+        compose.onNodeWithContentDescription("Acciones de Frente, línea 1").performClick()
+        compose.onNodeWithText("Eliminar (falso positivo)").performClick()
         // eliminar confirma los trazos (guardados en la foto) sin esa línea
         compose.waitUntil(15_000) { com.photomed.app.align.ConfirmedTraces.of(ctx, p.uri.toString())?.removed?.any { it.name == "Frente, línea 1" } == true }
         assertTrue(com.photomed.app.align.ConfirmedTraces.of(ctx, p.uri.toString())!!.traces.none { it.name == "Frente, línea 1" })
@@ -560,12 +562,14 @@ class UsageFlowsTest {
         waitText("Trazos confirmados", substring = true)
         compose.onNodeWithText("Regenerar").assertExists()
         // revertir la línea vuelta a trazar
-        compose.onNodeWithContentDescription("Revertir el trazado de Frente, línea 1").performClick()
+        compose.onNodeWithContentDescription("Acciones de Frente, línea 1").performClick()
+        compose.onNodeWithText("Revertir el redibujado").performClick()
         compose.waitUntil(15_000) { com.photomed.app.align.ConfirmedTraces.of(ctx, u)!!.editedNames.isEmpty() }
         assertEquals(0.4f, com.photomed.app.align.ConfirmedTraces.of(ctx, u)!!.byName("Frente, línea 1")!!.points.first().y, 1e-4f)
         // volver a trazar: se abre el dibujo a mano alzada sobre la foto
-        compose.waitUntil(15_000) { compose.onAllNodesWithContentDescription("Volver a trazar Frente, línea 1").fetchSemanticsNodes().isNotEmpty() }
-        compose.onNodeWithContentDescription("Volver a trazar Frente, línea 1").performClick()
+        compose.waitUntil(15_000) { compose.onAllNodesWithContentDescription("Acciones de Frente, línea 1").fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithContentDescription("Acciones de Frente, línea 1").performClick()
+        compose.onNodeWithText("Redibujar el trazo").performClick()
         compose.waitUntil(15_000) { compose.onAllNodesWithContentDescription("Dibuje el surco sobre la foto").fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithText("Dibuje el surco…").performClick()   // cancelar el dibujo
         compose.waitForIdle()

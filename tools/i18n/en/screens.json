@@ -811,5 +811,18 @@
   "Inclinación entre areolas, °": "Tilt between areolae, °",
   "Distancia entre centros de areola / ancho de hombros, %": "Distance between areola centres / shoulder width, %",
   "Altura de las areolas (hombros → caderas), %": "Height of the areolae (shoulders → hips), %",
-  "Diferencia de altura de las areolas, % del tronco": "Height difference of the areolae, % of trunk"
+  "Diferencia de altura de las areolas, % del tronco": "Height difference of the areolae, % of trunk",
+  "Hallada con su trazo revisado de una foto anterior como referencia": "Found using your reviewed trace from an earlier photo as reference",
+  "Acciones de %1$s": "Actions for %1$s",
+  "Redibujar la zona": "Redraw the area",
+  "Redibujar el trazo": "Redraw the trace",
+  "Volver al ajuste automático": "Back to the automatic adjustment",
+  "Usar mi trazo (sin ajuste automático)": "Use my stroke (no automatic adjustment)",
+  "Revertir el redibujado": "Undo the redraw",
+  "Eliminar (falso positivo)": "Delete (false positive)",
+  "Eliminar en la foto %1$d · %2$s": "Delete in photo %1$d · %2$s",
+  "Eliminar en todas": "Delete in all",
+  " · ajustado a la sombra": " · adjusted to the shadow",
+  "Usar mi trazo": "Use my stroke",
+  "Vuelva a dibujar «%1$s»: rodee la zona": "Redraw «%1$s»: circle the area"
 }

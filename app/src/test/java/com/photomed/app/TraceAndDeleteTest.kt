@@ -4,6 +4,7 @@ import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import com.photomed.app.align.AnnotLayer
@@ -45,7 +46,7 @@ class TraceAndDeleteTest {
         }
     }
 
-    /** En un teléfono de 360 dp la papelera de cada surco se ve (columna fija a la derecha) y elimina. */
+    /** En un teléfono de 360 dp el menú de cada surco (⋮) se ve (columna fija a la derecha) y elimina. */
     @Test fun deleteButtonVisibleOnNarrowPhone() {
         var deleted: String? = null
         val line = AnnotLine(AnnotLayer.FOLDS, listOf(Pt(0.1f, 0.1f), Pt(0.2f, 0.2f)), false,
@@ -53,12 +54,13 @@ class TraceAndDeleteTest {
         compose.setContent { PhotoMedTheme(darkTheme = false) {
             MetricsPanel(listOf("20 nov 2026" to listOf(line)), setOf(AnnotLayer.FOLDS), onClose = {}, onDelete = { n, _ -> deleted = n })
         } }
-        val btn = compose.onNodeWithContentDescription("Eliminar Nasogeniano derecho (falso positivo)")
+        val btn = compose.onNodeWithContentDescription("Acciones de Nasogeniano derecho")
         btn.assertIsDisplayed()
         val root = compose.onRoot().fetchSemanticsNode().boundsInRoot
         val b = btn.fetchSemanticsNode().boundsInRoot
         assertTrue("fuera de la pantalla: ${b.right} > ${root.right}", b.right <= root.right + 0.5f)
         btn.performClick()
+        compose.onNodeWithText("Eliminar (falso positivo)").performClick()
         assertEquals("Nasogeniano derecho", deleted)
     }
 }

@@ -35,6 +35,8 @@ import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Verified
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Gesture
+import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.material.icons.filled.AutoFixHigh
 import androidx.compose.material.icons.automirrored.filled.Undo
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -260,7 +262,9 @@ class TraceActions(val confirmed: Boolean, val onConfirm: () -> Unit, val onRege
                    val onEdit: ((String) -> Unit)? = null, val onRevert: ((String) -> Unit)? = null,
                    val edited: Set<String> = emptySet(), val savedInPhoto: Boolean = true,
                    /** Trazar a mano una línea nueva (sin análisis útil: el médico dibuja el surco). */
-                   val onTraceManual: (() -> Unit)? = null)
+                   val onTraceManual: (() -> Unit)? = null,
+                   /** Trazos a mano ajustados a la sombra: cambiar entre el ajuste y el trazo del usuario (nombre → true si se ve el trazo). */
+                   val onToggleStroke: ((String) -> Unit)? = null, val strokeChoice: Map<String, Boolean> = emptyMap())
 
 /** Panel fijo de medidas (debajo de la foto, sin taparla), con su título y botón de cierre. */
 @Composable
@@ -450,10 +454,11 @@ private fun MetricsBody(columns: List<Pair<String, List<AnnotLine>>>, layers: Se
                     }
                 }
             }
-            // acciones fijas a la derecha: volver a trazar, revertir y eliminar
-            val edit = traces?.onEdit?.takeIf { single && !area }
-            val revert = traces?.onRevert?.takeIf { single && !area && traces.edited.isNotEmpty() }
-            val nAct = listOfNotNull(edit, revert, onDelete).size
+            // acciones de cada fila en un menú contextual (⋮): redibujar, usar el trazo propio, revertir y eliminar
+            val edit = traces?.onEdit?.takeIf { single }
+            val revert = traces?.onRevert?.takeIf { single && traces.edited.isNotEmpty() }
+            val toggle = traces?.onToggleStroke?.takeIf { single && !area && traces.strokeChoice.isNotEmpty() }
+            val nAct = if (edit != null || revert != null || toggle != null || onDelete != null) 1 else 0
             val (fw, vw) = widthsFor(specs.firstOrNull()?.cells?.size ?: 2, 40.dp * nAct)
             // alto de fila según el tamaño de letra del sistema (accesibilidad): sin recortar el texto
             // alto de cada fila justo para su texto (sin interlineado): una línea, o dos (línea y medida)
@@ -479,22 +484,15 @@ private fun MetricsBody(columns: List<Pair<String, List<AnnotLine>>>, layers: Se
                                 if (!single && rowKey != null && o?.metrics?.name == selName) selStyles[rowKey]?.let { 0 to it } else null)
                         if (r.divider) HorizontalDivider() }
                 }
-                if (nAct > 0) Column(Modifier.width(40.dp * nAct)) {
+                if (nAct > 0) Column(Modifier.width(40.dp)) {
                     specs.forEach { r ->
-                        Row(Modifier.height(rowHOf(r)).width(40.dp * nAct), verticalAlignment = Alignment.CenterVertically) {
+                        Row(Modifier.height(rowHOf(r)).width(40.dp), verticalAlignment = Alignment.CenterVertically) {
                             val n = r.deleteName
-                            if (edit != null) androidx.compose.foundation.layout.Box(Modifier.width(40.dp), contentAlignment = Alignment.Center) {
-                                if (n != null) IconButton(onClick = { edit(n) }, modifier = Modifier.size(btn)) {
-                                    Icon(Icons.Default.Edit, tr("Volver a trazar %1\$s", n), Modifier.size(minOf(20.dp, btn - 4.dp)), tint = MaterialTheme.colorScheme.primary)
-                                }
-                            }
-                            if (revert != null) androidx.compose.foundation.layout.Box(Modifier.width(40.dp), contentAlignment = Alignment.Center) {
-                                if (n != null && n in traces.edited) IconButton(onClick = { revert(n) }, modifier = Modifier.size(btn)) {
-                                    Icon(Icons.AutoMirrored.Filled.Undo, tr("Revertir el trazado de %1\$s", n), Modifier.size(minOf(20.dp, btn - 4.dp)), tint = MaterialTheme.colorScheme.primary)
-                                }
-                            }
-                            if (onDelete != null) androidx.compose.foundation.layout.Box(Modifier.width(40.dp), contentAlignment = Alignment.Center) {
-                                n?.let { DeleteLineButton(it, if (single) emptyList() else r.deletePhotos, btn) { c -> onDelete(it, if (single) (c ?: 0) else c) } }
+                            if (n != null) androidx.compose.foundation.layout.Box(Modifier.width(40.dp), contentAlignment = Alignment.Center) {
+                                RowMenu(n, btn, edit = edit, revert = revert?.takeIf { n in traces.edited },
+                                    toggle = toggle?.takeIf { n in traces.strokeChoice }, userStroke = traces?.strokeChoice?.get(n) == true,
+                                    deletePhotos = if (single) emptyList() else r.deletePhotos,
+                                    onDelete = onDelete?.let { d -> { c: Int? -> d(n, if (single) (c ?: 0) else c) } }, area = area)
                             }
                         }
                         if (r.divider) HorizontalDivider()
@@ -590,6 +588,40 @@ private fun TableRow(cells: List<String>, header: Boolean = false, line: AnnotLi
             }
         }
         action?.invoke()
+    }
+}
+
+/**
+ * Menú contextual de una fila de la tabla: redibujar la línea o la zona, cambiar entre el ajuste automático y el trazo
+ * del usuario, revertir el redibujado y eliminar (con varias fotos, en cuál o en todas).
+ */
+@Composable
+private fun RowMenu(name: String, size: Dp, edit: ((String) -> Unit)?, revert: ((String) -> Unit)?, toggle: ((String) -> Unit)?,
+                    userStroke: Boolean, deletePhotos: List<Pair<Int, String>>, onDelete: ((Int?) -> Unit)?, area: Boolean) {
+    var menu by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
+    androidx.compose.foundation.layout.Box {
+        IconButton(onClick = { menu = true }, modifier = Modifier.size(size)) {
+            Icon(Icons.Default.MoreVert, tr("Acciones de %1\$s", name), Modifier.size(minOf(20.dp, size - 4.dp)), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        androidx.compose.material3.DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+            if (edit != null) androidx.compose.material3.DropdownMenuItem(text = { Text(if (area) tr("Redibujar la zona") else tr("Redibujar el trazo")) },
+                leadingIcon = { Icon(Icons.Default.Edit, null) }, onClick = { menu = false; edit(name) })
+            if (toggle != null) androidx.compose.material3.DropdownMenuItem(
+                text = { Text(if (userStroke) tr("Volver al ajuste automático") else tr("Usar mi trazo (sin ajuste automático)")) },
+                leadingIcon = { Icon(if (userStroke) Icons.Default.AutoFixHigh else Icons.Default.Gesture, null) }, onClick = { menu = false; toggle(name) })
+            if (revert != null) androidx.compose.material3.DropdownMenuItem(text = { Text(tr("Revertir el redibujado")) },
+                leadingIcon = { Icon(Icons.AutoMirrored.Filled.Undo, null) }, onClick = { menu = false; revert(name) })
+            if (onDelete != null) {
+                if (deletePhotos.isEmpty()) androidx.compose.material3.DropdownMenuItem(text = { Text(tr("Eliminar (falso positivo)")) },
+                    leadingIcon = { Icon(Icons.Default.Delete, null) }, onClick = { menu = false; onDelete(null) })
+                else {
+                    deletePhotos.forEach { (i, d) -> androidx.compose.material3.DropdownMenuItem(text = { Text(tr("Eliminar en la foto %1\$d · %2\$s", i + 1, d.replace("\n", " "))) },
+                        leadingIcon = { Icon(Icons.Default.Delete, null) }, onClick = { menu = false; onDelete(i) }) }
+                    if (deletePhotos.size > 1) androidx.compose.material3.DropdownMenuItem(text = { Text(tr("Eliminar en todas")) },
+                        leadingIcon = { Icon(Icons.Default.Delete, null) }, onClick = { menu = false; onDelete(null) })
+                }
+            }
+        }
     }
 }
 

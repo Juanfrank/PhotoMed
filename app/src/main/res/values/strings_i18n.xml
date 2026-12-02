@@ -122,6 +122,7 @@
     <string name="t_1191194b39e2" formatted="false">codo</string>
     <string name="t_119b057adfe1" formatted="false">Deslizar</string>
     <string name="t_11b9c23183bc" formatted="false">moderada</string>
+    <string name="t_11d6e38ecf4a" formatted="false">Eliminar en todas</string>
     <string name="t_11db942c0d82" formatted="false">Mostrar controles</string>
     <string name="t_12021b9b2d63" formatted="false">Cámara por encima del lado derecho (≈ 45° hacia abajo); oreja derecha abajo en la marca, raya arriba siguiendo la curva, frente hacia la derecha del encuadre.</string>
     <string name="t_123a5dbc0b0c" formatted="false">Desvío del ombligo de la línea media, % del ancho de hombros</string>
@@ -310,6 +311,7 @@
     <string name="t_2c9aa905554e" formatted="false">Ángulo del codo, °</string>
     <string name="t_2c9dab4679ab" formatted="false">Barbilla: bajar %1$s°</string>
     <string name="t_2cb8817a760e" formatted="false">Ver todas (%1$d)</string>
+    <string name="t_2ce12c679bff" formatted="false">Volver al ajuste automático</string>
     <string name="t_2d043845ab46" formatted="false">Cámara: apuntar más abajo %1$s°</string>
     <string name="t_2d34b7e93709" formatted="false">su izquierda</string>
     <string name="t_2d35e4fd1b84" formatted="false">interpupilar</string>
@@ -569,6 +571,7 @@
     <string name="t_508a6fa0e318" formatted="false">Color de la piel</string>
     <string name="t_50cf3b9a4239" formatted="false">Mano a la %1$s de la imagen: dedos hacia abajo, como en la guía</string>
     <string name="t_50f0a746e538" formatted="false">toque la carta gris o blanca en cada foto</string>
+    <string name="t_50fb898f21b7" formatted="false">Vuelva a dibujar «%1$s»: rodee la zona</string>
     <string name="t_511456f09301" formatted="false">Pata de gallo</string>
     <string name="t_51160784c97a" formatted="false">Tratamientos</string>
     <string name="t_5167ee5be411" formatted="false">Bolsa palpebral</string>
@@ -624,6 +627,7 @@
     <string name="t_59fb7022ded4" formatted="false">Ajusta el zoom para igualar el tamaño de la referencia; permite alejarse (≥ 1 m en el rostro) sin perder exactitud.</string>
     <string name="t_59fd10156d62" formatted="false">profunda</string>
     <string name="t_5a0a125ae748" formatted="false">Confirmar</string>
+    <string name="t_5a80d7934776" formatted="false">Hallada con su trazo revisado de una foto anterior como referencia</string>
     <string name="t_5abac2001f87" formatted="false">Tratamientos (%1$d)</string>
     <string name="t_5abd6d28b8b0" formatted="false">Desactivado</string>
     <string name="t_5ad54558d569" formatted="false">Nombre (marca o principio activo)</string>
@@ -759,6 +763,7 @@
     <string name="t_6dae4a587f52" formatted="false">Antes de empezar, revise cómo se tratan las fotografías y los datos de sus pacientes:</string>
     <string name="t_6dfc6f8ff81d" formatted="false">mire al frente</string>
     <string name="t_6e02dbd5caf1" formatted="false">Ojos apretados</string>
+    <string name="t_6e0561d4d84f" formatted="false">Eliminar (falso positivo)</string>
     <string name="t_6e246e71b814" formatted="false">%1$d zonas</string>
     <string name="t_6e55e6ca7557" formatted="false">No se pudo importar el archivo</string>
     <string name="t_6e838cf43cd4" formatted="false">Registre el tratamiento para ver las fotos como «día N» tras él y programar el control.</string>
@@ -781,6 +786,7 @@
     <string name="t_7167c70600d6" formatted="false">Rasgos: distancias proyectadas en la foto (dependen del giro de la cabeza).</string>
     <string name="t_7192150aa159" formatted="false">✱ Parcialmente cubierto por barba o bigote: se mide solo la parte visible.</string>
     <string name="t_71aa46677249" formatted="false">Trazo %1$d</string>
+    <string name="t_71cb2a728aae" formatted="false">Redibujar el trazo</string>
     <string name="t_71e73d8c199c" formatted="false">Ordenar por %1$s</string>
     <string name="t_71e7919a9c6c" formatted="false">Cabeza: inclinar más hacia delante (nariz–mentón)</string>
     <string name="t_72167b873ba7" formatted="false">Grosor del brazo / su largo, %</string>
@@ -884,6 +890,7 @@
     <string name="t_81de432a2172" formatted="false">Ver detalles</string>
     <string name="t_81ee0c76034a" formatted="false">Ambas manos sobre fondo liso, dedos ligeramente separados, cámara paralela a la superficie.</string>
     <string name="t_81f060cbca57" formatted="false">estimada (30 cm)</string>
+    <string name="t_8283220ddba7" formatted="false">Eliminar en la foto %1$d · %2$s</string>
     <string name="t_82d7030f5dd9" formatted="false">Restaurar líneas eliminadas (%1$d)</string>
     <string name="t_82d79c6ad067" formatted="false">Dosis del punto (p. ej. 4 U)</string>
     <string name="t_82ea0b20ea1e" formatted="false">Lesiones marcadas (%1$d)</string>
@@ -984,7 +991,6 @@
     <string name="t_8e149752ad1a" formatted="false">Relieve: %1$s</string>
     <string name="t_8e15f4b1a1d2" formatted="false">Quitar igualación de color</string>
     <string name="t_8e34ebf80134" formatted="false">Gire un poco menos</string>
-    <string name="t_8edd895923c2" formatted="false">Revertir el trazado de %1$s</string>
     <string name="t_8ee7fd23efb7" formatted="false">Coincidencia mínima de la toma %1$d</string>
     <string name="t_8f0bce1ba72e" formatted="false">cejas y contorno frontal</string>
     <string name="t_8f630bc63fc8" formatted="false">axila</string>
@@ -996,6 +1002,7 @@
     <string name="t_905037da1f25" formatted="false">Compartir con datos del paciente</string>
     <string name="t_908e44ae7a02" formatted="false">Añadir a la secuencia</string>
     <string name="t_90e8de41b5cd" formatted="false">Contraste pelo–piel (ΔE)</string>
+    <string name="t_91169e9a43de" formatted="false">Acciones de %1$s</string>
     <string name="t_9119f4190f35" formatted="false">Pie</string>
     <string name="t_911b9bb62b92" formatted="false">párpados</string>
     <string name="t_911e033bd93c" formatted="false">Cada foto elegida será una toma con su zona, su gesto y su referencia (sin la imagen).</string>
@@ -1058,6 +1065,7 @@
     <string name="t_9b14bad7b6df" formatted="false">↓ Baje la cámara</string>
     <string name="t_9b17912721d3" formatted="false">1 foto posterior</string>
     <string name="t_9b6c44cdcc72" formatted="false">contornos de todo lo visible (silueta y bordes)</string>
+    <string name="t_9b7378bf6bca" formatted="false">Usar mi trazo (sin ajuste automático)</string>
     <string name="t_9b789c6e0860" formatted="false">Profesional que lo recoge</string>
     <string name="t_9b7b8cbacd98" formatted="false">Abajo a la derecha</string>
     <string name="t_9c0c1faf65ce" formatted="false">Textura irregular (celulitis)</string>
@@ -1223,6 +1231,7 @@
     <string name="t_b591c80ca2f8" formatted="false">MediaPipe desactivado por errores; se usa ML Kit</string>
     <string name="t_b5bfd579811e" formatted="false">Grosor del muslo visible, cm</string>
     <string name="t_b5c1e7d80d01" formatted="false">Más opciones</string>
+    <string name="t_b5c226da65a8" formatted="false">Redibujar la zona</string>
     <string name="t_b5d630e9192b" formatted="false">Grosor del brazo / largo visible, %</string>
     <string name="t_b5e68a4cda70" formatted="false">Disparo automático</string>
     <string name="t_b620988533fd" formatted="false">Mostrar las ayudas de primera vez otra vez</string>
@@ -1323,6 +1332,7 @@
     <string name="t_c32b97e1d02e" formatted="false">caderas, rodillas, tobillos y bordes</string>
     <string name="t_c332cc43dd82" formatted="false">Consentimiento:</string>
     <string name="t_c37fefe2ab0f" formatted="false">Mostrar solo la indicación principal</string>
+    <string name="t_c3841f6fdf84" formatted="false">Revertir el redibujado</string>
     <string name="t_c38a50292304" formatted="false">Al disparar toma tres y guarda la de mayor coincidencia (evita repetir por un parpadeo).</string>
     <string name="t_c38f74bd14b5" formatted="false">Cuello</string>
     <string name="t_c3b2f3cd5a5a" formatted="false">Ancho de la cintura visible, cm</string>
@@ -1354,7 +1364,6 @@
     <string name="t_c751b00670ca" formatted="false">Consentimiento de %1$s</string>
     <string name="t_c766fa366bed" formatted="false">En todas</string>
     <string name="t_c79155e38c96" formatted="false">Tense el cuello mostrando los dientes inferiores</string>
-    <string name="t_c802c46db199" formatted="false">Volver a trazar %1$s</string>
     <string name="t_c80ef9fdb73e" formatted="false">Flash disparado</string>
     <string name="t_c81f5771478f" formatted="false">" (%1$d no se pudieron leer)"</string>
     <string name="t_c82b0cc21458" formatted="false">línea de implantación frontal</string>
@@ -1549,6 +1558,7 @@
     <string name="t_e1b58551978a" formatted="false">Listo</string>
     <string name="t_e2286f0790b8" formatted="false">Añadir a la selección</string>
     <string name="t_e2c3ffae0535" formatted="false">Los controles se ocultan solos: toque para verlos. En la cuadrícula, mantenga pulsada una foto y arrástrela para reordenar. Ajustes y recorte en ⋮.</string>
+    <string name="t_e2c8d2c114fe" formatted="false">Usar mi trazo</string>
     <string name="t_e3334765d36a" formatted="false">Coincidencia %1$d %%</string>
     <string name="t_e35a80dee154" formatted="false">Contraseña (mín. %1$d caracteres)</string>
     <string name="t_e35bfade0a18" formatted="false">más arriba</string>
@@ -1741,6 +1751,7 @@
     <string name="t_fd34c795be45" formatted="false">Caderas niveladas</string>
     <string name="t_fd5316cbb849" formatted="false">hombros</string>
     <string name="t_fda144e2796e" formatted="false">Cuero visible a los lados, %</string>
+    <string name="t_fdbdf645094b" formatted="false">" · ajustado a la sombra"</string>
     <string name="t_fdc42854fa3c" formatted="false">Escala: iris del paciente, %1$s mm</string>
     <string name="t_fdf1055e24e6" formatted="false">vértice</string>
     <string name="t_fe18f806b021" formatted="false">Usted es responsable de obtener el consentimiento informado y de cumplir la normativa de datos de salud.</string>

@@ -97,7 +97,12 @@ data class StoredTrace(val layer: AnnotLayer, val points: List<Pt>, val closed: 
                        val estimated: Boolean, val metrics: LineMetrics?, val origin: String = "auto",
                        val previous: StoredTrace? = null,
                        /** Segmentos medidos (coordenadas de la original). */
-                       val guides: List<MeasureGuide> = emptyList()) {
+                       val guides: List<MeasureGuide> = emptyList(),
+                       /** Trazado a mano y ajustado a la sombra: la otra versión (el trazo del usuario tal cual, o el ajuste
+                        *  automático si se eligió el trazo), con sus medidas, para cambiar entre las dos. */
+                       val alt: List<Pt>? = null, val altMetrics: LineMetrics? = null,
+                       /** true si se muestra el trazo del usuario tal cual (sin el ajuste automático). */
+                       val userStroke: Boolean = false) {
     val name: String? get() = metrics?.name
 }
 
@@ -114,6 +119,8 @@ data class TraceSet(val baseAspect: Float, val traces: List<StoredTrace>, val re
     }
     fun byName(name: String) = traces.firstOrNull { it.name == name }
     val editedNames: Set<String> get() = traces.filter { it.previous != null }.mapNotNull { it.name }.toSet()
+    /** Trazos a mano con las dos versiones (ajuste automático y trazo del usuario): nombre → true si se ve el del usuario. */
+    val strokeChoice: Map<String, Boolean> get() = traces.filter { it.alt != null }.mapNotNull { t -> t.name?.let { it to t.userStroke } }.toMap()
 }
 
 /** JSON compacto de los trazos (4 decimales) y de sus medidas. */
@@ -147,6 +154,7 @@ object TraceJson {
         .put("closed", t.closed).put("filled", t.filled).put("est", t.estimated).put("origin", t.origin).apply {
             t.metrics?.let { put("m", metrics(it)) }
             t.previous?.let { put("prev", trace(it.copy(previous = null))) }
+            t.alt?.let { put("alt", pts(it)); t.altMetrics?.let { m -> put("altM", metrics(m)) }; put("user", t.userStroke) }
             val fin = { q: Pt -> q.x.isFinite() && q.y.isFinite() }
             if (t.guides.isNotEmpty()) put("guides", JSONArray().apply { t.guides.filter { fin(it.a) && fin(it.b) }.forEach { g -> put(JSONObject().put("l", g.label).put("p", pts(listOf(g.a, g.b))).put("k", g.key)) } })
         }
@@ -154,7 +162,8 @@ object TraceJson {
     private fun traceOf(o: JSONObject): StoredTrace = StoredTrace(AnnotLayer.valueOf(o.getString("layer")), ptsOf(o.getJSONArray("pts")),
         o.optBoolean("closed"), o.optBoolean("filled"), o.optBoolean("est"), o.optJSONObject("m")?.let(::metricsOf),
         o.optString("origin", "auto"), o.optJSONObject("prev")?.let(::traceOf),
-        o.optJSONArray("guides")?.let { a -> (0 until a.length()).map { i -> val g = a.getJSONObject(i); val p = ptsOf(g.getJSONArray("p")); MeasureGuide(g.getString("l"), p[0], p[1], g.optString("k")) } }.orEmpty())
+        o.optJSONArray("guides")?.let { a -> (0 until a.length()).map { i -> val g = a.getJSONObject(i); val p = ptsOf(g.getJSONArray("p")); MeasureGuide(g.getString("l"), p[0], p[1], g.optString("k")) } }.orEmpty(),
+        o.optJSONArray("alt")?.let(::ptsOf), o.optJSONObject("altM")?.let(::metricsOf), o.optBoolean("user"))
 
     fun write(s: TraceSet): String = JSONObject().put("v", 1).put("aspect", r(s.baseAspect)).put("at", s.confirmedAt)
         .put("app", com.photomed.app.BuildConfig.VERSION_NAME)
@@ -222,6 +231,8 @@ object ConfirmedTraces {
         val json = TraceJson.write(s)
         val f = file(context, uri)
         AtomicFile.write(f, json)
+        // las correcciones del usuario pasan a la memoria del paciente (pesan en sus fotos siguientes)
+        runCatching { LineMemory.saveConfirmed(context, uri, s) }
         tombstone(context, uri).delete()
         // marca de tiempo distinta aunque se guarde dos veces en el mismo milisegundo (claves de caché)
         synchronized(mem) {
@@ -296,13 +307,36 @@ object ConfirmedTraces {
     fun add(s: TraceSet, t: StoredTrace) = s.copy(traces = s.traces + t)
 
     /** Vuelve a trazar la línea [name]: conserva la versión anterior para revertir. */
-    fun replace(s: TraceSet, name: String, points: List<Pt>, metrics: LineMetrics?, guides: List<MeasureGuide> = emptyList()): TraceSet {
+    fun replace(s: TraceSet, name: String, points: List<Pt>, metrics: LineMetrics?, guides: List<MeasureGuide> = emptyList(),
+                alt: List<Pt>? = null, altMetrics: LineMetrics? = null): TraceSet {
         val old = s.byName(name) ?: return s
         val first = old.previous ?: old
-        val m = (metrics ?: old.metrics)?.copy(name = name, note = "Trazado de nuevo a mano")
-        val n = old.copy(points = points, metrics = m, origin = "editado", previous = first.copy(previous = null), closed = false, filled = false,
-            guides = guides)
+        val area = old.closed && old.filled
+        val m = if (area) old.metrics?.let { om ->
+            // zona (ojera, bolsa…): el contorno dibujado; el área se escala con la del polígono nuevo
+            val ratio = polyArea(points, s.baseAspect) / polyArea(old.points, s.baseAspect).coerceAtLeast(1e-9f)
+            om.copy(name = name, note = "Zona redibujada a mano", areaMm2 = om.areaMm2?.let { it * ratio })
+        } else (metrics ?: old.metrics)?.copy(name = name, note = "Trazado de nuevo a mano")
+        val n = old.copy(points = points, metrics = m, origin = "editado", previous = first.copy(previous = null), closed = area, filled = area,
+            guides = if (area) emptyList() else guides, alt = if (area) null else alt,
+            altMetrics = if (area) null else altMetrics?.copy(name = name, note = "Trazado a mano (sin ajuste automático)"), userStroke = false)
         return s.copy(traces = s.traces.map { if (it === old) n else it })
+    }
+
+    /** Área del polígono en coordenadas de la original (x por el ancho, y por el alto: [aspect] = alto / ancho). */
+    private fun polyArea(p: List<Pt>, aspect: Float): Float {
+        var a = 0f; var j = p.size - 1
+        for (i in p.indices) { a += (p[j].x + p[i].x) * (p[j].y - p[i].y) * aspect; j = i }
+        return kotlin.math.abs(a / 2)
+    }
+
+    /** Cambia entre el ajuste automático y el trazo del usuario tal cual (los dos se conservan). */
+    fun toggleStroke(s: TraceSet, name: String): TraceSet {
+        val t = s.byName(name) ?: return s
+        val alt = t.alt ?: return s
+        val n = t.copy(points = alt, metrics = t.altMetrics?.copy(name = name) ?: t.metrics, alt = t.points, altMetrics = t.metrics,
+            userStroke = !t.userStroke, guides = emptyList())
+        return s.copy(traces = s.traces.map { if (it === t) n else it })
     }
 
     /** Revierte la edición de [name] (vuelve a la versión anterior). */
@@ -381,7 +415,7 @@ object FreehandTrace {
             val kept = found.filter { q -> inside(q, path) || path.any { hypot(it.x - q.x, it.y - q.y) < mg } }
             return if (kept.size >= 3) Result(kept, true) else null
         }
-        val line = smooth(resample(path, 40))
+        val line = userLine(path)
         // recorte alrededor del trazo, a ~400 px de lado
         val l = length(line)
         val m = maxOf(0.3f * l, 24f / w)
@@ -397,13 +431,32 @@ object FreehandTrace {
         fun fromC(p: Pt) = Pt((p.x * cwF / sc + x0.toInt()) / w, (p.y * cwF / sc + y0.toInt()) / w)
         val axis = resample(line, 9).map(::toC)
         val lenC = length(axis)
-        // pasillo alrededor del trazo (±15 % de su longitud): el surco está donde el usuario lo dibujó
-        // o cerca; se busca también en los alrededores
-        val half = (0.15f * lenC).coerceIn(8f / cwF, 40f / cwF)
+        // pasillo alrededor del trazo (±8 % de su longitud): el surco está donde el usuario lo dibujó
+        val half = (SNAP_CORRIDOR * lenC).coerceIn(6f / cwF, 30f / cwF)
         val r = RidgeTracker.track(lum, axis, half, stations = 30, offsets = 16,
             minStrength = RegionTrace.MIN_STRENGTH, minContrast = RegionTrace.MIN_CONTRAST)
         crop.recycle()
-        val snapped = r?.points?.map(::fromC)?.let { RegionTrace.trimHooks(it) }?.takeIf { it.size >= 3 && length(it) >= 0.5f * l }
+        // más peso al trazo del usuario: el ajuste se acepta solo si conserva su dirección, casi toda su longitud y
+        // no se aparta de él; si no, se usa el trazo
+        val snapped = r?.points?.map(::fromC)?.let { RegionTrace.trimHooks(it) }?.takeIf { s ->
+            s.size >= 3 && length(s) >= SNAP_MIN_LEN * l && agree(s, line) >= SNAP_MIN_AGREE &&
+                s.map { q -> line.minOf { hypot(it.x - q.x, it.y - q.y) } }.average() <= SNAP_MAX_DEV * l }
         return if (snapped != null) Result(snapped, true) else Result(line, false)
+    }
+
+    /** El trazo del usuario suavizado (40 puntos). */
+    fun userLine(path: List<Pt>): List<Pt> = smooth(resample(path, 40))
+
+    /** Pasillo de búsqueda (fracción de la longitud del trazo) y condiciones para aceptar el ajuste a la sombra. */
+    const val SNAP_CORRIDOR = 0.08f
+    const val SNAP_MIN_LEN = 0.75f
+    const val SNAP_MIN_AGREE = 0.85f
+    const val SNAP_MAX_DEV = 0.06f
+
+    /** cos² del ángulo entre las direcciones (de extremo a extremo) de dos trazos. */
+    fun agree(a: List<Pt>, b: List<Pt>): Float {
+        val ax = a.last().x - a.first().x; val ay = a.last().y - a.first().y; val bx = b.last().x - b.first().x; val by = b.last().y - b.first().y
+        val na = hypot(ax, ay); val nb = hypot(bx, by); if (na < 1e-9f || nb < 1e-9f) return 0f
+        val c = (ax * bx + ay * by) / (na * nb); return c * c
     }
 }

@@ -250,39 +250,60 @@ fun PhotoViewerScreen(expId: String, zone: Zone, initialName: String, onBack: ()
     /** Trazo a mano alzada ([path] en la foto con su edición, unidades del ancho): surco nuevo o [target] de nuevo. */
     fun tracePath(ph: Photo, path: List<com.photomed.app.align.Pt>, target: String?) {
         val u = ph.uri.toString()
+        // una zona (ojera, bolsa…): el contorno dibujado tal cual, sin buscar sombras
+        val targetArea = target != null && annotsByUri[u].orEmpty().any { it.metrics?.name == target && it.closed && it.filled }
         scope.launch {
             traceBusy = true
             try {
                 val e = com.photomed.app.align.PhotoEdits.of(context, u)
                 val out = withContext(Dispatchers.Default) { runCatching {
                     val bmp = com.photomed.app.align.ImageOps.loadFull(context, ph.uri, 1600, e)
+                    val aE = bmp.height / bmp.width.toFloat()
+                    if (targetArea) {
+                        if (path.size < 3) return@runCatching null
+                        return@runCatching TraceOut(com.photomed.app.align.FreehandTrace.resample(path, 48), false, null, null, null, aE)
+                    }
                     val r = com.photomed.app.align.FreehandTrace.trace(bmp, path) ?: return@runCatching null
-                    val m = if (!com.photomed.app.align.PhotoAnnotator.enabled) null else com.photomed.app.align.PhotoAnnotator(context.applicationContext)
-                        .measureTrace(bmp, zone, com.photomed.app.align.PhotoAnnotator.extrasFor(context, ph.uri, 1600, crop34 = false), r.points)
-                    Triple(r, m, bmp.height / bmp.width.toFloat())
+                    val annot = if (!com.photomed.app.align.PhotoAnnotator.enabled) null else com.photomed.app.align.PhotoAnnotator(context.applicationContext)
+                    val extras = com.photomed.app.align.PhotoAnnotator.extrasFor(context, ph.uri, 1600, crop34 = false)
+                    val m = annot?.measureTrace(bmp, zone, extras, r.points)
+                    // ajustado a la sombra: también el trazo del usuario tal cual, para poder volver a él
+                    val raw = if (r.snapped && !com.photomed.app.align.FreehandTrace.isArea(path)) com.photomed.app.align.FreehandTrace.userLine(path) else null
+                    val rawM = raw?.let { annot?.measureTrace(bmp, zone, extras, it) }
+                    TraceOut(r.points, r.snapped, m, raw, rawM, aE)
                 }.getOrNull() }
                 if (out == null) { snackbar.showSnackbar(tr("No se pudo trazar ahí; dibuje una línea sobre el surco o rodéelo")); return@launch }
-                val (r, m, aE) = out
+                var savedName: String? = null
                 val ok = withContext(Dispatchers.IO) { com.photomed.app.data.PhotoLocks.on(u) {
                     val set = com.photomed.app.align.ConfirmedTraces.of(context, u)
-                        ?: com.photomed.app.align.ConfirmedTraces.fromLines(annotsByUri[u].orEmpty(), e, aE, com.photomed.app.align.TraceFrame.FULL)
-                    val orig = com.photomed.app.align.TraceMap.fromView(e, set.baseAspect, com.photomed.app.align.TraceFrame.FULL, r.points)
-                    val note = if (r.snapped) "Trazado a mano (ajustado a la sombra de la piel)" else "Trazado a mano (sin sombra clara: se usa el trazo)"
-                    val next = if (target != null && set.byName(target) != null) com.photomed.app.align.ConfirmedTraces.replace(set, target, orig, m)
-                        else {
-                            val name = com.photomed.app.align.ConfirmedTraces.nextAddedName(set)
-                            com.photomed.app.align.ConfirmedTraces.add(set, com.photomed.app.align.StoredTrace(com.photomed.app.align.AnnotLayer.FOLDS, orig,
-                                closed = false, filled = false, estimated = false,
-                                metrics = (m ?: com.photomed.app.align.LineMetrics("x")).copy(name = name, note = note), origin = "añadido"))
-                        }
+                        ?: com.photomed.app.align.ConfirmedTraces.fromLines(annotsByUri[u].orEmpty(), e, out.aE, com.photomed.app.align.TraceFrame.FULL)
+                    fun toOrig(p: List<com.photomed.app.align.Pt>) = com.photomed.app.align.TraceMap.fromView(e, set.baseAspect, com.photomed.app.align.TraceFrame.FULL, p)
+                    val orig = toOrig(out.points); val rawOrig = out.raw?.let(::toOrig)
+                    val note = if (out.snapped) "Trazado a mano (ajustado a la sombra de la piel)" else "Trazado a mano (sin sombra clara: se usa el trazo)"
+                    val next = if (target != null && set.byName(target) != null) {
+                        savedName = target
+                        com.photomed.app.align.ConfirmedTraces.replace(set, target, orig, out.m, alt = rawOrig, altMetrics = out.rawM)
+                    } else {
+                        val name = com.photomed.app.align.ConfirmedTraces.nextAddedName(set); savedName = name
+                        com.photomed.app.align.ConfirmedTraces.add(set, com.photomed.app.align.StoredTrace(com.photomed.app.align.AnnotLayer.FOLDS, orig,
+                            closed = false, filled = false, estimated = false,
+                            metrics = (out.m ?: com.photomed.app.align.LineMetrics("x")).copy(name = name, note = note), origin = "añadido",
+                            alt = rawOrig, altMetrics = out.rawM?.copy(name = name, note = "Trazado a mano (sin ajuste automático)")))
+                    }
                     com.photomed.app.align.ConfirmedTraces.save(context, u, next)
                 } }
                 savedInPhoto[u] = ok
-                if (com.photomed.app.align.AnnotLayer.FOLDS !in layersState.value) layersState.value = layersState.value + com.photomed.app.align.AnnotLayer.FOLDS
+                if (!targetArea && com.photomed.app.align.AnnotLayer.FOLDS !in layersState.value) layersState.value = layersState.value + com.photomed.app.align.AnnotLayer.FOLDS
                 userVersion++
-                snackbar.showSnackbar((if (target != null) tr("«%1\$s» trazado de nuevo", target) else tr("Surco añadido")) +
-                    (if (!r.snapped) tr(" (se usó su trazo: no se halló una sombra clara)") else "") +
-                    (if (!ok) tr(" · guardado en la app (no se pudo escribir en la foto)") else ""))
+                val msg = (if (target != null) tr("«%1\$s» trazado de nuevo", target) else tr("Surco añadido")) +
+                    (if (!out.snapped && !targetArea) tr(" (se usó su trazo: no se halló una sombra clara)") else "") +
+                    (if (!ok) tr(" · guardado en la app (no se pudo escribir en la foto)") else "")
+                // ajustado automáticamente: deshacer el ajuste y quedarse con el trazo tal cual
+                val name = savedName
+                if (out.raw != null && name != null) {
+                    val res = snackbar.showSnackbar(msg + tr(" · ajustado a la sombra"), actionLabel = tr("Usar mi trazo"), duration = androidx.compose.material3.SnackbarDuration.Long)
+                    if (res == androidx.compose.material3.SnackbarResult.ActionPerformed) mutateTraces(ph) { com.photomed.app.align.ConfirmedTraces.toggleStroke(it, name) }
+                } else snackbar.showSnackbar(msg)
             } finally { traceBusy = false }
         }
     }
@@ -536,11 +557,15 @@ fun PhotoViewerScreen(expId: String, zone: Zone, initialName: String, onBack: ()
                         onConfirm = { mutateTraces(current) { it } },
                         onRegenerate = { confirmRegen = true },
                         onEdit = { name -> traceTarget = name; tracing = true; metricsSheet = false
-                            scope.launch { snackbar.showSnackbar(tr("Vuelva a dibujar «%1\$s»: una línea por donde se ve, o rodee el área", name)) } },
+                            val isArea = lines.orEmpty().any { it.metrics?.name == name && it.closed && it.filled }
+                            scope.launch { snackbar.showSnackbar(if (isArea) tr("Vuelva a dibujar «%1\$s»: rodee la zona", name)
+                                else tr("Vuelva a dibujar «%1\$s»: una línea por donde se ve, o rodee el área", name)) } },
                         onRevert = { name -> mutateTraces(current) { com.photomed.app.align.ConfirmedTraces.revert(it, name) } },
                         edited = set?.editedNames.orEmpty(), savedInPhoto = savedInPhoto[u] != false,
                         onTraceManual = { traceTarget = null; tracing = true; metricsSheet = false
-                            scope.launch { snackbar.showSnackbar(tr("Dibuje sobre el surco: una línea por donde se ve, o rodee el área")) } }),
+                            scope.launch { snackbar.showSnackbar(tr("Dibuje sobre el surco: una línea por donde se ve, o rodee el área")) } },
+                        onToggleStroke = { name -> mutateTraces(current) { com.photomed.app.align.ConfirmedTraces.toggleStroke(it, name) } },
+                        strokeChoice = set?.strokeChoice.orEmpty()),
                     onSelectLine = { l, key -> selected = l; selectedKey = key; focusTick++; if (l.layer !in layersState.value) layersState.value = layersState.value + l.layer },
                     selected = selected, selectedKey = selectedKey,
                     modifier = mod)
@@ -899,11 +924,14 @@ private fun PhotoPage(photo: Photo, zone: Zone, layers: Set<com.photomed.app.ali
             com.photomed.app.align.PhotoAnnotator.putNote(key, tr("Análisis no disponible")); value = emptyList()
             onAnalyzed(emptyList(), tr("Análisis no disponible")); return@produceState
         }
+        val a0 = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { com.photomed.app.align.ConfirmedTraces.originalAspect(context, photo.uri) }
         value = hit ?: runCatching {
             com.photomed.app.align.PhotoAnnotator(context.applicationContext)
                 .analyze(com.photomed.app.align.ImageOps.loadFull(context, photo.uri, 1600, edit), zone,
                     kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { com.photomed.app.align.PhotoAnnotator.extrasFor(context, photo.uri, 1600, crop34 = false) },
-                    user = user, priors = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { com.photomed.app.align.LineMemory.priors(context, previous) }, memoryUri = u)
+                    user = user, priors = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { com.photomed.app.align.LineMemory.priors(context, previous) }, memoryUri = u,
+                    memoryToOriginal = a0.let { a -> { pts: List<com.photomed.app.align.Pt> -> com.photomed.app.align.TraceMap.fromView(edit, a, com.photomed.app.align.TraceFrame.FULL, pts) } },
+                    memoryAspect0 = a0)
         }.getOrNull()?.let { (lines, note) ->
             com.photomed.app.align.PhotoAnnotator.put(key, lines); com.photomed.app.align.PhotoAnnotator.putNote(key, note); lines
         } ?: emptyList<com.photomed.app.align.AnnotLine>().also {
@@ -1189,3 +1217,7 @@ internal fun sideInOriginal(side: String, e: com.photomed.app.align.ImageEdit): 
     val m = if (e.mirror) com.photomed.app.align.rotateSide(side, com.photomed.app.align.ImageEdit(mirror = true)) else side
     return com.photomed.app.align.rotateSide(m, com.photomed.app.align.ImageEdit(rot = (4 - e.rot % 4) % 4))
 }
+
+/** Resultado de un trazo a mano: el ajustado (o el del usuario), sus medidas y, si se ajustó, el trazo tal cual. */
+private class TraceOut(val points: List<com.photomed.app.align.Pt>, val snapped: Boolean, val m: com.photomed.app.align.LineMetrics?,
+                       val raw: List<com.photomed.app.align.Pt>?, val rawM: com.photomed.app.align.LineMetrics?, val aE: Float)
