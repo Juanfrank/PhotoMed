@@ -13,7 +13,7 @@ import kotlin.math.roundToInt
 enum class AnnotLayer(private val es: String) {
     CONTOUR(trn("Contorno")), HAIRLINE(trn("Línea del pelo")), EYES(trn("Ojos y cejas")), NOSE(trn("Nariz")), LIPS(trn("Labios")), FOLDS(trn("Surcos")),
     FOREHEAD(trn("Frente")), GLABELLA(trn("Ceño")), CROWS_FEET(trn("Patas de gallo")), DARK_CIRCLES(trn("Ojeras")), EYE_BAGS(trn("Bolsas palpebrales")),
-    JAWLINE(trn("Línea mandibular")), PAPADA(trn("Papada")),
+    JAWLINE(trn("Línea mandibular")), PAPADA(trn("Papada")), PLANES(trn("Planos de referencia")),
     INFRAORBITAL(trn("Líneas infraorbitarias")), PERIORAL(trn("Líneas periorales")),
     // diagrama del cuerpo (manos, pies, tronco y miembros: ver BodyDiagram)
     BODY_AXES(trn("Ejes y articulaciones")), FINGERS(trn("Dedos")), NAILS(trn("Uñas")), BODY_POINTS(trn("Puntos de referencia")),
@@ -254,6 +254,8 @@ object FaceAnnotations {
         }
         // arrugas y surcos: el ancho medido, como segmento perpendicular en el centro de la línea
         sc?.let { (mm, _) -> for (i in out.indices) out[i] = withWidthGuide(out[i], mm) }
+        // planos de referencia (Frankfurt, bipupilar, línea media)
+        runCatching { ReferencePlanes.fromMesh(mesh, sc) }.getOrNull()?.let { out += it }
         return out
     }
 
@@ -1076,7 +1078,11 @@ class PhotoAnnotator(private val context: Context) {
         }
         val scalpFront = zone.guide == com.photomed.app.data.GuideType.SCALP_FRONT
         // perfil: cuello y papada por la silueta (fuera de la puerta)
-        val prof = nat.profileMask?.let { m -> runCatching { Jawline.profile(m, bmp.width, bmp.height) }.getOrNull() }.orEmpty()
+        val prof = nat.profileMask?.let { m -> runCatching { Jawline.profile(m, bmp.width, bmp.height) }.getOrNull() }.orEmpty() +
+            // planos de referencia del perfil: silueta, y el ojo y la oreja de la malla o de ML Kit para Frankfurt
+            nat.profileMask?.let { m -> runCatching { ReferencePlanes.profilePoints(m, bmp.width, bmp.height, ReferencePlanes.facingRight(nat.mesh, nat.points), ReferencePlanes.noseOf(nat.mesh, nat.points))?.let { pp ->
+                val (t, o, a) = ReferencePlanes.profileAnchors(pp, nat.mesh, nat.points)
+                ReferencePlanes.profile(pp, null, t, o, a) } }.getOrNull() }.orEmpty()
         val mesh = nat.mesh
         if (mesh != null && nat.crop != null && nat.cropBmp != null) {
             run {
@@ -1116,6 +1122,8 @@ class PhotoAnnotator(private val context: Context) {
                     .filter { l -> l.metrics?.name?.let { it in user?.dismissed.orEmpty() } != true }
                 if (scalpFront) return@withContext scalpFrontLines(lines, measured = false) to
                     tr("Cabeza inclinada sin malla facial completa: solo el contorno, los ojos y la línea del pelo, sin medidas.")
+                if (prof.isNotEmpty()) return@withContext (lines.filter { it.layer != AnnotLayer.PAPADA } + prof) to
+                    tr("Perfil: sin malla facial; el cuello, la papada y los planos de referencia se miden por la silueta.")
                 return@withContext lines to (tr("No se pudo obtener la malla facial completa%1\$s: solo se miden los surcos " +
                     "(nasogeniano, marioneta, valle lagrimal); frente, ceño, patas de gallo y ojeras necesitan la malla.", err) +
                     (beardNote(info)?.let { " $it" } ?: ""))

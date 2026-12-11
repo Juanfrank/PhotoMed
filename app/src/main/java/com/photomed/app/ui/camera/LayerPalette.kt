@@ -24,7 +24,7 @@ object LayerPalette {
     const val HALO_ALPHA = 0.6f
 
     fun family(l: AnnotLayer): Family = when (l) {
-        AnnotLayer.CONTOUR, AnnotLayer.EYES, AnnotLayer.NOSE, AnnotLayer.LIPS, AnnotLayer.JAWLINE -> Family.STRUCTURE
+        AnnotLayer.CONTOUR, AnnotLayer.EYES, AnnotLayer.NOSE, AnnotLayer.LIPS, AnnotLayer.JAWLINE, AnnotLayer.PLANES -> Family.STRUCTURE
         AnnotLayer.FOLDS, AnnotLayer.FOREHEAD, AnnotLayer.GLABELLA, AnnotLayer.CROWS_FEET, AnnotLayer.INFRAORBITAL, AnnotLayer.PERIORAL -> Family.LINES
         AnnotLayer.DARK_CIRCLES, AnnotLayer.EYE_BAGS, AnnotLayer.PAPADA -> Family.VOLUME
         AnnotLayer.HAIRLINE, AnnotLayer.SCALP_MAP, AnnotLayer.HAIR_PART -> Family.HAIR
@@ -35,7 +35,7 @@ object LayerPalette {
     fun argb(l: AnnotLayer): Int = (when (l) {
         // estructura: fríos y neutros
         AnnotLayer.CONTOUR -> 0xFF7CF5E4; AnnotLayer.EYES -> 0xFF80D8FF; AnnotLayer.NOSE -> 0xFFD1C4E9
-        AnnotLayer.LIPS -> 0xFFF8BBD0; AnnotLayer.JAWLINE -> 0xFFE0F7FA
+        AnnotLayer.LIPS -> 0xFFF8BBD0; AnnotLayer.JAWLINE -> 0xFFE0F7FA; AnnotLayer.PLANES -> 0xFFB9F6CA
         // arrugas y surcos: amarillos y anaranjados
         AnnotLayer.FOREHEAD -> 0xFFFFF176; AnnotLayer.CROWS_FEET -> 0xFFFFCC80; AnnotLayer.GLABELLA -> 0xFFFFAB91
         AnnotLayer.FOLDS -> 0xFFFFAB40; AnnotLayer.INFRAORBITAL -> 0xFFFFF8E1; AnnotLayer.PERIORAL -> 0xFFFFC1B3
