@@ -281,7 +281,8 @@ class NewFacesAnnotTest {
             // los números no se superponen a los trazos (ni entre sí), salvo falta de sitio
             val r = 5.5f * 3f / 1080f
             val pl = com.photomed.app.align.MeasureNumbering.place(lines, nums, r, lines)
-            val segs = lines.filter { it.points.size >= 2 }.flatMap { l -> (1 until l.points.size).map { l.points[it - 1] to l.points[it] } +
+            // los planos de referencia cruzan la cara de lado a lado: un número sobre ellos no tapa ningún trazo medido
+            val segs = lines.filter { it.points.size >= 2 && it.layer != AnnotLayer.PLANES }.flatMap { l -> (1 until l.points.size).map { l.points[it - 1] to l.points[it] } +
                 if (l.closed) listOf(l.points.last() to l.points.first()) else emptyList() }
             fun segDist(q: Pt, a: Pt, b: Pt): Float { val vx = b.x - a.x; val vy = b.y - a.y; val l2 = vx * vx + vy * vy
                 val t = if (l2 < 1e-12f) 0f else (((q.x - a.x) * vx + (q.y - a.y) * vy) / l2).coerceIn(0f, 1f)
