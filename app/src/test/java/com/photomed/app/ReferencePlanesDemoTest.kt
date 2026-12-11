@@ -92,6 +92,7 @@ class ReferencePlanesDemoTest {
                 val e = js.getJSONObject(k); val mesh = meshOf(e) ?: continue
                 val img = load(dir, e.optString("image", k)) ?: continue
                 val lines = ReferencePlanes.fromMesh(mesh, scale(mesh))
+                println("POSE $dir/$k: " + runCatching { com.photomed.app.align.HeadPose.fit(com.photomed.app.align.FaceAnnotations.keysFromMesh(mesh)) }.getOrNull()?.let { "rms=%.2f yaw=%.1f pitch=%.1f".format(it.rms, it.yaw, it.pitch) })
                 if (lines.isEmpty()) continue
                 tiles += draw(img, lines, "$label · $k")
                 if (dir == "rostro_frontal") frontN++ else oblN++

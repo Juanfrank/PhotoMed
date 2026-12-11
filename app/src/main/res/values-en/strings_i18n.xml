@@ -109,7 +109,6 @@
     <string name="t_0fc849586481" formatted="false">Foot (left of the image)</string>
     <string name="t_0fd0188c9af3" formatted="false">Thighs contracted</string>
     <string name="t_0fe9d2ab08a2" formatted="false">Settings</string>
-    <string name="t_0ffecedf5045" formatted="false">Head pitch estimated from Frankfurt (+ chin up), °</string>
     <string name="t_1013f0d542fe" formatted="false">Foot on the %1$s of the image: the nails are visible; show the sole</string>
     <string name="t_10301d22d36a" formatted="false">Probable type</string>
     <string name="t_107dd702208f" formatted="false">Share the error log</string>
@@ -1256,6 +1255,7 @@
     <string name="t_b38eca360607" formatted="false">Lower-leg thickness / its length, %</string>
     <string name="t_b3b61ca0d41f" formatted="false">" · baseline"</string>
     <string name="t_b3b8178300c4" formatted="false">different white balance</string>
+    <string name="t_b3f51a21d040" formatted="false">Head pitch vs Frankfurt (+ chin up), °</string>
     <string name="t_b4191e0c89c6" formatted="false">Buttocks</string>
     <string name="t_b44f17037109" formatted="false">Cloudy / shade (≈ 6500 K)</string>
     <string name="t_b49f5e4ef251" formatted="false">Take the first one</string>

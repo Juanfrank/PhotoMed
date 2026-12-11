@@ -30,10 +30,35 @@ object ReferencePlanes {
     /** Malla de MediaPipe: orbitale (piel sobre el reborde orbitario inferior) y tragion (contorno junto al trago). */
     val ORBITALE_R = 119; val ORBITALE_L = 348
     val TRAGION_R = intArrayOf(234, 93); val TRAGION_L = intArrayOf(454, 323)
-    /** Distancia media orbitale–tragion de perfil en un adulto (mm, aprox.): para pasar la diferencia de alturas a grados. */
     /** Desplazamiento de la punta nasal (en interpupilares) a partir del cual la cara se trata como oblicua. */
     const val OBLIQUE_YAW = 0.15f
-    const val ORBITALE_TRAGION_MM = 78f
+
+    /**
+     * Tragion y orbitale (lado izquierdo del paciente, x > 0) en el modelo 3D canónico de la malla ([HeadModel], cm; y arriba,
+     * z hacia la cámara). El tragion no está en la malla: queda ≈ 1 cm por detrás del contorno de la cara junto a la oreja
+     * (malla 454, `oval_8`, a (7,66; 0,67; −2,44)) y a ≈ 8 cm del orbitale. El orbitale, ≈ 1,5 cm bajo la pupila y por
+     * detrás del párpado. La altura del tragion inclina la recta orbitale–tragion del modelo lo mismo que el modelo se aparta
+     * del plano de Frankfurt (ver [Standardization.PITCH_ZERO] y la calibración de [HeadPose]), así que con la cabeza en
+     * Frankfurt la recta proyectada queda horizontal de perfil.
+     */
+    private val ORBITALE_3D = floatArrayOf(3.2f, 1.1f, 3.1f)
+    private val TRAGION_3D: FloatArray = run {
+        // cabeceo crudo del modelo con la cabeza en Frankfurt: 0,85·4 + 2,44 ≈ 5,8° (mirando abajo)
+        val sp = kotlin.math.sin(Math.toRadians(0.85 * Standardization.PITCH_ZERO + 2.44)).toFloat()
+        val dz = -3.5f - ORBITALE_3D[2]
+        floatArrayOf(7.6f, ORBITALE_3D[1] + sp * dz, -3.5f)
+    }
+    private fun mirror(p: FloatArray) = floatArrayOf(-p[0], p[1], p[2])
+
+    /** Pose de la cabeza por el ajuste de la malla al modelo 3D (null si el ajuste es malo). */
+    fun poseOf(mesh: List<Pt>): HeadPose.Fit? =
+        runCatching { HeadPose.fit(FaceAnnotations.keysFromMesh(mesh)) }.getOrNull()?.takeIf { it.rms < 1.0f }
+
+    /** Tragion derecho e izquierdo del paciente proyectados desde el modelo 3D con la pose de [fit]. */
+    fun tragions(fit: HeadPose.Fit): Pair<Pt, Pt> = fit.project(mirror(TRAGION_3D)) to fit.project(TRAGION_3D)
+
+    /** Cabeceo respecto de Frankfurt (+ barbilla arriba), por la pose de la malla calibrada (ver [Standardization]). */
+    fun frankfurtPitch(fit: HeadPose.Fit): Float = fit.pitch + Standardization.PITCH_ZERO
 
     private fun d(a: Pt, b: Pt) = hypot(a.x - b.x, a.y - b.y)
     private fun mid(a: Pt, b: Pt) = Pt((a.x + b.x) / 2, (a.y + b.y) / 2)
@@ -69,23 +94,22 @@ object ReferencePlanes {
         val ex = Pt((pl.x - pr.x) / ipd, (pl.y - pr.y) / ipd)
         var up = Pt(ex.y, -ex.x); if (up.y > 0) up = Pt(-up.x, -up.y)
         val mm = sc?.first
-        fun tragion(idx: IntArray) = mid(mesh[idx[0]], mesh[idx[1]])
-        val oR = mesh[ORBITALE_R]; val oL = mesh[ORBITALE_L]; val tR = tragion(TRAGION_R); val tL = tragion(TRAGION_L)
+        // pose de la cabeza: el tragion real (detrás del contorno) y el cabeceo respecto de Frankfurt salen del modelo 3D
+        val fit = poseOf(mesh)
+        fun contour(idx: IntArray) = mid(mesh[idx[0]], mesh[idx[1]])
+        val (tR, tL) = fit?.let { tragions(it) } ?: (contour(TRAGION_R) to contour(TRAGION_L))
+        val oR = mesh[ORBITALE_R]; val oL = mesh[ORBITALE_L]
+        val pitch = fit?.let { trn("Cabeceo respecto de Frankfurt (+ barbilla arriba), °") to frankfurtPitch(it) }
         // giro: la nariz se aparta del punto medio de los cantos internos
         val canthi = mid(mesh[133], mesh[362])
         val yaw = ((mesh[1].x - canthi.x) * ex.x + (mesh[1].y - canthi.y) * ex.y) / ipd
         val oblique = abs(yaw) > OBLIQUE_YAW
-        // altura (hacia arriba, en mm o en interpupilares) de q respecto de p
-        fun rise(p: Pt, q: Pt) = ((q.x - p.x) * up.x + (q.y - p.y) * up.y).let { if (mm != null) it * mm else it / ipd }
-        // cabeceo por Frankfurt: tragion más bajo que el orbitale = barbilla arriba (extensión)
-        fun pitch(o: Pt, t: Pt): Float? = mm?.let { deg(atan((rise(t, o) / ORBITALE_TRAGION_MM).toDouble())) }
         if (!oblique) {
             // Frankfurt de canto: recta por los dos orbitales, prolongada hasta los tragiones
             val fh = listOf(projectOn(tR, oR, oL), projectOn(tL, oR, oL))
             val f = listOfNotNull(
                 trn("Plano de Frankfurt respecto de la horizontal de la foto, °") to tilt(oR, oL),
-                trn("Plano de Frankfurt respecto de la línea bipupilar, °") to (tilt(oR, oL) - tilt(pr, pl)),
-                listOfNotNull(pitch(oR, tR), pitch(oL, tL)).takeIf { it.isNotEmpty() }?.let { trn("Cabeceo estimado por Frankfurt (+ barbilla arriba), °") to it.average().toFloat() })
+                trn("Plano de Frankfurt respecto de la línea bipupilar, °") to (tilt(oR, oL) - tilt(pr, pl)), pitch)
             out += AnnotLine(AnnotLayer.PLANES, fh, false, metrics = metrics(trn("Plano de Frankfurt"), f, sc))
             listOf(oR, oL, tR, tL).forEach { out += dot(it, 0.006f) }
             // bipupilar
@@ -100,12 +124,12 @@ object ReferencePlanes {
                 trn("Desviación del labio superior, %1\$s").replace("%1\$s", unit) to lateral(mesh[0]),
                 trn("Desviación del mentón, %1\$s").replace("%1\$s", unit) to lateral(mesh[152])), sc))
         } else {
-            // oblicua: el lado visible es el del contorno más alejado de la nariz
+            // oblicua: el lado visible es el de la oreja más alejada de la nariz; orbitale de la malla, tragion del modelo 3D
             val rightVisible = d(tR, mesh[1]) > d(tL, mesh[1])
             val o = if (rightVisible) oR else oL; val t = if (rightVisible) tR else tL
-            // la oreja fuera del encuadre: sin tragion no hay plano
-            if (t.x < 0.01f || t.x > 0.99f || t.y < 0.01f) return out
-            val f = listOfNotNull(trn("Plano de Frankfurt respecto de la horizontal de la foto, °") to tilt(t, o))
+            // sin modelo 3D, la oreja fuera del encuadre deja sin tragion
+            if (fit == null && (t.x < 0.01f || t.x > 0.99f || t.y < 0.01f)) return out
+            val f = listOfNotNull(trn("Plano de Frankfurt respecto de la horizontal de la foto, °") to tilt(t, o), pitch)
             out += AnnotLine(AnnotLayer.PLANES, extend(t, o, 0.25f), false, metrics = metrics(trn("Plano de Frankfurt"), f, sc))
             out += dot(o, 0.006f); out += dot(t, 0.006f)
         }
@@ -141,7 +165,8 @@ object ReferencePlanes {
      */
     fun profileAnchors(p: Profile, mesh: List<Pt>?, points: Map<String, Pt>): Triple<Pt?, Pt?, Pt?> {
         if (mesh != null && mesh.size >= 468) {
-            val tR = mid(mesh[TRAGION_R[0]], mesh[TRAGION_R[1]]); val tL = mid(mesh[TRAGION_L[0]], mesh[TRAGION_L[1]])
+            val (tR, tL) = poseOf(mesh)?.let { tragions(it) }
+                ?: (mid(mesh[TRAGION_R[0]], mesh[TRAGION_R[1]]) to mid(mesh[TRAGION_L[0]], mesh[TRAGION_L[1]]))
             val right = d(tR, p.pronasale) >= d(tL, p.pronasale)
             return Triple(if (right) tR else tL, mesh[if (right) ORBITALE_R else ORBITALE_L], mesh[if (right) 129 else 358])
         }

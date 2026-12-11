@@ -2,6 +2,14 @@
 
 Registro de cambios de cada versión, de la más reciente a la más antigua.
 
+## 2.87 — 11 de diciembre de 2026
+
+- **Plano de Frankfurt con la malla en 3D**: cuando la cara tiene malla facial (de frente, oblicua o de perfil), la pose
+  de la cabeza se ajusta al modelo 3D de la malla y el **tragion** se coloca donde está de verdad, ≈ 1 cm por detrás del
+  contorno de la cara junto a la oreja, aunque el pelo tape la oreja o quede fuera del encuadre. El **cabeceo respecto de
+  Frankfurt** sale de esa pose, ya calibrada en la app, también sin escala en mm y también en las fotos oblicuas. Sin
+  malla, o si el ajuste es malo, se usa el contorno como antes.
+
 ## 2.86 — 11 de diciembre de 2026
 
 - **Planos de referencia** (capa nueva «Planos de referencia», familia Estructura):

@@ -109,7 +109,6 @@
     <string name="t_0fc849586481" formatted="false">Pie (izquierda de la imagen)</string>
     <string name="t_0fd0188c9af3" formatted="false">Muslos contraídos</string>
     <string name="t_0fe9d2ab08a2" formatted="false">Ajustes</string>
-    <string name="t_0ffecedf5045" formatted="false">Cabeceo estimado por Frankfurt (+ barbilla arriba), °</string>
     <string name="t_1013f0d542fe" formatted="false">Pie a la %1$s de la imagen: se ven las uñas; muestre la planta</string>
     <string name="t_10301d22d36a" formatted="false">Tipo probable</string>
     <string name="t_107dd702208f" formatted="false">Compartir el registro de errores</string>
@@ -1256,6 +1255,7 @@
     <string name="t_b38eca360607" formatted="false">Grosor de la pierna / su largo, %</string>
     <string name="t_b3b61ca0d41f" formatted="false">" · basal"</string>
     <string name="t_b3b8178300c4" formatted="false">balance de blancos distinto</string>
+    <string name="t_b3f51a21d040" formatted="false">Cabeceo respecto de Frankfurt (+ barbilla arriba), °</string>
     <string name="t_b4191e0c89c6" formatted="false">Glúteos</string>
     <string name="t_b44f17037109" formatted="false">Nublado / sombra (≈ 6500 K)</string>
     <string name="t_b49f5e4ef251" formatted="false">Tomar la primera</string>

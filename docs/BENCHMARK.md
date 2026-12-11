@@ -356,8 +356,8 @@ valorables, sin gafas de sol ni fotos demasiado oscuras). Prueba: `DarkCircleAud
 
 | Plano / medida | Definición usada | Referencia | Fuente |
 |---|---|---|---|
-| Plano de Frankfurt | Orbitale (borde infraorbitario, malla 119/348) – tragion (contorno a la altura de la oreja, malla 234+93 / 454+323) | Horizontal con la cabeza en posición natural | Ann. Hum. Biol. 2025, doi 10.1080/03014460.2025.2536162; PMC11826790 |
-| Cabeceo por Frankfurt | atan(altura tragion→orbitale / 78 mm) | 0° = cabeza en Frankfurt | distancia orbitale–tragion media de adultos ≈ 75–80 mm |
+| Plano de Frankfurt | Orbitale (borde infraorbitario, malla 119/348) – tragion (proyectado desde el modelo 3D de la malla con la pose de la cabeza, ≈ 1 cm por detrás del contorno 234/454; sin ajuste, el contorno 234+93 / 454+323) | Horizontal con la cabeza en posición natural | Ann. Hum. Biol. 2025, doi 10.1080/03014460.2025.2536162; PMC11826790 |
+| Cabeceo respecto de Frankfurt | Pose de la malla ajustada al modelo 3D, con el cero de Frankfurt ya calibrado en la app (`Standardization.PITCH_ZERO`) | 0° = cabeza en Frankfurt | calibración de `HeadPose` (LFW, error medio ≈ 2°) |
 | Línea bipupilar | Centro de los iris | Paralela a Frankfurt de frente | PMC13526246 |
 | Línea media facial | Perpendicular a la bipupilar por el punto medio de los cantos internos | Punta nasal, labio y mentón sobre ella | PMC13526246 |
 | Línea E (Ricketts) | Pronasale–pogonion | Labio superior ≈ −4 mm, inferior ≈ −2 mm (adulto) | gsortho.ma/ricketts-e-line; aso.org.au (cefalometría) |
@@ -379,9 +379,11 @@ valorables, sin gafas de sol ni fotos demasiado oscuras). Prueba: `DarkCircleAud
 
 **Límites.**
 
-- El tragion de la malla es el contorno de la cara a la altura de la oreja, no el punto cutáneo exacto. El cabeceo de
-  frente sale entre +1° y +9° en fotos que parecen niveladas, así que se trata como orientativo y solo se da con escala
-  en mm.
+- El tragion se proyecta desde un modelo 3D medio: queda sobre la oreja en las fotos de prueba (de frente y oblicuas),
+  pero no es el punto exacto de cada paciente. Con la primera versión (altura del contorno, con escala en mm) el
+  cabeceo salía entre +1° y +9° en fotos niveladas. Con la pose de la malla queda entre −3° y +6°, salvo en las cabezas
+  claramente inclinadas. Si el ajuste es malo (error > 1 cm del modelo, como en una de las 7 oblicuas), se vuelve al
+  contorno y no se da el cabeceo.
 - Sin escala, las distancias de perfil van en % de la longitud nasal.
 - Ninguna de estas medidas reemplaza una cefalometría radiográfica.
 
