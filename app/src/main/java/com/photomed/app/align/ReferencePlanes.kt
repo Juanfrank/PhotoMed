@@ -30,6 +30,8 @@ object ReferencePlanes {
     /** Malla de MediaPipe: orbitale (piel sobre el reborde orbitario inferior) y tragion (contorno junto al trago). */
     val ORBITALE_R = 119; val ORBITALE_L = 348
     val TRAGION_R = intArrayOf(234, 93); val TRAGION_L = intArrayOf(454, 323)
+    /** Línea media de la malla, de la frente al mentón. */
+    private val MIDLINE = intArrayOf(10, 151, 9, 8, 168, 6, 197, 195, 5, 4, 1, 2, 164, 0, 13, 14, 17, 18, 200, 199, 175, 152)
     /** Desplazamiento de la punta nasal (en interpupilares) a partir del cual la cara se trata como oblicua. */
     const val OBLIQUE_YAW = 0.15f
 
@@ -129,9 +131,24 @@ object ReferencePlanes {
             val o = if (rightVisible) oR else oL; val t = if (rightVisible) tR else tL
             // sin modelo 3D, la oreja fuera del encuadre deja sin tragion
             if (fit == null && (t.x < 0.01f || t.x > 0.99f || t.y < 0.01f)) return out
-            val f = listOfNotNull(trn("Plano de Frankfurt respecto de la horizontal de la foto, °") to tilt(t, o), pitch)
-            out += AnnotLine(AnnotLayer.PLANES, extend(t, o, 0.25f), false, metrics = metrics(trn("Plano de Frankfurt"), f, sc))
+            val oFar = if (rightVisible) oL else oR
+            // con la pose 3D y los dos ojos a la vista (giro < 50°): el plano en perspectiva, del tragion visible a los dos
+            // orbitales (el tragion del otro lado queda tapado por la cabeza y no se dibuja)
+            val whole = fit != null && abs(fit.yaw) < 50f
+            val f = listOfNotNull(trn("Plano de Frankfurt respecto de la horizontal de la foto, °") to tilt(t, o),
+                if (whole) trn("Plano de Frankfurt respecto de la línea bipupilar, °") to (tilt(oR, oL) - tilt(pr, pl)) else null, pitch)
+            out += if (whole) AnnotLine(AnnotLayer.PLANES, listOf(t, o, oFar), false, metrics = metrics(trn("Plano de Frankfurt"), f, sc))
+                else AnnotLine(AnnotLayer.PLANES, extend(t, o, 0.25f), false, metrics = metrics(trn("Plano de Frankfurt"), f, sc))
             out += dot(o, 0.006f); out += dot(t, 0.006f)
+            if (whole) {
+                out += dot(oFar, 0.006f)
+                // bipupilar: las dos pupilas se ven
+                out += AnnotLine(AnnotLayer.PLANES, extend(pr, pl, 0.6f), false, metrics = metrics(trn("Línea bipupilar"),
+                    listOf(trn("Inclinación respecto de la horizontal de la foto, °") to tilt(pr, pl)), sc))
+                // línea media: el perfil medio de la malla (frente, dorso y punta nasal, labios y mentón), que en oblicua
+                // ya no es recta; sin desviaciones, que en perspectiva no son medibles en la foto
+                out += AnnotLine(AnnotLayer.PLANES, MIDLINE.map { mesh[it] }, false)
+            }
         }
         return out
     }

@@ -2,6 +2,16 @@
 
 Registro de cambios de cada versión, de la más reciente a la más antigua.
 
+## 2.88 — 11 de diciembre de 2026
+
+- **Planos de referencia completos en la foto oblicua**: con la malla facial y los dos ojos a la vista (giro < 50°),
+  además del Frankfurt del lado visible se dibujan:
+  - el plano de Frankfurt en perspectiva, del tragion visible a los dos orbitales, con su diferencia respecto de la
+    bipupilar;
+  - la **línea bipupilar**;
+  - la **línea media facial**: el perfil medio de la malla, de la frente al mentón. En oblicua se dibuja sin medir
+    desviaciones, porque en perspectiva no son medibles en la foto.
+
 ## 2.87 — 11 de diciembre de 2026
 
 - **Plano de Frankfurt con la malla en 3D**: cuando la cara tiene malla facial (de frente, oblicua o de perfil), la pose

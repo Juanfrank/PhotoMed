@@ -371,7 +371,8 @@ valorables, sin gafas de sol ni fotos demasiado oscuras). Prueba: `DarkCircleAud
 
 - De frente: 9/9 caras con Frankfurt, bipupilar y línea media; la diferencia Frankfurt–bipupilar queda entre −0,9° y
   0,5°, y en las cabezas inclinadas la inclinación sigue a la de la cabeza (−12,7°, −25,6°).
-- Oblicua: 6/7 (la séptima tenía la oreja fuera del encuadre y se descarta). Se trata como oblicua la cara cuya
+- Oblicua: 7/7. Con la pose 3D, en 6 se dibuja el plano en perspectiva (tragion visible y los dos orbitales), la bipupilar
+  y la línea media de la malla. La diferencia Frankfurt–bipupilar queda entre −2,6° y 2,4°. Se trata como oblicua la cara cuya
   punta nasal se aparta más de 0,15 interpupilares del centro de los cantos.
 - Perfil: 4 de 30 fotos dan puntos plausibles (perfiles limpios, de fondo liso); el resto se descarta (3/4, recortes,
   pelo o ropa delante del perfil, dos personas). La misma foto y su espejo dan la misma línea E (−4,4/−0,4 frente a
