@@ -2,6 +2,19 @@
 
 Registro de cambios de cada versión, de la más reciente a la más antigua.
 
+## 2.86 — 11 de diciembre de 2026
+
+- **Planos de referencia** (capa nueva «Planos de referencia», familia Estructura):
+  - **De frente**: **plano de Frankfurt** (orbitale–tragion de ambos lados) con su inclinación respecto de la foto y
+    de la línea bipupilar, y el cabeceo estimado cuando hay escala en mm; **línea bipupilar**; **línea media facial**
+    con la desviación de la punta nasal, el labio superior y el mentón (mm o % de la interpupilar).
+  - **Oblicua**: Frankfurt del lado visible.
+  - **Perfil**: **línea E de Ricketts** y **línea S de Steiner** (distancia de los labios), **ángulo nasolabial** y
+    **nasofrontal**; con la malla o con oreja y ojo detectados, además **Frankfurt**, **meridiano cero** y **línea de
+    Camper**. Los puntos del perfil salen de la silueta y solo se muestran si su secuencia es anatómicamente plausible
+    (perfiles limpios; se descartan los 3/4, recortes y fotos con otras personas).
+  - Valores de referencia y fuentes en docs/BENCHMARK.md. Orientativo: no sustituye una cefalometría.
+
 ## 2.85 — 2 de diciembre de 2026
 
 - **Calidad de la detección según sus revisiones** (Ajustes → Detección de arrugas): por capa, el **acierto** (de lo

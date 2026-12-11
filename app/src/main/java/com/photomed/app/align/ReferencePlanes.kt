@@ -31,6 +31,8 @@ object ReferencePlanes {
     val ORBITALE_R = 119; val ORBITALE_L = 348
     val TRAGION_R = intArrayOf(234, 93); val TRAGION_L = intArrayOf(454, 323)
     /** Distancia media orbitale–tragion de perfil en un adulto (mm, aprox.): para pasar la diferencia de alturas a grados. */
+    /** Desplazamiento de la punta nasal (en interpupilares) a partir del cual la cara se trata como oblicua. */
+    const val OBLIQUE_YAW = 0.15f
     const val ORBITALE_TRAGION_MM = 78f
 
     private fun d(a: Pt, b: Pt) = hypot(a.x - b.x, a.y - b.y)
@@ -72,7 +74,7 @@ object ReferencePlanes {
         // giro: la nariz se aparta del punto medio de los cantos internos
         val canthi = mid(mesh[133], mesh[362])
         val yaw = ((mesh[1].x - canthi.x) * ex.x + (mesh[1].y - canthi.y) * ex.y) / ipd
-        val oblique = abs(yaw) > 0.25f
+        val oblique = abs(yaw) > OBLIQUE_YAW
         // altura (hacia arriba, en mm o en interpupilares) de q respecto de p
         fun rise(p: Pt, q: Pt) = ((q.x - p.x) * up.x + (q.y - p.y) * up.y).let { if (mm != null) it * mm else it / ipd }
         // cabeceo por Frankfurt: tragion más bajo que el orbitale = barbilla arriba (extensión)
@@ -101,6 +103,8 @@ object ReferencePlanes {
             // oblicua: el lado visible es el del contorno más alejado de la nariz
             val rightVisible = d(tR, mesh[1]) > d(tL, mesh[1])
             val o = if (rightVisible) oR else oL; val t = if (rightVisible) tR else tL
+            // la oreja fuera del encuadre: sin tragion no hay plano
+            if (t.x < 0.01f || t.x > 0.99f || t.y < 0.01f) return out
             val f = listOfNotNull(trn("Plano de Frankfurt respecto de la horizontal de la foto, °") to tilt(t, o))
             out += AnnotLine(AnnotLayer.PLANES, extend(t, o, 0.25f), false, metrics = metrics(trn("Plano de Frankfurt"), f, sc))
             out += dot(o, 0.006f); out += dot(t, 0.006f)
@@ -156,7 +160,7 @@ object ReferencePlanes {
     class Profile(val glabella: Pt, val nasion: Pt, val pronasale: Pt, val columella: Pt, val subnasale: Pt, val labraleSup: Pt,
                   val stomion: Pt?, val labraleInf: Pt?, val mentolabial: Pt?, val pogonion: Pt?, val faceRight: Boolean)
 
-    @Volatile var why: String = ""
+    @Volatile internal var why: String = ""
 
     /**
      * Puntos del perfil en la silueta del paciente ([mask], foto de [imgW]×[imgH]):

@@ -349,6 +349,42 @@ valorables, sin gafas de sol ni fotos demasiado oscuras). Prueba: `DarkCircleAud
   10k US Adult Faces) piden un formulario de acceso.
 - **Medidas en mm**: los conjuntos no tienen escala real; todo se compara en proporciones.
 
+## 4. Planos de referencia (2.86)
+
+**Qué se mide y con qué puntos.** De frente u oblicua, con la malla facial; de perfil, con la silueta
+(segmentación de persona) y, si los hay, la malla o los puntos de oreja y ojo de ML Kit.
+
+| Plano / medida | Definición usada | Referencia | Fuente |
+|---|---|---|---|
+| Plano de Frankfurt | Orbitale (borde infraorbitario, malla 119/348) – tragion (contorno a la altura de la oreja, malla 234+93 / 454+323) | Horizontal con la cabeza en posición natural | Ann. Hum. Biol. 2025, doi 10.1080/03014460.2025.2536162; PMC11826790 |
+| Cabeceo por Frankfurt | atan(altura tragion→orbitale / 78 mm) | 0° = cabeza en Frankfurt | distancia orbitale–tragion media de adultos ≈ 75–80 mm |
+| Línea bipupilar | Centro de los iris | Paralela a Frankfurt de frente | PMC13526246 |
+| Línea media facial | Perpendicular a la bipupilar por el punto medio de los cantos internos | Punta nasal, labio y mentón sobre ella | PMC13526246 |
+| Línea E (Ricketts) | Pronasale–pogonion | Labio superior ≈ −4 mm, inferior ≈ −2 mm (adulto) | gsortho.ma/ricketts-e-line; aso.org.au (cefalometría) |
+| Línea S (Steiner) | Columela (punto medio de la «S» nasal)–pogonion | Los labios la tocan | aso.org.au (cefalometría) |
+| Ángulo nasolabial | Columela–subnasale–labrale superior | 90–110° (≈ 105° hombres, ≈ 109° mujeres) | PMC3597927; BMC Oral Health s12903-024-05132-6 |
+| Ángulo nasofrontal | Glabela–nasion–dorso | ≈ 130° (127–142°) | Naini et al., Kingston eprints 35670 |
+| Meridiano cero (González-Ulloa) | Perpendicular a Frankfurt por el nasion | Pogonion sobre ella o ligeramente por detrás | notology.com (zero meridian) |
+| Línea de Camper | Tragion–ala nasal | ≈ 10° respecto de Frankfurt | PMC11826790 |
+
+**Prueba con fotos de libre uso** (`ReferencePlanesDemoTest`, fotos locales no incluidas en el repositorio):
+
+- De frente: 9/9 caras con Frankfurt, bipupilar y línea media; la diferencia Frankfurt–bipupilar queda entre −0,9° y
+  0,5°, y en las cabezas inclinadas la inclinación sigue a la de la cabeza (−12,7°, −25,6°).
+- Oblicua: 6/7 (la séptima tenía la oreja fuera del encuadre y se descarta). Se trata como oblicua la cara cuya
+  punta nasal se aparta más de 0,15 interpupilares del centro de los cantos.
+- Perfil: 4 de 30 fotos dan puntos plausibles (perfiles limpios, de fondo liso); el resto se descarta (3/4, recortes,
+  pelo o ropa delante del perfil, dos personas). La misma foto y su espejo dan la misma línea E (−4,4/−0,4 frente a
+  −3,9/−0,0 % de la longitud nasal), y el ángulo nasolabial queda a 0,2°.
+
+**Límites.**
+
+- El tragion de la malla es el contorno de la cara a la altura de la oreja, no el punto cutáneo exacto. El cabeceo de
+  frente sale entre +1° y +9° en fotos que parecen niveladas, así que se trata como orientativo y solo se da con escala
+  en mm.
+- Sin escala, las distancias de perfil van en % de la longitud nasal.
+- Ninguna de estas medidas reemplaza una cefalometría radiográfica.
+
 ## Próximos pasos propuestos
 
 1. Ajustar los umbrales de ceño y patas de gallo con FFHQ-Wrinkle (mejorar exhaustividad sin perder

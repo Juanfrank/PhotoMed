@@ -109,6 +109,7 @@
     <string name="t_0fc849586481" formatted="false">Pie (izquierda de la imagen)</string>
     <string name="t_0fd0188c9af3" formatted="false">Muslos contraídos</string>
     <string name="t_0fe9d2ab08a2" formatted="false">Ajustes</string>
+    <string name="t_0ffecedf5045" formatted="false">Cabeceo estimado por Frankfurt (+ barbilla arriba), °</string>
     <string name="t_1013f0d542fe" formatted="false">Pie a la %1$s de la imagen: se ven las uñas; muestre la planta</string>
     <string name="t_10301d22d36a" formatted="false">Tipo probable</string>
     <string name="t_107dd702208f" formatted="false">Compartir el registro de errores</string>
@@ -163,6 +164,7 @@
     <string name="t_1631c0359f81" formatted="false">Puntos anatómicos + contornos</string>
     <string name="t_16347a056990" formatted="false">falanges</string>
     <string name="t_1634bd942619" formatted="false">Sin ella no se puede restaurar: no hay forma de recuperarla.</string>
+    <string name="t_16a0b53514af" formatted="false">% de la longitud nasal</string>
     <string name="t_16ac6c8f2cec" formatted="false">Quitar de la comparación</string>
     <string name="t_16ec46256140" formatted="false">Ancho del puente (raíz), mm</string>
     <string name="t_1703a7e73c0a" formatted="false">Revocado el %1$s</string>
@@ -200,6 +202,7 @@
     <string name="t_1ac260c89ac2" formatted="false">Analizando %1$d/%2$d…</string>
     <string name="t_1b077769f9df" formatted="false">Derecha</string>
     <string name="t_1b879174623e" formatted="false">Opciones del protocolo %1$s</string>
+    <string name="t_1b9a232ca566" formatted="false">Línea de Camper</string>
     <string name="t_1ba4db38f99b" formatted="false">mandíbula</string>
     <string name="t_1bd659974baf" formatted="false">Mano a la %1$s de la imagen: muestre la palma</string>
     <string name="t_1bed538322b1" formatted="false">Automático (piel)</string>
@@ -223,6 +226,7 @@
     <string name="t_1f214e80553b" formatted="false">Seleccionar y mover</string>
     <string name="t_1f222f4a50e1" formatted="false">" (se usó su trazo: no se halló una sombra clara)"</string>
     <string name="t_1f23d02b01af" formatted="false">Pelo recogido; frente y orejas despejadas</string>
+    <string name="t_1f5ff8a01627" formatted="false">% de la interpupilar</string>
     <string name="t_1f8666e583a9" formatted="false">Luz desigual entre mejillas (máx. %1$.0f %%)</string>
     <string name="t_1ff60edb3f69" formatted="false">¿Retirar %1$s?</string>
     <string name="t_2032f4971074" formatted="false">No hay fotos de esta zona en el expediente.</string>
@@ -230,6 +234,7 @@
     <string name="t_20af9c28638c" formatted="false">Encuadre el pie descalzo</string>
     <string name="t_20d371afcbd3" formatted="false">, la línea avanza</string>
     <string name="t_211dfdb3d5e7" formatted="false">brazo</string>
+    <string name="t_211e04997292" formatted="false">Ángulo nasolabial (90–110° de referencia), °</string>
     <string name="t_2127f6a61b69" formatted="false">Nuevo protocolo</string>
     <string name="t_21387001ad3d" formatted="false">Luz mínima en el rostro: sin exigir</string>
     <string name="t_21462af5c782" formatted="false">Ancho hendidura, mm</string>
@@ -255,6 +260,7 @@
     <string name="t_23b4c5944c51" formatted="false">Corporal</string>
     <string name="t_23bfee921691" formatted="false">Fotografía %1$s, %2$s</string>
     <string name="t_2439ac042ac4" formatted="false">Muestre los dos pies, algo separados</string>
+    <string name="t_2473f6e947b0" formatted="false">Plano de Frankfurt respecto de la línea bipupilar, °</string>
     <string name="t_247eb52cfe22" formatted="false">Error al capturar</string>
     <string name="t_24ab142de9ab" formatted="false">Inclinación que iguala las proporciones de anchos (superior, medio, inferior) de ambos contornos.</string>
     <string name="t_24b274ac2e7a" formatted="false">Separe un poco los pies</string>
@@ -373,6 +379,7 @@
     <string name="t_34bf47b5add7" formatted="false">Borrar trazo</string>
     <string name="t_34cb6dba4663" formatted="false">embarazo o lactancia</string>
     <string name="t_34e00bafc6fd" formatted="false">Área (% del ancho²)</string>
+    <string name="t_34e9a29eb160" formatted="false">Meridiano cero (González-Ulloa)</string>
     <string name="t_34edc9b05ddb" formatted="false">Disparar con volumen o mando Bluetooth</string>
     <string name="t_351a7927afdc" formatted="false">Grosor de la pierna visible, cm</string>
     <string name="t_357078115a49" formatted="false">Analizando %1$d fotos…</string>
@@ -397,6 +404,7 @@
     <string name="t_377cafea39a1" formatted="false">Cuadrícula con fechas</string>
     <string name="t_37b6b243a5d6" formatted="false">Idioma</string>
     <string name="t_381d8e7bd7a5" formatted="false">leptoprosopo (largo)</string>
+    <string name="t_3832b77e6d49" formatted="false">Línea bipupilar</string>
     <string name="t_384e8454add5" formatted="false">Acérquese: encuadre el cuello y el escote</string>
     <string name="t_384fb0cacb99" formatted="false">óvalo facial, ojos, nariz y labios</string>
     <string name="t_386435ce74e6" formatted="false">Ángulo de la foto %1$d</string>
@@ -506,6 +514,7 @@
     <string name="t_4636f6bfb862" formatted="false">sensible</string>
     <string name="t_4656b2442191" formatted="false">Mapeo corporal total</string>
     <string name="t_468302ec3aaf" formatted="false">Por ejemplo: lunar del hombro, cicatriz, mancha. El número sigue a la lesión en todas las fotos.</string>
+    <string name="t_46c782c7c57c" formatted="false">Ángulo nasolabial</string>
     <string name="t_46d7bfff7a58" formatted="false">Densidad capilar aparente: cuero cabelludo visible entre el pelo (segmentación y color), no pelos por cm² (eso es tricoscopia). Grados BASP, Norwood, Ludwig y Sinclair orientativos, para seguir al mismo paciente con tomas iguales (luz, peinado, cabello seco); no son un diagnóstico.</string>
     <string name="t_46fcd20feebd" formatted="false">Labios / peribucal</string>
     <string name="t_477d580695e2" formatted="false">Zona (dibuje el contorno; se cierra solo)</string>
@@ -585,6 +594,7 @@
     <string name="t_51160784c97a" formatted="false">Tratamientos</string>
     <string name="t_5167ee5be411" formatted="false">Bolsa palpebral</string>
     <string name="t_518a5dafd8dc" formatted="false">Restaurados %1$d expedientes nuevos y %2$d fotos (%3$d ya estaban).</string>
+    <string name="t_52105438cc0c" formatted="false">Línea E (Ricketts)</string>
     <string name="t_5216e5aace91" formatted="false">Sin permiso no es posible leer fotos de otra instalación</string>
     <string name="t_521a1ca39081" formatted="false">"Foto %1$d: "</string>
     <string name="t_52653d5be1b6" formatted="false">mire hacia la izquierda de la imagen</string>
@@ -656,6 +666,7 @@
     <string name="t_5da223f54229" formatted="false">Quitar de la secuencia</string>
     <string name="t_5dca90037cb7" formatted="false">proporciones de la silueta</string>
     <string name="t_5dd5955a808d" formatted="false">Espejo</string>
+    <string name="t_5dfa1fa3512d" formatted="false">Planos de referencia</string>
     <string name="t_5dfe4db15923" formatted="false">Rostro 3 vistas</string>
     <string name="t_5e27cbb43159" formatted="false">Dibuje sobre el surco: una línea por donde se ve, o rodee el área</string>
     <string name="t_5e3ecb862cbf" formatted="false">Relieve: no se pudo calcular</string>
@@ -668,6 +679,7 @@
     <string name="t_5f0961a45431" formatted="false">enfermedad autoinmune</string>
     <string name="t_5f0e60f59f50" formatted="false">raya y cuero cabelludo</string>
     <string name="t_5f408032f96c" formatted="false">Se quitarán todos los trazos y símbolos de esta foto. Puede deshacerlo después.</string>
+    <string name="t_5f9e0af4745d" formatted="false">Perfil: sin malla facial; el cuello, la papada y los planos de referencia se miden por la silueta.</string>
     <string name="t_5fbb9e559d95" formatted="false">más a la izquierda</string>
     <string name="t_5fbfe74ccfed" formatted="false">Tratamiento</string>
     <string name="t_5fcff4865d18" formatted="false">Pierna izquierda</string>
@@ -795,6 +807,7 @@
     <string name="t_705b10597910" formatted="false">Cámara: inclinar hacia abajo</string>
     <string name="t_70661bd0b08b" formatted="false">Foto %1$d: %2$s</string>
     <string name="t_70b3b2f4924e" formatted="false">contorno craneal y orejas</string>
+    <string name="t_71425ee4a122" formatted="false">Desviación de la punta nasal (+ hacia el lado izquierdo del paciente), %1$s</string>
     <string name="t_7167c70600d6" formatted="false">Rasgos: distancias proyectadas en la foto (dependen del giro de la cabeza).</string>
     <string name="t_7192150aa159" formatted="false">✱ Parcialmente cubierto por barba o bigote: se mide solo la parte visible.</string>
     <string name="t_71aa46677249" formatted="false">Trazo %1$d</string>
@@ -881,6 +894,7 @@
     <string name="t_7e534a11685d" formatted="false">puntos de piel</string>
     <string name="t_7e80e0a784e5" formatted="false">Revisar</string>
     <string name="t_7eb209f8c778" formatted="false">Miniaturas discretas</string>
+    <string name="t_7ebb457b6f7f" formatted="false">Línea media facial</string>
     <string name="t_7ee1b19b9bed" formatted="false">Mover hacia abajo</string>
     <string name="t_7f1d0f13fb17" formatted="false">Archivo</string>
     <string name="t_7f36a30290ff" formatted="false">No se pudo iniciar la cámara: %1$s</string>
@@ -1048,11 +1062,13 @@
     <string name="t_9589af3860ed" formatted="false">Versión de PhotoMed</string>
     <string name="t_958e16aa08ff" formatted="false">Fecha de captura</string>
     <string name="t_95ed8ace6b80" formatted="false">Resultados importados: %1$d fotos</string>
+    <string name="t_96044d19adae" formatted="false">Ángulo nasofrontal (ideal ≈ 130°, 127–142°), °</string>
     <string name="t_9648db36a28b" formatted="false">Se necesita acceso a la cámara</string>
     <string name="t_96b077f1a31f" formatted="false">ΔE*ab frente a la piel vecina</string>
     <string name="t_96b793b07578" formatted="false">Codo extendido</string>
     <string name="t_96c1cef63bd2" formatted="false">Demasiada luz: %1$.0f %% (máx. %2$.0f %%)</string>
     <string name="t_96cef484773d" formatted="false">Expresión de la foto %1$d</string>
+    <string name="t_96fa74d18bc4" formatted="false">Plano de Frankfurt respecto de la horizontal de la foto, °</string>
     <string name="t_97137660a9f0" formatted="false">Elegir ángulo</string>
     <string name="t_97292991e7a3" formatted="false">Fecha: %1$s</string>
     <string name="t_973bbc6e3c4e" formatted="false">Indicaciones (opcional)</string>
@@ -1187,12 +1203,14 @@
     <string name="t_aaa4f82e010a" formatted="false">coincidencia %1$d %%</string>
     <string name="t_aab9a9914310" formatted="false">Buscando al paciente…</string>
     <string name="t_ab0c6b540726" formatted="false">1 zona</string>
+    <string name="t_ab9425b6b7e1" formatted="false">Plano de Frankfurt</string>
     <string name="t_abc526727761" formatted="false">Diámetro, mm (opcional)</string>
     <string name="t_ac336ab5f83c" formatted="false">Exportar imágenes ajustadas</string>
     <string name="t_ac4c285af4b5" formatted="false">Exhaustiva</string>
     <string name="t_ac997155fa87" formatted="false">orejas</string>
     <string name="t_acaaf28356e6" formatted="false">Vista previa del GIF</string>
     <string name="t_accaa2173538" formatted="false">sin registro detallado</string>
+    <string name="t_acd0a3ff2b17" formatted="false">Ángulo nasofrontal</string>
     <string name="t_acef3fb35664" formatted="false">Se guardó un registro del error (%1$d). Compartirlo ayuda a corregirlo; no incluye fotos ni datos del paciente. También está en Ajustes → Registro de errores.</string>
     <string name="t_ad1fadd96032" formatted="false">contornos palpebrales y cejas</string>
     <string name="t_adadd16fb157" formatted="false">mandíbula, hombros y contorno cervical</string>
@@ -1281,11 +1299,13 @@
     <string name="t_b90b02a0f5e6" formatted="false">Toma %1$d: zona desconocida «%2$s».</string>
     <string name="t_b914c1386093" formatted="false">Diferencia de luz entre mejillas: máx. %1$d %%</string>
     <string name="t_b915675fc12f" formatted="false">%1$d días</string>
+    <string name="t_b950577c9e59" formatted="false">Desviación del mentón, %1$s</string>
     <string name="t_b98f941ce727" formatted="false">Cuerpo</string>
     <string name="t_b9b78451e24f" formatted="false">Ojo derecho</string>
     <string name="t_ba1855345cf7" formatted="false">Proporción ancho/alto</string>
     <string name="t_ba263021112e" formatted="false">Lesión</string>
     <string name="t_ba2b5ed1f7a2" formatted="false">Quitar %1$s del catálogo</string>
+    <string name="t_ba655d8b1791" formatted="false">Línea S (Steiner)</string>
     <string name="t_baf06b3da531" formatted="false">Después (ajustada)</string>
     <string name="t_baf29b04a9c1" formatted="false">Frente, línea</string>
     <string name="t_bb0a63a6a973" formatted="false">Compartir resultados con datos del paciente</string>
@@ -1336,6 +1356,7 @@
     <string name="t_c14045d4103a" formatted="false">Sesión terminada · %1$s</string>
     <string name="t_c1505510411d" formatted="false">Bienvenido a PhotoMed</string>
     <string name="t_c1546eff2391" formatted="false">Expresión: entrecerrar los ojos como en la referencia</string>
+    <string name="t_c177b0898c63" formatted="false">Desviación del labio superior, %1$s</string>
     <string name="t_c1af288ae315" formatted="false">Añadir toma</string>
     <string name="t_c1ca2cd5a9aa" formatted="false">Con fotos · 1 zona</string>
     <string name="t_c1d39c9cef17" formatted="false">Todas las expresiones</string>
@@ -1513,6 +1534,7 @@
     <string name="t_d8f8f0d1df55" formatted="false">Luz mínima de la toma %1$d</string>
     <string name="t_d915261e4f86" formatted="false">región parietal</string>
     <string name="t_d925a831bffb" formatted="false">Quitar la toma %1$d</string>
+    <string name="t_d93a6c100c2a" formatted="false">Inclinación respecto de la horizontal de la foto, °</string>
     <string name="t_d957b9e4846b" formatted="false">Cierre los ojos con fuerza</string>
     <string name="t_d9ac36e5226e" formatted="false">Su seguimiento fotográfico</string>
     <string name="t_d9ae8c89a729" formatted="false">Protocolo «%1$s» completado</string>
@@ -1697,6 +1719,7 @@
     <string name="t_f2595f956b51" formatted="false">Se recuperaron %1$d expedientes desde la galería</string>
     <string name="t_f26850cccf7f" formatted="false">Expresión</string>
     <string name="t_f2734dc222a2" formatted="false">Testigo</string>
+    <string name="t_f293cefd5f40" formatted="false">Ángulo Camper–Frankfurt (≈ 10° de referencia), °</string>
     <string name="t_f29aa29ac074" formatted="false">completo</string>
     <string name="t_f2ac6616ee56" formatted="false">Celulitis: reposo y contracción</string>
     <string name="t_f2b08d1a6a9c" formatted="false">Ancho al 75 % (inf.)</string>
